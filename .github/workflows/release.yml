@@ -22,6 +22,8 @@ jobs:
         with:
           node-version: '24.x'
           package-manager-cache: false
+      - name: Check both lockfiles against the OSV advisory database
+        run: node .github/osv-check.mjs
       - name: Match the tag to both manifests
         run: |
           cli=$(node -p "require('./cli/package.json').version")

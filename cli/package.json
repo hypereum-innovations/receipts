@@ -31,11 +31,11 @@
   "dependencies": {
     "@noble/hashes": "1.8.0",
     "@noble/post-quantum": "0.6.1",
-    "fast-xml-parser": "5.11.2"
+    "fast-xml-parser": "5.12.1"
   },
   "optionalDependencies": {
     "@aws-sdk/client-kms": "3.1075.0",
-    "node-forge": "1.4.2"
+    "node-forge": "1.4.5"
   },
   "devDependencies": {
     "@types/node": "^25.9.1",
