@@ -1,0 +1,103 @@
+Proposed IANA Media Type Registration (RFC 6838)
+================================================
+
+Type name:
+  application
+
+Subtype name:
+  vnd.hivemind.receipt+cose
+
+Required parameters:
+  N/A
+
+Optional parameters:
+  profile
+    Identifies the capsule schema profile URI carried by the statement.
+    Default value: "urn:hivemind:receipts:capsule:1".
+  version
+    Integer profile version indicator (default "1").
+
+Encoding considerations:
+  binary
+  Format 1 only. Payloads are deterministic CBOR (RFC 8949 Section 4.2)
+  wrapped in a tagged COSE_Sign1 (RFC 9052, CBOR Tag 18) structure.
+  It carries an embedded or detached Agent Action Capsule and one or
+  more RFC 9942 COSE inclusion receipts in unprotected header 394.
+
+Security considerations:
+  MUST and MUST NOT have their BCP 14 meanings (RFC 2119 and RFC 8174).
+
+  1. This media type carries passive cryptographic data
+     structures (CBOR/COSE) and contains no executable code or scripts.
+  2. Parsers MUST enforce RFC 8949 Section 4.2 core deterministic
+     encoding rules. Reject indefinite-length items, non-shortest
+     integer encodings, duplicate map keys and trailing bytes.
+     To avoid exhausting memory, parsers MUST bound allocation sizes
+     before reserving buffers.
+  3. Relying parties MUST NOT trust the contents of an `.hvr` receipt
+     based solely on syntactic parsing. Class-1 verification means
+     deterministic offline checks without a model or clock heuristics.
+     Verifiers following the proposed profile MUST check all of the
+     following evidence.
+     (a) Verify the issuer's COSE_Sign1 signature against a pinned or
+         transparency-anchored key. Operator issuers use Ed25519.
+         External issuers can also use ES256, ES384 or ML-DSA-44, -65
+         or -87 subject to policy.
+     (b) Verify the RFC 9942 inclusion receipt (VDS=1, RFC 9162 SHA-256
+         Merkle tree) against a C2SP signed-note checkpoint.
+     (c) Verify the witness quorum set by the relying party's policy.
+         For example, a minimum 3-of-5 witness policy requires three
+         of five named independent witnesses. Split-view
+         protection depends on honest overlap between accepted quorums.
+  4. Sensitive fields such as principal subject, target URI, request
+     and response bodies use off-log salts and 256-bit commitments.
+     Compute `HMAC-SHA-256(salt_32, field || 0x00 || cbor)` over the
+     UTF-8 field name, zero byte and deterministic CBOR value. Profile
+     1 uses the record salt. Profile 2 uses the derived field salt.
+     For selective disclosures, verifiers MUST compare equal-length
+     commitment bytes in constant time. Disclosing a profile 1 salt
+     permits testing guesses against other fields in that record.
+
+Interoperability considerations:
+  The proposed type identifies the format 1 transparent statement.
+  Format 2 bundles use a separate CBOR container.
+  See RFC 8949 (CBOR), RFC 9052 (COSE), RFC 9597 (CWT claims in COSE),
+  RFC 9942 (COSE receipts), RFC 9943 (SCITT) and RFC 9964 (ML-DSA).
+
+Published specification:
+  Individual proposal draft-hypereum-scitt-agent-action-00,
+  "SCITT Agent Action Receipts and Transparent Capsule Profile".
+  The proposal has not been submitted to the IETF.
+
+Applications that use this media type:
+  Signers and offline verifiers of agent action records. Possible
+  applications include agent gateways (MCP, A2A or Envoy ext_authz),
+  OpenTelemetry collectors, CI/CD provenance checks, Git pre-commit
+  hooks, browser extensions and regulatory audit tools.
+
+Fragment identifier considerations:
+  No fragment syntax is defined by this proposal.
+
+Additional information:
+  Deprecated alias names for this type: N/A
+  Magic number(s):
+    Hex: d2 84 (CBOR Tag 18 `0xd2` followed by 4-element array `0x84`)
+  File extension(s):
+    .hvr
+  Macintosh file type code(s):
+    N/A
+  Object Identifiers:
+    None for the media type. For an optional ML-DSA-65 countersignature,
+    2.16.840.1.101.3.4.3.18 identifies the algorithm (id-ml-dsa-65).
+
+Person & email address to contact for further information:
+  Hypereum Ltd <security@hivemindax.com>
+
+Intended usage:
+  COMMON
+
+Restrictions on usage:
+  None
+
+Author / Change controller:
+  Hypereum Ltd <security@hivemindax.com>

@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="Internet-Draft">
+<head>
+<meta charset="utf-8">
+<meta content="Common,Latin" name="scripts">
+<meta content="initial-scale=1.0" name="viewport">
+<title>SCITT Agent Action Receipts and Transparent Capsule Profile</title>
+<meta content="Giovanni De Lillo" name="author">
+<meta content="
+       This document proposes an Agent Action Capsule profile for Supply Chain
+Integrity, Transparency, and Trust (SCITT). A capsule records a decision
+about one action and, when available, a commitment to the response.
+The profile specifies how to identify a capsule, sign it, and check its
+inclusion in a transparency log using evidence carried with the statement.
+    " name="description">
+<meta content="xml2rfc 3.35.0" name="generator">
+<meta content="draft-hypereum-scitt-agent-action-00" name="ietf.draft">
+<!-- Generator version information:
+  xml2rfc 3.35.0
+    Python 3.14.4
+    ConfigArgParse 1.10.2
+    google-i18n-address 3.1.1
+    intervaltree 3.2.1
+    Jinja2 3.1.6
+    lxml 6.2.1
+    natsort 8.4.0
+    platformdirs 4.14.10
+    pycountry 26.2.16
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
+-->
+<link href="draft-hypereum-scitt-agent-action-00.xml" rel="alternate" type="application/rfc+xml">
+<link href="#copyright" rel="license">
+<style type="text/css">body {
+  margin: 3rem auto;
+  padding: 0 1.25rem;
+  max-width: 46rem;
+  font: 1rem/1.6 system-ui, sans-serif;
+  color: #172539;
+  background: white;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3 { line-height: 1.25; margin-top: 1.6em; }
+a { color: #15569d; text-underline-offset: .15em; }
+.selfRef { color: inherit; text-decoration: none; }
+.selfRef:hover, .selfRef:focus { text-decoration: underline; }
+.pilcrow { font-size: .85em; margin-left: .3em; text-decoration: none; }
+.ears, #external-metadata:empty { display: none; }
+#identifiers { font-size: .9rem; }
+#identifiers dt { float: left; clear: left; font-weight: bold; }
+#identifiers dd { margin-left: 9em; }
+#toc { padding: .5rem 1rem; border-block: 1px solid #8895a4; }
+#toc h2 { margin-top: .5rem; }
+#toc ul { list-style: none; padding-left: 1em; }
+#toc p { margin-block: .2em; }
+.toplink { float: right; }
+code, pre { font-family: ui-monospace, monospace; font-size: .95em; }
+pre { padding: 1em; overflow-x: auto; line-height: 1.4; background: #f3f6fa; }
+.references dt { font-weight: bold; }
+.references dd { margin: 0 0 1rem 1rem; }
+address { font-style: normal; }
+@media print {
+  body { margin: 0; max-width: none; font-size: 10pt; }
+  .pilcrow, .toplink { display: none; }
+  h1, h2, h3, dt { break-after: avoid; }
+  pre { white-space: pre-wrap; }
+}
+</style>
+</head>
+<body class="xml2rfc">
+<table class="ears">
+<thead><tr>
+<td class="left">Internet-Draft</td>
+<td class="center">SCITT Agent Action Receipts</td>
+<td class="right">December 2026</td>
+</tr></thead>
+<tfoot><tr>
+<td class="left">De Lillo</td>
+<td class="center">Expires 17 June 2027</td>
+<td class="right">[Page]</td>
+</tr></tfoot>
+</table>
+<div id="external-metadata" class="document-information"></div>
+<div id="internal-metadata" class="document-information">
+<dl id="identifiers">
+<dt class="label-workgroup">Workgroup:</dt>
+<dd class="workgroup">Network Working Group</dd>
+<dt class="label-internet-draft">Internet-Draft:</dt>
+<dd class="internet-draft">draft-hypereum-scitt-agent-action-00</dd>
+<dt class="label-published">Published:</dt>
+<dd class="published">
+<time datetime="2026-12-14" class="published">14 December 2026</time>
+    </dd>
+<dt class="label-intended-status">Intended Status:</dt>
+<dd class="intended-status">Standards Track</dd>
+<dt class="label-expires">Expires:</dt>
+<dd class="expires"><time datetime="2027-06-17">17 June 2027</time></dd>
+<dt class="label-authors">Author:</dt>
+<dd class="authors">
+<div class="author">
+      <div class="author-name">G. De Lillo</div>
+<div class="org">Hypereum Ltd</div>
+</div>
+</dd>
+</dl>
+</div>
+<h1 id="title">SCITT Agent Action Receipts and Transparent Capsule Profile</h1>
+<section id="section-abstract">
+      <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
+<p id="section-abstract-1">This document proposes an Agent Action Capsule profile for Supply Chain
+Integrity, Transparency, and Trust (SCITT). A capsule records a decision
+about one action and, when available, a commitment to the response.
+The profile specifies how to identify a capsule, sign it, and check its
+inclusion in a transparency log using evidence carried with the statement.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+</section>
+<section class="note" id="section-note.1">
+      <h2 id="name-note-to-readers">
+<a href="#name-note-to-readers" class="section-name selfRef">Note to Readers</a>
+      </h2>
+<p id="section-note.1-1">This individual draft has not been submitted to the IETF. The SCITT
+Working Group mailing list is scitt@ietf.org.<a href="#section-note.1-1" class="pilcrow">¶</a></p>
+</section>
+<div id="status-of-memo">
+<section id="section-boilerplate.1">
+        <h2 id="name-status-of-this-memo">
+<a href="#name-status-of-this-memo" class="section-name selfRef">Status of This Memo</a>
+        </h2>
+<p id="section-boilerplate.1-1">
+        This Internet-Draft is submitted in full conformance with the
+        provisions of BCP 78 and BCP 79.<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-2">
+        Internet-Drafts are working documents of the Internet Engineering Task
+        Force (IETF). Note that other groups may also distribute working
+        documents as Internet-Drafts. The list of current Internet-Drafts is
+        at <span><a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a></span>.<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-3">
+        Internet-Drafts are draft documents valid for a maximum of six months
+        and may be updated, replaced, or obsoleted by other documents at any
+        time. It is inappropriate to use Internet-Drafts as reference
+        material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-4">
+        This Internet-Draft will expire on 17 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="copyright">
+<section id="section-boilerplate.2">
+        <h2 id="name-copyright-notice">
+<a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
+        </h2>
+<p id="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.2-2">
+            This document is subject to BCP 78 and the IETF Trust's Legal
+            Provisions Relating to IETF Documents
+            (<span><a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a></span>) in effect on the date of
+            publication of this document. Please review these documents
+            carefully, as they describe your rights and restrictions with
+            respect to this document. Code Components extracted from this
+            document must include Revised BSD License text as described in
+            Section 4.e of the Trust Legal Provisions and are provided without
+            warranty as described in the Revised BSD License.<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="toc">
+<section id="section-toc.1">
+        <a href="#" onclick="scroll(0,0)" class="toplink">▲</a><h2 id="name-table-of-contents">
+<a href="#name-table-of-contents" class="section-name selfRef">Table of Contents</a>
+        </h2>
+<nav class="toc"><ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
+            <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
+            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-terminology" class="internal xref">Conventions and terminology</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
+            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-related-individual-submissi" class="internal xref">Related individual submissions</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-agent-action-capsule" class="internal xref">Agent Action Capsule</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
+                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-recording-and-checking-an-a" class="internal xref">Recording and checking an action</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-scope-of-the-model-check" class="internal xref">Scope of the model check</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
+                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-canonical-digests" class="internal xref">Canonical digests</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-signed-statements-and-recei" class="internal xref">Signed statements and receipts</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-envelope" class="internal xref">Envelope</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-optional-countersignature" class="internal xref">Optional countersignature</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-inclusion-and-witnesses" class="internal xref">Inclusion and witnesses</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
+                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-archival-evidence-rfc-4998-" class="internal xref">Archival evidence (RFC 4998 + RFC 3161)</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-commitments-and-selective-d" class="internal xref">Commitments and selective disclosure</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-capsule-grammar" class="internal xref">Capsule grammar</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-privacy-considerations" class="internal xref">Privacy Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
+                <p id="section-toc.1-1.11.2.1.1"><a href="#section-11.1" class="auto internal xref">11.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
+                <p id="section-toc.1-1.11.2.2.1"><a href="#section-11.2" class="auto internal xref">11.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+</li>
+        </ul>
+</nav>
+</section>
+</div>
+<div id="introduction">
+<section id="section-1">
+      <h2 id="name-introduction">
+<a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
+      </h2>
+<p id="section-1-1">An agent may invoke a tool, a Model Context Protocol (MCP) endpoint,
+an Agent-to-Agent (A2A) task or an HTTP API on behalf of a person or
+workload. Recording only successful calls omits authorization failures.
+Logging arguments verbatim can expose personal data and prompts.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">A tool call may be refused before dispatch. A dispatched call may time
+out after changing the target system. A reader needs to distinguish an
+issuer's account of a decision from evidence of an observed response.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">This document proposes the profile <code>urn:hivemind:receipts:capsule:1</code>.
+It applies the Signed Statement and Receipt model of <span>[<a href="#RFC9943" class="cite xref">RFC9943</a>]</span> to one
+action. The issuer signs the capsule. A transparency service can then
+attach a receipt to that statement. A verifier uses local trust anchors
+to check the evidence. A valid signature alone cannot establish that an
+action took place or that every action was recorded.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">The SCITT Reference APIs <span>[<a href="#I-D.ietf-scitt-scrapi" class="cite xref">I-D.ietf-scitt-scrapi</a>]</span> describe exchanges
+with a transparency service. The offline checks here do not require
+those exchanges at verification time.<a href="#section-1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="conventions-and-terminology">
+<section id="section-2">
+      <h2 id="name-conventions-and-terminology">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-terminology" class="section-name selfRef">Conventions and terminology</a>
+      </h2>
+<p id="section-2-1">The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+"SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+"OPTIONAL" in this document are to be interpreted as described in BCP 14
+<span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they appear in all capitals,
+as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="related-individual-submissions">
+<section id="section-3">
+      <h2 id="name-related-individual-submissi">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-related-individual-submissi" class="section-name selfRef">Related individual submissions</a>
+      </h2>
+<p id="section-3-1"><span>[<a href="#I-D.mih-scitt-agent-action-capsule" class="cite xref">I-D.mih-scitt-agent-action-capsule</a>]</span> describes a capsule for one
+action, including its disposition and a distinction between an attempt
+and an observed result. This proposal builds on that distinction.
+It specifies its own encoding and identifier.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2"><span>[<a href="#I-D.emirdag-scitt-ai-agent-execution" class="cite xref">I-D.emirdag-scitt-ai-agent-execution</a>]</span> defines an AgentInteractionRecord
+as the payload of a signed statement. Its registration policy addresses
+ordering and sequence completeness. Neither citation implies wire
+compatibility with the capsule defined here. A capsule can reference
+runtime evidence in <code>runtime.attestation_ref</code> and identify the
+attestation method in <code>assurance.attestation_mode</code>.<a href="#section-3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="agent-action-capsule">
+<section id="section-4">
+      <h2 id="name-agent-action-capsule">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-agent-action-capsule" class="section-name selfRef">Agent Action Capsule</a>
+      </h2>
+<div id="recording-and-checking-an-action">
+<section id="section-4.1">
+        <h3 id="name-recording-and-checking-an-a">
+<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-recording-and-checking-an-a" class="section-name selfRef">Recording and checking an action</a>
+        </h3>
+<ol start="1" type="1" class="normal type-1" id="section-4.1-1">
+<li id="section-4.1-1.1">
+            <p id="section-4.1-1.1.1">An issuer MUST emit a signed capsule for each verdict, including
+refusals, errors and timeouts. The grammar below lists all six values.<a href="#section-4.1-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-4.1-1.2">
+            <p id="section-4.1-1.2.1">If <code>effect.status</code> is <code>confirmed</code>, <code>verdict_class</code> MUST be <code>executed</code>
+and <code>effect.response_digest</code> MUST contain a commitment to the
+observed response.<a href="#section-4.1-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-4.1-1.3">
+            <p id="section-4.1-1.3.1">For <code>assurance.ledger_mode == "anchored"</code>, the verifier MUST
+require an inclusion proof, a signed checkpoint and the witness
+signatures required by its trust policy. It MUST NOT accept the
+claim if any required check fails or cannot be performed.<a href="#section-4.1-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-4.1-1.4">
+            <p id="section-4.1-1.4.1">Class-1 verification MUST be deterministic for the same evidence
+and trust policy. It MUST NOT consult the network, a language
+model or the verifier's current clock. Each verification run MUST bind its
+run identifier to the verifier build digest, statement bytes,
+checkpoint text and canonical trust roots.<a href="#section-4.1-1.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ol>
+<p id="section-4.1-2">For separate inputs, trim the checkpoint text and replace CRLF with
+LF for this identifier only. Use UTF-8 for text, lowercase hexadecimal
+for the build digest and result, and raw bytes for inner hashes.
+The canonical trust input is the JSON trust file, including its
+signature when present.
+The identifier is the prefix <code>vrun_</code> followed by the hexadecimal
+SHA-256 digest of the following concatenation.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-4.1-3">
+<pre>
+build_digest || SHA-256(statement) || SHA-256(checkpoint)
+             || SHA-256(canonical_trust_roots)
+</pre><a href="#section-4.1-3" class="pilcrow">¶</a>
+</div>
+<p id="section-4.1-4">This identifier covers those inputs only. A verifier without a build
+digest cannot make the same claim about the build.<a href="#section-4.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="scope-of-the-model-check">
+<section id="section-4.2">
+        <h3 id="name-scope-of-the-model-check">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-scope-of-the-model-check" class="section-name selfRef">Scope of the model check</a>
+        </h3>
+<p id="section-4.2-1">TLC checked the following invariants on a bounded TLA+ model with one
+capsule identifier, four witnesses, three honest witnesses and a quorum
+of three.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-4.2-2.1">
+            <p id="section-4.2-2.1.1"><code>INV_NoUnsignedRegistered</code><a href="#section-4.2-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-4.2-2.2">
+            <p id="section-4.2-2.2.1"><code>INV_AnchoredRequiresVerifiedReceipt</code><a href="#section-4.2-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-4.2-2.3">
+            <p id="section-4.2-2.3.1"><code>INV_NoSplitViewWithWitnessQuorum</code><a href="#section-4.2-2.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-4.2-2.4">
+            <p id="section-4.2-2.4.1"><code>INV_ConfirmedEffectHasObservedDigest</code><a href="#section-4.2-2.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-4.2-3">This check covers the model within those bounds. It does not establish
+implementation correctness, completeness of real-world recording or
+offline determinism.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="canonical-digests">
+<section id="section-4.3">
+        <h3 id="name-canonical-digests">
+<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-canonical-digests" class="section-name selfRef">Canonical digests</a>
+        </h3>
+<p id="section-4.3-1">Remove the <code>capsule_id</code> entry from the capsule map to obtain the core.
+The identifier (<code>capsuleCborDigest</code>) MUST have the form <code>sha256:&lt;hex&gt;</code>.
+Here <code>&lt;hex&gt;</code> is the lowercase hexadecimal SHA-256 digest of the core
+encoded as deterministic CBOR (<span><a href="https://rfc-editor.org/rfc/rfc8949#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC8949" class="cite xref">RFC8949</a>]</span>, using the
+core rules in Section 4.2.1). The issuer inserts this identifier into
+the map before signing it.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.3-2">For input accepted by the JSON Canonicalization Scheme <span>[<a href="#RFC8785" class="cite xref">RFC8785</a>]</span>,
+implementations SHOULD also compute <code>capsuleJsonDigest</code> (<code>JSON-DIGEST</code>)
+as <code>sha256:&lt;hex&gt;</code> over the UTF-8 bytes of that serialization of the core.
+This informational digest plays no role in the identifier, signature or
+inclusion check.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="signed-statements-and-receipts">
+<section id="section-5">
+      <h2 id="name-signed-statements-and-recei">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-signed-statements-and-recei" class="section-name selfRef">Signed statements and receipts</a>
+      </h2>
+<div id="envelope">
+<section id="section-5.1">
+        <h3 id="name-envelope">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-envelope" class="section-name selfRef">Envelope</a>
+        </h3>
+<p id="section-5.1-1">The signed statement is a tagged <code>COSE_Sign1</code> structure (tag 18,
+<span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span>). The tag and four-element array start with <code>0xd2 0x84</code>.
+The protected header of the statement has these fields.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5.1-2.1">
+            <p id="section-5.1-2.1.1">Parameter 1 (<code>alg</code>) identifies the algorithm. Operator-hosted
+issuers and log receipt signers MUST use EdDSA (-8) with Ed25519.
+The operator MUST also use Ed25519 for log checkpoints.
+External issuers MAY use Ed25519, ES256 (-7), ES384 (-35) or
+ML-DSA-44, ML-DSA-65 or ML-DSA-87 (-48, -49 or -50 respectively,
+<span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>) as permitted by the verifier's trust policy.<a href="#section-5.1-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.1-2.2">
+            <p id="section-5.1-2.2.1">Parameter 3 (<code>content_type</code>) MUST identify the payload as
+<code>"application/vnd.hivemind.agent-action-capsule+cbor"</code>.<a href="#section-5.1-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.1-2.3">
+            <p id="section-5.1-2.3.1">Parameter 4 (<code>kid</code>) MUST identify the issuer key. A base64url-encoded
+COSE Key Thumbprint <span>[<a href="#RFC9679" class="cite xref">RFC9679</a>]</span> is RECOMMENDED.<a href="#section-5.1-2.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.1-2.4">
+            <p id="section-5.1-2.4.1">Parameter 15 (<code>cwt_claims</code>, <span>[<a href="#RFC9597" class="cite xref">RFC9597</a>]</span>) SHOULD carry the issuer
+(<code>iss</code>, 1), the action identifier as subject (<code>sub</code>, 2) and the
+issuance time (<code>iat</code>, 6).<a href="#section-5.1-2.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-5.1-3"><span>[<a href="#RFC9943" class="cite xref">RFC9943</a>]</span> defines two media types.<a href="#section-5.1-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5.1-4.1">
+            <p id="section-5.1-4.1.1"><code>"application/scitt-statement+cose"</code> identifies the statement.<a href="#section-5.1-4.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.1-4.2">
+            <p id="section-5.1-4.2.1"><code>"application/scitt-receipt+cose"</code> identifies a receipt.<a href="#section-5.1-4.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-5.1-5">A format 1 <code>.hvr</code> file contains the transparent statement. This document proposes
+<code>"application/vnd.hivemind.receipt+cose"</code> for that file. A container
+that wraps the statement with additional evidence uses a different
+encoding.<a href="#section-5.1-5" class="pilcrow">¶</a></p>
+<p id="section-5.1-6">An implementation can correlate an event with the capsule by recording
+the identifier in a local OpenTelemetry span attribute named
+<code>gen_ai.action.receipt.capsule_id</code>. That attribute is outside the
+signed statement.<a href="#section-5.1-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="optional-countersignature">
+<section id="section-5.2">
+        <h3 id="name-optional-countersignature">
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-optional-countersignature" class="section-name selfRef">Optional countersignature</a>
+        </h3>
+<p id="section-5.2-1">A statement MAY carry an ML-DSA-65 countersignature (<span>[<a href="#FIPS204" class="cite xref">FIPS204</a>]</span>,
+algorithm -49 in <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>). This profile uses the legacy
+<code>CounterSignature</code> label 7 in the unprotected header. <span>[<a href="#RFC9338" class="cite xref">RFC9338</a>]</span>
+describes the transition to <code>CounterSignatureV2</code>. Verifiers that
+require the additional signature MUST check it against a trusted key.
+The unprotected header alone cannot establish such a requirement.
+For certificate processing the ML-DSA-65 algorithm identifier is
+<code>2.16.840.1.101.3.4.3.18</code> (<code>id-ml-dsa-65</code>). The COSE algorithm
+number is distinct from this object identifier. Private label
+<code>-25900</code> is reserved for timestamp tokens.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="inclusion-and-witnesses">
+<section id="section-5.3">
+        <h3 id="name-inclusion-and-witnesses">
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-inclusion-and-witnesses" class="section-name selfRef">Inclusion and witnesses</a>
+        </h3>
+<p id="section-5.3-1">The statement carries receipts under unprotected header parameter 394
+(<code>receipts</code>, <span>[<a href="#RFC9942" class="cite xref">RFC9942</a>]</span>). A receipt identifies the SHA-256 Merkle tree
+of <span>[<a href="#RFC9162" class="cite xref">RFC9162</a>]</span> by setting protected parameter 395 (<code>vds</code>) to 1. The
+unprotected parameter 396 (<code>vdp</code>) maps proof type -1 to an array of
+byte strings. A single inclusion proof has the following form.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5.3-2">
+<pre>
+vdp = {-1: [bstr .cbor [tree_size, leaf_index, [* sha256_hash]]]}
+</pre><a href="#section-5.3-2" class="pilcrow">¶</a>
+</div>
+<p id="section-5.3-3">Each hash is a 32-byte string. Remove unprotected parameters 394 and
+-25900 from the statement and encode the tagged structure again.
+Compute the leaf hash as <code>SHA-256(0x00 || statement_leaf_bytes)</code>.
+The log signs the recomputed root as a detached <code>COSE_Sign1</code> payload
+with empty external authenticated data.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
+<p id="section-5.3-4">The verifier MUST check inclusion against the signed root and verify
+the log signature on a checkpoint for the same log, size and root.
+The verifier MUST check the C2SP signed note with the log's Ed25519
+key (type 0x01) and check the configured quorum of timestamped witness
+cosignatures (type 0x04). It MUST count only distinct trusted witnesses.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
+<p id="section-5.3-5">Quorum size and independence depend on the relying party's policy.
+For example, under a 3-of-5 independent witness policy, a verifier
+MUST require at least three distinct independent <code>tlog-cosignature</code>
+witnesses from the five named in the policy.<a href="#section-5.3-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="archival-evidence-rfc-4998-rfc-3161">
+<section id="section-5.4">
+        <h3 id="name-archival-evidence-rfc-4998-">
+<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-archival-evidence-rfc-4998-" class="section-name selfRef">Archival evidence (RFC 4998 + RFC 3161)</a>
+        </h3>
+<p id="section-5.4-1">An archive MAY preserve checkpoint or batch Merkle roots through
+algorithm transitions. Under the example 10-year evidence policy,
+an archive MUST encapsulate batch roots in ASN.1 DER <code>EvidenceRecord</code>
+structures <span>[<a href="#RFC4998" class="cite xref">RFC4998</a>]</span> stamped with CMS <code>TimeStampToken</code> values
+<span>[<a href="#RFC3161" class="cite xref">RFC3161</a>]</span>. A timestamp for a root does not determine the instant
+at which a tool executed or guarantee a preservation period.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="commitments-and-selective-disclosure">
+<section id="section-6">
+      <h2 id="name-commitments-and-selective-d">
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-commitments-and-selective-d" class="section-name selfRef">Commitments and selective disclosure</a>
+      </h2>
+<p id="section-6-1">The issuer MUST keep the subject, target, request body, response body
+and effect summary out of the logged capsule in cleartext. For this
+profile, the issuer generates a fresh 32-byte random salt per record
+and places its SHA-256 digest in <code>privacy.salt_commitment</code>.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">For each committed value the issuer computes HMAC-SHA-256 keyed by
+that salt. The input is the UTF-8 field name, one zero byte and the
+deterministic CBOR encoding of the value, in order. The field names
+are <code>principal.subject</code>, <code>operation.target</code>, <code>request</code>, <code>response</code>
+and <code>effect.summary</code>. The output is encoded with the same prefix
+and hexadecimal convention as the capsule identifier.<a href="#section-6-2" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-6-3">
+<pre>
+HMAC-SHA-256(salt_32, field_name || 0x00 || det_cbor(value))
+privacy.salt_commitment = sha256(salt_32)
+</pre><a href="#section-6-3" class="pilcrow">¶</a>
+</div>
+<p id="section-6-4">Here <code>salt_32</code> is the secret 32-byte record salt and <code>||</code> denotes
+byte concatenation. A verifier MUST recompute both commitments when
+checking a disclosure and compare equal-length digests in constant time.<a href="#section-6-4" class="pilcrow">¶</a></p>
+<p id="section-6-5">For presentations of a subset of attributes to multiple verifiers,
+an issuer MAY separately sign the attribute vector with BBS over
+BLS12-381 <span>[<a href="#I-D.irtf-cfrg-bbs-signatures" class="cite xref">I-D.irtf-cfrg-bbs-signatures</a>]</span>. Unlinkable proofs cannot
+hide links revealed by the disclosed attributes themselves.
+<span>[<a href="#RFC9380" class="cite xref">RFC9380</a>]</span> describes the underlying hash-to-curve techniques.
+This document does not specify a BBS proof encoding.<a href="#section-6-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="capsule-grammar">
+<section id="section-7">
+      <h2 id="name-capsule-grammar">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-capsule-grammar" class="section-name selfRef">Capsule grammar</a>
+      </h2>
+<p id="section-7-1">The following Concise Data Definition Language (CDDL) <span>[<a href="#RFC8610" class="cite xref">RFC8610</a>]</span>
+grammar specifies the capsule map for this profile.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<div class="breakable lang-cddl sourcecode" id="section-7-2">
+<pre>
+sha256-digest = tstr .regexp "^sha256:[0-9a-f]{64}$"
+ulid-str      = tstr .regexp "^[0-9A-HJKMNP-TV-Z]{26}$"
+
+verdict-class = "executed" / "blocked" / "denied"
+              / "errored" / "engine_failure" / "timed_out"
+
+risk-tier     = "read" / "write" / "destructive"
+              / "financial" / "external_communication"
+
+ledger-mode   = "standalone" / "chained" / "anchored"
+attest-mode   = "none" / "nitro" / "sev-snp" / "tdx" / "gpu"
+
+agent-action-capsule = {
+  profile: "urn:hivemind:receipts:capsule:1",
+  capsule_id: sha256-digest,
+  action_id: ulid-str,
+  ? retry_of: ulid-str,
+  agent: {
+    ? spiffe_id: tstr,
+    ? agent_card_digest: sha256-digest,
+    ? key_thumbprint: tstr,
+  },
+  principal: {
+    subject_commitment: sha256-digest,
+    ? delegation_chain_digest: sha256-digest,
+    ? token_issuer: tstr,
+    ? token_scopes: [* tstr],
+  },
+  operation: {
+    kind: "mcp" / "a2a" / "http" / "tool" / "other",
+    method: tstr,
+    ? target_commitment: sha256-digest,
+    ? tool_schema_digest: sha256-digest,
+    risk_tier: risk-tier,
+  },
+  request_digest: sha256-digest,
+  verdict_class: verdict-class,
+  ? effect: {
+    status: "confirmed" / "asserted" / "none",
+    ? response_digest: sha256-digest,
+    ? summary_commitment: sha256-digest,
+  },
+  disposition: {
+    ? authority: tstr,
+    ? decision_digest: sha256-digest,
+    ? approval_digest: sha256-digest,
+    ? break_glass: bool,
+  },
+  ? criteria_ref: sha256-digest,
+  ? model: {
+    ? provider: tstr,
+    ? model_id: tstr,
+    ? model_version: tstr,
+    ? region: tstr,
+    ? provider_request_id: tstr,
+  },
+  ? runtime: {
+    ? image_digest: sha256-digest,
+    ? attestation_ref: tstr,
+  },
+  causality: {
+    ? parent_capsule_ids: [* sha256-digest],
+    ? mission_root: sha256-digest,
+    ? trace_id: tstr,
+    ? span_id: tstr,
+    ? a2a_task_id: tstr,
+    ? mcp_request_id: tstr,
+  },
+  assurance: {
+    ledger_mode: ledger-mode,
+    attestation_mode: attest-mode,
+  },
+  privacy: {
+    disclosure_policy_id: tstr,
+    salt_commitment: sha256-digest,
+  },
+  issued_at: tstr,
+  ? extensions: { * tstr =&gt; any },
+}
+</pre><a href="#section-7-2" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="security-considerations">
+<section id="section-8">
+      <h2 id="name-security-considerations">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<p id="section-8-1">Before evaluating signatures a verifier MUST reject non-deterministic
+CBOR, including indefinite lengths, duplicate or unsorted map keys,
+non-shortest encodings and invalid UTF-8. A key identifier only selects
+a candidate key. The verifier MUST establish trust in that key
+independently of the statement.<a href="#section-8-1" class="pilcrow">¶</a></p>
+<p id="section-8-2">Separate issuer and transparency service signing keys and access
+permissions. A compromise of one signing role should not confer the
+other role's ability to sign. A hybrid signature protects against loss
+of one algorithm only if the verifier requires both signatures.<a href="#section-8-2" class="pilcrow">¶</a></p>
+<p id="section-8-3">Two quorums of size Q among N witnesses intersect in at least
+2Q - N witnesses. Preventing conflicting roots at one size by this
+argument requires that the intersection contain an honest witness
+that refuses to sign conflicting checkpoints. For example, two groups
+of three among five can intersect in just one dishonest witness
+(<code>2*3 - 5 = 1</code>).<a href="#section-8-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="privacy-considerations">
+<section id="section-9">
+      <h2 id="name-privacy-considerations">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-privacy-considerations" class="section-name selfRef">Privacy Considerations</a>
+      </h2>
+<p id="section-9-1">Public transparency logs MUST NOT record customer workspace identifiers,
+user email addresses, agent names or tool arguments. A secret 256-bit
+salt limits offline guessing of low-entropy values, but disclosing it
+lets a recipient test guesses against every commitment in that record.
+Even without a salt, identifiers and timestamps can correlate events.<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-9-2">An archive can encrypt the off-log salt under a per-subject or
+per-workspace data encryption key wrapped by a key management service.
+Destroying the key can make that copy inaccessible without modifying
+the Merkle tree. It does not erase copies held by recipients.<a href="#section-9-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="iana-considerations">
+<section id="section-10">
+      <h2 id="name-iana-considerations">
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+      </h2>
+<p id="section-10-1">This document requests registration of two media types in the Media
+Types registry.<a href="#section-10-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-10-2.1">
+          <p id="section-10-2.1.1"><code>application/vnd.hivemind.receipt+cose</code> for the format 1 transparent
+statement (file extension <code>.hvr</code>).<a href="#section-10-2.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-10-2.2">
+          <p id="section-10-2.2.1"><code>application/vnd.hivemind.agent-action-capsule+cbor</code> for the
+capsule payload.<a href="#section-10-2.2.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+</section>
+</div>
+<div id="sec-combined-references">
+<section id="section-11">
+      <h2 id="name-references">
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-references" class="section-name selfRef">References</a>
+      </h2>
+<div id="sec-normative-references">
+<section id="section-11.1">
+        <h3 id="name-normative-references">
+<a href="#section-11.1" class="section-number selfRef">11.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+        </h3>
+<dl class="references">
+<dt id="FIPS204">[FIPS204]</dt>
+        <dd>
+<span class="refAuthor">National Institute of Standards and Technology</span>, <span class="refTitle">"Module-Lattice-Based Digital Signature Standard"</span>, <span class="seriesInfo">FIPS PUB 204</span>, <time datetime="2024-08-13" class="refDate">13 August 2024</time>, <span>&lt;<a href="https://doi.org/10.6028/NIST.FIPS.204">https://doi.org/10.6028/NIST.FIPS.204</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC2119">[RFC2119]</dt>
+        <dd>
+<span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc2119">https://www.rfc-editor.org/info/rfc2119</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+        <dd>
+<span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8174">https://www.rfc-editor.org/info/rfc8174</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8610">[RFC8610]</dt>
+        <dd>
+<span class="refAuthor">Birkholz, H.</span>, <span class="refAuthor">Vigano, C.</span>, and <span class="refAuthor">C. Bormann</span>, <span class="refTitle">"Concise Data Definition Language (CDDL): A Notational Convention to Express Concise Binary Object Representation (CBOR) and JSON Data Structures"</span>, <span class="seriesInfo">RFC 8610</span>, <span class="seriesInfo">DOI 10.17487/RFC8610</span>, <time datetime="2019-06" class="refDate">June 2019</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8610">https://www.rfc-editor.org/info/rfc8610</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8949">[RFC8949]</dt>
+        <dd>
+<span class="refAuthor">Bormann, C.</span> and <span class="refAuthor">P. Hoffman</span>, <span class="refTitle">"Concise Binary Object Representation (CBOR)"</span>, <span class="seriesInfo">RFC 8949</span>, <span class="seriesInfo">DOI 10.17487/RFC8949</span>, <time datetime="2020-12" class="refDate">December 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8949">https://www.rfc-editor.org/info/rfc8949</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9052">[RFC9052]</dt>
+        <dd>
+<span class="refAuthor">Schaad, J.</span>, <span class="refTitle">"CBOR Object Signing and Encryption (COSE): Structures and Process"</span>, <span class="seriesInfo">RFC 9052</span>, <span class="seriesInfo">DOI 10.17487/RFC9052</span>, <time datetime="2022-08" class="refDate">August 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9052">https://www.rfc-editor.org/info/rfc9052</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9162">[RFC9162]</dt>
+        <dd>
+<span class="refAuthor">Laurie, B.</span>, <span class="refAuthor">Messeri, E.</span>, and <span class="refAuthor">R. Stradling</span>, <span class="refTitle">"Certificate Transparency Version 2.0"</span>, <span class="seriesInfo">RFC 9162</span>, <span class="seriesInfo">DOI 10.17487/RFC9162</span>, <time datetime="2021-12" class="refDate">December 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9162">https://www.rfc-editor.org/info/rfc9162</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9597">[RFC9597]</dt>
+        <dd>
+<span class="refAuthor">Looker, T.</span> and <span class="refAuthor">M. B. Jones</span>, <span class="refTitle">"CBOR Web Token (CWT) Claims in COSE Headers"</span>, <span class="seriesInfo">RFC 9597</span>, <span class="seriesInfo">DOI 10.17487/RFC9597</span>, <time datetime="2024-06" class="refDate">June 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9597">https://www.rfc-editor.org/info/rfc9597</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9679">[RFC9679]</dt>
+        <dd>
+<span class="refAuthor">Isobe, K.</span>, <span class="refAuthor">Tschofenig, H.</span>, and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"CBOR Object Signing and Encryption (COSE) Key Thumbprint"</span>, <span class="seriesInfo">RFC 9679</span>, <span class="seriesInfo">DOI 10.17487/RFC9679</span>, <time datetime="2024-12" class="refDate">December 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9679">https://www.rfc-editor.org/info/rfc9679</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9942">[RFC9942]</dt>
+        <dd>
+<span class="refAuthor">Steele, O.</span>, <span class="refAuthor">Birkholz, H.</span>, <span class="refAuthor">Delignat-Lavaud, A.</span>, and <span class="refAuthor">C. Fournet</span>, <span class="refTitle">"CBOR Object Signing and Encryption (COSE) Receipts"</span>, <span class="seriesInfo">RFC 9942</span>, <span class="seriesInfo">DOI 10.17487/RFC9942</span>, <time datetime="2026-06" class="refDate">June 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9942">https://www.rfc-editor.org/info/rfc9942</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9943">[RFC9943]</dt>
+        <dd>
+<span class="refAuthor">Birkholz, H.</span>, <span class="refAuthor">Delignat-Lavaud, A.</span>, <span class="refAuthor">Fournet, C.</span>, <span class="refAuthor">Deshpande, Y.</span>, and <span class="refAuthor">S. Lasker</span>, <span class="refTitle">"An Architecture for Trustworthy and Transparent Digital Supply Chains"</span>, <span class="seriesInfo">RFC 9943</span>, <span class="seriesInfo">DOI 10.17487/RFC9943</span>, <time datetime="2026-06" class="refDate">June 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9943">https://www.rfc-editor.org/info/rfc9943</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9964">[RFC9964]</dt>
+      <dd>
+<span class="refAuthor">Prorock, M.</span> and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)"</span>, <span class="seriesInfo">RFC 9964</span>, <span class="seriesInfo">DOI 10.17487/RFC9964</span>, <time datetime="2026-05" class="refDate">May 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9964">https://www.rfc-editor.org/info/rfc9964</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="sec-informative-references">
+<section id="section-11.2">
+        <h3 id="name-informative-references">
+<a href="#section-11.2" class="section-number selfRef">11.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+        </h3>
+<dl class="references">
+<dt id="I-D.emirdag-scitt-ai-agent-execution">[I-D.emirdag-scitt-ai-agent-execution]</dt>
+        <dd>
+<span class="refAuthor">Emirdag, P.</span> and <span class="refAuthor">D. Feichtinger</span>, <span class="refTitle">"AI Agent Execution Profile of SCITT"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-emirdag-scitt-ai-agent-execution-01</span>, <time datetime="2026-10-12" class="refDate">12 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-emirdag-scitt-ai-agent-execution-01">https://datatracker.ietf.org/doc/html/draft-emirdag-scitt-ai-agent-execution-01</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-scitt-scrapi">[I-D.ietf-scitt-scrapi]</dt>
+        <dd>
+<span class="refAuthor">Birkholz, H.</span>, <span class="refAuthor">Geater, J.</span>, and <span class="refAuthor">A. Delignat-Lavaud</span>, <span class="refTitle">"Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-scitt-scrapi-11</span>, <time datetime="2026-06-26" class="refDate">26 June 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-scitt-scrapi-11">https://datatracker.ietf.org/doc/html/draft-ietf-scitt-scrapi-11</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.irtf-cfrg-bbs-signatures">[I-D.irtf-cfrg-bbs-signatures]</dt>
+        <dd>
+<span class="refAuthor">Looker, T.</span>, <span class="refAuthor">Kalos, V.</span>, <span class="refAuthor">Whitehead, A.</span>, <span class="refAuthor">Lodder, M.</span>, and <span class="refAuthor">G. M. Bernstein</span>, <span class="refTitle">"The BBS Signature Scheme"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-irtf-cfrg-bbs-signatures-15</span>, <time datetime="2026-11-19" class="refDate">19 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bbs-signatures-15">https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bbs-signatures-15</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.mih-scitt-agent-action-capsule">[I-D.mih-scitt-agent-action-capsule]</dt>
+        <dd>
+<span class="refAuthor">Mih, S.</span>, <span class="refTitle">"An Agent Action Capsule Profile for SCITT"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-mih-scitt-agent-action-capsule-06</span>, <time datetime="2026-11-25" class="refDate">25 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-mih-scitt-agent-action-capsule-06">https://datatracker.ietf.org/doc/html/draft-mih-scitt-agent-action-capsule-06</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3161">[RFC3161]</dt>
+        <dd>
+<span class="refAuthor">Adams, C.</span>, <span class="refAuthor">Cain, P.</span>, <span class="refAuthor">Pinkas, D.</span>, and <span class="refAuthor">R. Zuccherato</span>, <span class="refTitle">"Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP)"</span>, <span class="seriesInfo">RFC 3161</span>, <span class="seriesInfo">DOI 10.17487/RFC3161</span>, <time datetime="2001-08" class="refDate">August 2001</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc3161">https://www.rfc-editor.org/info/rfc3161</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC4998">[RFC4998]</dt>
+        <dd>
+<span class="refAuthor">Gondrom, T.</span>, <span class="refAuthor">Brandner, R.</span>, and <span class="refAuthor">U. Pordesch</span>, <span class="refTitle">"Evidence Record Syntax (ERS)"</span>, <span class="seriesInfo">RFC 4998</span>, <span class="seriesInfo">DOI 10.17487/RFC4998</span>, <time datetime="2007-08" class="refDate">August 2007</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc4998">https://www.rfc-editor.org/info/rfc4998</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8785">[RFC8785]</dt>
+        <dd>
+<span class="refAuthor">Rundgren, A.</span>, <span class="refAuthor">Jordan, B.</span>, and <span class="refAuthor">S. Erdtman</span>, <span class="refTitle">"JSON Canonicalization Scheme (JCS)"</span>, <span class="seriesInfo">RFC 8785</span>, <span class="seriesInfo">DOI 10.17487/RFC8785</span>, <time datetime="2020-06" class="refDate">June 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8785">https://www.rfc-editor.org/info/rfc8785</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9338">[RFC9338]</dt>
+        <dd>
+<span class="refAuthor">Schaad, J.</span>, <span class="refTitle">"CBOR Object Signing and Encryption (COSE): Countersignatures"</span>, <span class="seriesInfo">RFC 9338</span>, <span class="seriesInfo">DOI 10.17487/RFC9338</span>, <time datetime="2022-12" class="refDate">December 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9338">https://www.rfc-editor.org/info/rfc9338</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9380">[RFC9380]</dt>
+      <dd>
+<span class="refAuthor">Faz-Hernandez, A.</span>, <span class="refAuthor">Scott, S.</span>, <span class="refAuthor">Sullivan, N.</span>, <span class="refAuthor">Wahby, R. S.</span>, and <span class="refAuthor">C. A. Wood</span>, <span class="refTitle">"Hashing to Elliptic Curves"</span>, <span class="seriesInfo">RFC 9380</span>, <span class="seriesInfo">DOI 10.17487/RFC9380</span>, <time datetime="2023-08" class="refDate">August 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9380">https://www.rfc-editor.org/info/rfc9380</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-A">
+      <h2 id="name-authors-address">
+<a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
+      </h2>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Giovanni De Lillo</span></div>
+<div dir="auto" class="left"><span class="org">Hypereum Ltd</span></div>
+<div dir="auto" class="left"><span class="street-address">71-75 Shelton Street, Covent Garden</span></div>
+<div dir="auto" class="left"><span class="locality">London</span></div>
+<div dir="auto" class="left"><span class="postal-code">WC2H 9JQ</span></div>
+<div dir="auto" class="left"><span class="country-name">United Kingdom</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:security@hivemindax.com" class="email">security@hivemindax.com</a>
+</div>
+<div class="url">
+<span>URI:</span>
+<a href="https://receipts.hivemindax.com" class="url">https://receipts.hivemindax.com</a>
+</div>
+</address>
+</section>
+</div>
+<script></script>
+</body>
+</html>

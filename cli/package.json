@@ -1,0 +1,45 @@
+{
+  "name": "@hypereumhq/receipts",
+  "version": "0.2.0",
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hypereum-innovations/receipts.git",
+    "directory": "cli"
+  },
+  "homepage": "https://receipts.hivemindax.com",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Use hvr to verify signed Hivemind Receipts offline.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "hvr": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0",
+    "@noble/post-quantum": "0.6.1",
+    "fast-xml-parser": "5.11.2"
+  },
+  "optionalDependencies": {
+    "@aws-sdk/client-kms": "3.1075.0",
+    "node-forge": "1.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/node-forge": "^1.3.14",
+    "typescript": "^6.0.3"
+  }
+}

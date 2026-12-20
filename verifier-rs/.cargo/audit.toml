@@ -1,0 +1,40 @@
+# RustSec audit configuration for hivemind-receipts-verify (Cargo.lock in the crate directory).
+#
+# Advisory exceptions and their scope in the locked dependency graph
+#
+# 1. RUSTSEC-2023-0071 (rsa 0.9.10 - Marvin Attack: potential key recovery through timing side channels):
+#    RustSec lists >= 0.10.0 as patched.
+#    Does not reach the verifier: the Marvin Attack is a timing sidechannel on RSA private-key operations
+#    (PKCS#1 v1.5 decryption and private-key signing). hivemind-receipts-verify is an offline public-key
+#    verifier. It holds no RSA private key and neither decrypts nor signs. In src/rfc3161.rs it parses
+#    public keys and verifies public RFC 3161 TimeStampToken and TSA X.509 certificate signatures via
+#    `rsa::pkcs1v15::VerifyingKey::<Sha256>::verify` and its SHA-384 and SHA-512 variants.
+#
+# 2. RUSTSEC-2026-0387 (crypto-bigint 0.5.5 - timing variability in operations intended to be constant-time):
+#    Pulled transitively by `p256 0.13.2` and `p384 0.13.1` -> `elliptic-curve 0.13.8` / `primeorder 0.13.6`
+#    RustSec lists >= 0.7.6 as patched and recommends >= 0.7.9 because 0.7.6 through 0.7.8 were yanked.
+#    Does not reach the verifier: hivemind-receipts-verify performs only public-key ECDSA P-256 / P-384 verification
+#    (`VerifyingKey::verify`) over public keys, public digests, and public signatures. No secret
+#    scalar, private key or secret integer is required on that verification path.
+#
+# 3. RUSTSEC-2024-0436 (paste 1.0.15 - unmaintained warning):
+#    Pulled only by `cel 0.10.0` (a compile-time proc-macro dependency). `cel` is behind the off-by-default
+#    `cel` Cargo feature, so `paste` is not compiled into the default Class-1 or browser WASM builds.
+#
+# 4. RUSTSEC-2026-0543 (chrono 0.4.45 - unmaintained notice):
+#    Pulled transitively only by optional off-by-default features `cedar` (cedar-policy 4.14.0),
+#    `cel` (cel 0.10.0), and `tuf` (tough 0.21.0). Verified absent from default Class-1 and browser
+#    WASM builds (`cargo tree -i chrono` matches 0 packages without `--all-features`).
+#
+# 5. tough 0.21.0:
+#    The locked version includes the fix for RUSTSEC-2020-0024 (patched in >= 0.7.1).
+#    `tough` (with `tokio` and `url`) is behind the off-by-default `tuf` Cargo feature, so it is not compiled
+#    into the default Class-1 or browser WASM builds.
+
+[advisories]
+ignore = [
+    "RUSTSEC-2023-0071",
+    "RUSTSEC-2026-0387",
+    "RUSTSEC-2024-0436",
+    "RUSTSEC-2026-0543",
+]

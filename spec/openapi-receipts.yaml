@@ -1,0 +1,971 @@
+openapi: 3.1.0
+info:
+  title: Hivemind Receipts API (SCITT Transparency Service)
+  version: 2.0.0
+  contact:
+    name: Hypereum
+    url: https://hivemindax.com
+  license:
+    name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+  description: |
+    Receipt registration and public log verification. The health response identifies the service as `receipts-api`.
+    Statements are COSE_Sign1 envelopes (RFC 9052) over deterministic CBOR (RFC 8949 Section 4.2.1).
+    Checkpoints and tiles follow the C2SP `tlog-checkpoint` and `tlog-tiles` conventions.
+    Fetch the signed Trust File v2 with `GET /v1/keys`. Authenticate its root separately.
+    With the receipt, its evidence, the trust file and the pinned root, verification can run offline.
+tags:
+  - name: Public
+    description: Unauthenticated transparency log discovery, status, signed Trust File v2, checkpoints, tiles, and capability-gated receipt bundles
+  - name: Ingest
+    description: API-key authenticated statement registration, commitments-only hosted receipt signing, and entry lookup
+servers:
+  - url: https://api.receipts.hivemindax.com
+    description: Production Receipts API
+  - url: https://receipts.hivemindax.com
+    description: Public Receipts web surface (same-origin proxy for /v1/keys, /v1/r/*, /v1/status, /log/*)
+paths:
+  /health:
+    get:
+      operationId: getReceiptsHealth
+      tags: [Public]
+      summary: Check service health
+      description: Returns service liveness status.
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableError'
+  /v1/status:
+    get:
+      operationId: getReceiptsLogStatus
+      tags: [Public]
+      summary: Public transparency log and witness status
+      description: |
+        Returns public transparency log freshness, tree size, configured witness cosignature status,
+        and the most recent signing fault.
+      responses:
+        '200':
+          description: Current transparency log and witness status snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicLogStatusResponse'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableError'
+  /v1/keys:
+    get:
+      operationId: getReceiptsTrustRoots
+      tags: [Public]
+      summary: Public signed Trust File v2 document
+      description: |
+        Returns the latest signed Trust File v2 document (`version: 2`, keys, logs, issuers,
+        witness policy, required checks, and Ed25519 trust-root signature). The TypeScript parser
+        `parseTrustFileV2` rejects undeclared fields. Supports HTTP conditional requests
+        via `ETag` and `If-None-Match`.
+      parameters:
+        - name: If-None-Match
+          in: header
+          required: false
+          description: Quoted SHA-256 hex ETag from a previous `/v1/keys` response
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Signed Trust File v2 JSON document
+          headers:
+            ETag:
+              description: Quoted SHA-256 hex digest of the canonical trust file body
+              schema:
+                type: string
+            Cache-Control:
+              description: Public cache directive (`public, max-age=60`)
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrustFileV2'
+        '304':
+          description: Trust file unchanged (matches `If-None-Match` ETag)
+        '404':
+          description: No published trust file exists yet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableError'
+  /log/{region}/{generation}/checkpoint:
+    get:
+      operationId: getAnchorLogCheckpoint
+      tags: [Public]
+      summary: Latest regional anchor log C2SP checkpoint
+      description: |
+        Returns the latest C2SP signed-note checkpoint with witness cosignatures for the requested
+        anchor log region (`eu`, `ch`, or `us`) and generation (`1` or higher).
+      parameters:
+        - $ref: '#/components/parameters/LogRegion'
+        - $ref: '#/components/parameters/LogGeneration'
+      responses:
+        '200':
+          description: Cosigned C2SP signed-note checkpoint text
+          headers:
+            Cache-Control:
+              description: Uncached live checkpoint (`no-store`)
+              schema:
+                type: string
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Region, generation, or checkpoint not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableError'
+  /log/{region}/{generation}/tile/{tilePath}:
+    get:
+      operationId: getAnchorLogTile
+      tags: [Public]
+      summary: Immutable C2SP tlog-tiles hash or entry bundle read
+      description: |
+        Returns an immutable Merkle hash tile (`<level>/<N>[.p/<W>]`, e.g. `0/000` or `0/000.p/9`)
+        or C2SP entry bundle tile (`entries/<N>[.p/<W>]`, e.g. `entries/000` or `entries/000.p/9`)
+        for the requested regional anchor log shard. Full tiles carry immutable 1-year caching;
+        partial `.p/<W>` tiles carry short 10-second caching.
+      parameters:
+        - $ref: '#/components/parameters/LogRegion'
+        - $ref: '#/components/parameters/LogGeneration'
+        - name: tilePath
+          in: path
+          required: true
+          description: Canonical C2SP tile path such as `0/000`, `0/000.p/9`, `entries/000`, or `entries/000.p/9`
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Raw C2SP hash tile bytes (32 bytes per hash) or encoded entry bundle bytes
+          headers:
+            Cache-Control:
+              description: Immutable for full tiles (`public, max-age=31536000, immutable`), short-lived for partial tiles (`public, max-age=10`)
+              schema:
+                type: string
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Region, generation, or tile not found or path non-canonical
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableError'
+  /v1/r/{receipt_id}:
+    get:
+      operationId: getSharedReceiptByCapability
+      tags: [Public]
+      summary: Fetch a capability-gated shared receipt bundle
+      description: |
+        Fetches a shared format-2 receipt bundle and public action line using its secret capability
+        token. Use the `X-Receipt-Capability` header to keep the secret out of URLs.
+        `?k=<capability>` and
+        `Authorization: Bearer <capability>` are accepted as backwards-compatible fallbacks.
+        Invalid, missing, or revoked capabilities return `404` to avoid leaking receipt existence.
+      parameters:
+        - name: receipt_id
+          in: path
+          required: true
+          description: Receipt entry identifier (UUID)
+          schema:
+            type: string
+        - name: X-Receipt-Capability
+          in: header
+          required: false
+          description: Preferred secret capability token extracted client-side from the share URL `#<capability>` fragment
+          schema:
+            type: string
+        - name: k
+          in: query
+          required: false
+          description: Backwards-compatible fallback query parameter for the secret capability token (prefer `X-Receipt-Capability` header)
+          schema:
+            type: string
+        - name: format
+          in: query
+          required: false
+          description: Requested output representation (`json`, `hvr`, or `html`)
+          schema:
+            type: string
+            enum: [json, hvr, html]
+      responses:
+        '200':
+          description: "Receipt bundle in the requested format (with `Referrer-Policy: no-referrer` and `Cache-Control: private, no-store`)"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedReceiptJsonResponse'
+            application/vnd.hivemind.receipt-bundle:
+              schema:
+                type: string
+                format: binary
+            text/html:
+              schema:
+                type: string
+        '404':
+          description: Receipt not found or capability token missing, invalid, or revoked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Per-IP rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitError'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableError'
+  /v1/entries:
+    post:
+      operationId: registerSignedStatement
+      tags: [Ingest]
+      summary: Register a pre-signed COSE_Sign1 statement
+      description: |
+        Registers a pre-signed `COSE_Sign1` statement (at most 65,535 bytes) signed by a live
+        issuer key belonging to the caller workspace's active shard. Returns `202` when queued
+        for sequencing or `200` when the exact statement was already registered.
+      security:
+        - receiptsApiKeyWrite: []
+      requestBody:
+        required: true
+        content:
+          application/cose:
+            schema:
+              type: string
+              format: binary
+          application/scitt-statement+cose:
+            schema:
+              type: string
+              format: binary
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterStatementRequest'
+      responses:
+        '200':
+          description: Statement was already registered (idempotent acknowledgement)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterStatementResponse'
+        '202':
+          description: Statement accepted and queued for Merkle sequencing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterStatementResponse'
+        '400':
+          description: Malformed JSON or empty statement body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing, invalid, or revoked Receipts API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Insufficient API key scope, issuer mismatch, or unregistered issuer key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Statement exceeds maximum allowed size (65,535 bytes)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Malformed COSE_Sign1 envelope, missing kid, invalid signature, or region unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Ingest rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitError'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableError'
+  /v1/receipts:
+    post:
+      operationId: createHostSignedReceipt
+      tags: [Ingest]
+      summary: Create a host-signed commitments-only receipt
+      description: |
+        Send `sha256:<64-hex>` digests and metadata. Raw argument, prompt and response fields return 422.
+        The service signs a profile-2 capsule and queues it for log inclusion.
+      security:
+        - receiptsApiKeyWrite: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HostSignedReceiptRequest'
+      responses:
+        '200':
+          description: Equivalent receipt was already registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HostSignedReceiptResponse'
+        '202':
+          description: Host-signed transparent receipt accepted and queued for sequencing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HostSignedReceiptResponse'
+        '400':
+          description: Invalid JSON body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing, invalid, or revoked Receipts API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: API key lacks write scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request body exceeds maximum size
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Disallowed/invalid field or requested region unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidFieldError'
+        '429':
+          description: Workspace ingest rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitError'
+        '503':
+          description: Signing or storage unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableError'
+  /v1/entries/{entry_id}:
+    get:
+      operationId: getRegisteredEntry
+      tags: [Ingest]
+      summary: Retrieve a registered entry and proof bundle
+      description: |
+        Retrieves a workspace-scoped transparency log entry by identifier. Returns `202` while
+        still pending sequencing, or `200` with the statement, format-2 COSE receipt, shard
+        checkpoint, anchor proof, and self-contained `.hvr` bundle once integrated.
+      security:
+        - receiptsApiKeyRead: []
+        - receiptsApiKeyWrite: []
+      parameters:
+        - name: entry_id
+          in: path
+          required: true
+          description: Entry identifier returned by `POST /v1/entries` or `POST /v1/receipts`
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Integrated entry metadata, proofs, and optional assembled `.hvr` bundle
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IntegratedEntryResponse'
+        '202':
+          description: Entry is accepted and pending Merkle sequencing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PendingEntryResponse'
+        '401':
+          description: Missing, invalid, or revoked Receipts API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Entry not found in caller workspace
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Workspace read rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitError'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableError'
+components:
+  parameters:
+    LogRegion:
+      name: region
+      in: path
+      required: true
+      description: Regional anchor log residency shard (`eu`, `ch`, or `us`)
+      schema:
+        type: string
+        enum: [eu, ch, us]
+    LogGeneration:
+      name: generation
+      in: path
+      required: true
+      description: Positive integer log generation (starts at `1`; increments on log key rotation)
+      schema:
+        type: integer
+        minimum: 1
+  securitySchemes:
+    receiptsApiKeyRead:
+      type: http
+      scheme: bearer
+      description: Workspace-scoped Hivemind Receipts API key (`hrk_live_...`) with `read` permission
+    receiptsApiKeyWrite:
+      type: http
+      scheme: bearer
+      description: Workspace-scoped Hivemind Receipts API key (`hrk_live_...`) with `write` permission
+  schemas:
+    HealthResponse:
+      type: object
+      required: [status, service]
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        service:
+          type: string
+          enum: [receipts-api]
+    PublicLogStatusResponse:
+      type: object
+      required: [log, witnesses, last_signing_fault]
+      additionalProperties: false
+      properties:
+        log:
+          type: object
+          required: [origin, tree_size, last_checkpoint_at]
+          additionalProperties: false
+          properties:
+            origin:
+              type: string
+            tree_size:
+              type: integer
+              minimum: 0
+            last_checkpoint_at:
+              type: [string, 'null']
+              format: date-time
+        witnesses:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicWitnessStatus'
+        last_signing_fault:
+          type: [object, 'null']
+          required: [at, phase, error_code]
+          additionalProperties: false
+          properties:
+            at:
+              type: string
+              format: date-time
+            phase:
+              type: string
+            error_code:
+              type: string
+    PublicWitnessStatus:
+      type: object
+      required: [name, operator, independent, last_cosigned, last_call, last_error]
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+        operator:
+          type: string
+        independent:
+          type: boolean
+        last_cosigned:
+          type: [object, 'null']
+          required: [size, at]
+          additionalProperties: false
+          properties:
+            size:
+              type: integer
+              minimum: 0
+            at:
+              type: string
+              format: date-time
+        last_call:
+          type: [object, 'null']
+          required: [size, at, outcome, detail]
+          additionalProperties: false
+          properties:
+            size:
+              type: integer
+              minimum: 0
+            at:
+              type: string
+              format: date-time
+            outcome:
+              type: string
+            detail:
+              type: [string, 'null']
+        last_error:
+          type: [object, 'null']
+          required: [at, outcome, http_status, reason]
+          additionalProperties: false
+          properties:
+            at:
+              type: string
+              format: date-time
+            outcome:
+              type: string
+            http_status:
+              type: [integer, 'null']
+            reason:
+              type: string
+    TrustFileV2:
+      type: object
+      required: [version, keys, logs, issuers, witness_policy, required_checks]
+      additionalProperties: false
+      properties:
+        version:
+          type: integer
+          const: 2
+        keys:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/TrustKeyV2'
+        logs:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/TrustLogV2'
+        issuers:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrustIssuerV2'
+        witness_policy:
+          type: object
+          required: [quorum, witnesses]
+          additionalProperties: false
+          properties:
+            quorum:
+              type: integer
+              minimum: 1
+            witnesses:
+              type: array
+              minItems: 1
+              items:
+                $ref: '#/components/schemas/TrustWitnessV2'
+        required_checks:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        signature:
+          type: object
+          required: [kid, alg, value]
+          additionalProperties: false
+          properties:
+            kid:
+              type: string
+              pattern: '^[A-Za-z0-9_-]{1,128}$'
+            alg:
+              type: string
+              enum: [EdDSA]
+            value:
+              type: string
+              pattern: '^[A-Za-z0-9_-]{86}$'
+    TrustKeyV2:
+      type: object
+      required: [kid, public_key, alg, valid_from]
+      additionalProperties: false
+      properties:
+        kid:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{1,128}$'
+        public_key:
+          type: string
+          description: Base64url-encoded COSE_Key (CBOR)
+          pattern: '^[A-Za-z0-9_-]+$'
+        alg:
+          type: string
+          enum: [EdDSA, ES256, ES384, ML-DSA-44, ML-DSA-65, ML-DSA-87]
+        valid_from:
+          type: integer
+          minimum: 0
+          description: Whole seconds since Unix epoch
+        valid_until:
+          type: integer
+          minimum: 0
+        revoked_at:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          maxLength: 200
+    TrustLogV2:
+      type: object
+      required: [origin, kid, operator]
+      additionalProperties: false
+      properties:
+        origin:
+          type: string
+        kid:
+          type: string
+        operator:
+          type: string
+    TrustIssuerV2:
+      type: object
+      required: [id, keys, complete]
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          pattern: '^iss_[a-z0-9]{8,64}$'
+        keys:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        verified_domain:
+          type: string
+        complete:
+          type: boolean
+    TrustWitnessV2:
+      type: object
+      required: [name, key, operator, independent]
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+        key:
+          type: string
+          description: C2SP cosignature verifier string (`<name>+<8-hex-id>+<base64(0x04 || ed25519_pub)>`)
+        operator:
+          type: string
+        independent:
+          type: boolean
+    SharedReceiptJsonResponse:
+      type: object
+      required: [entry_id, shard_origin, entry_index, integrated_at, action_line, bundle]
+      properties:
+        entry_id:
+          type: string
+        shard_origin:
+          type: string
+        entry_index:
+          type: integer
+          minimum: 0
+        integrated_at:
+          type: string
+          format: date-time
+        action_line:
+          type: object
+        bundle:
+          type: object
+    RegisterStatementRequest:
+      type: object
+      properties:
+        statement:
+          type: string
+          description: Base64 or base64url-encoded COSE_Sign1 statement
+        statement_cbor:
+          type: string
+          description: Alias for `statement`
+        connection_id:
+          type: [string, 'null']
+        region:
+          type: string
+          enum: [eu, ch, us]
+    RegisterStatementResponse:
+      type: object
+      required: [entry_id, state, already_registered]
+      properties:
+        entry_id:
+          type: string
+        state:
+          type: string
+          enum: [pending, integrated]
+        already_registered:
+          type: boolean
+    HostSignedReceiptRequest:
+      type: object
+      required: [agent, method, request_digest]
+      additionalProperties: false
+      properties:
+        agent:
+          oneOf:
+            - type: string
+            - type: object
+              additionalProperties: false
+              properties:
+                id: { type: string }
+                name: { type: string }
+                model_id: { type: string }
+                framework: { type: string }
+                key_thumbprint: { type: string }
+        platform:
+          type: string
+        method:
+          type: string
+        risk_tier:
+          type: string
+          enum: [read, write, destructive, financial, external_communication]
+        verdict_class:
+          type: string
+          enum: [executed, blocked, denied, errored, engine_failure, timed_out]
+        verdict:
+          oneOf:
+            - type: string
+              enum: [executed, blocked, denied, errored, engine_failure, timed_out]
+            - type: object
+              additionalProperties: false
+              properties:
+                decision:
+                  type: string
+                  enum: [allow, deny]
+                policy_id:
+                  type: string
+                evaluation_ms:
+                  type: number
+                  minimum: 0
+        request_digest:
+          type: string
+          pattern: '^sha256:[0-9a-f]{64}$'
+        response_digest:
+          type: string
+          pattern: '^sha256:[0-9a-f]{64}$'
+        target_commitment:
+          type: string
+          pattern: '^sha256:[0-9a-f]{64}$'
+        subject_commitment:
+          type: string
+          pattern: '^sha256:[0-9a-f]{64}$'
+        summary_commitment:
+          type: string
+          pattern: '^sha256:[0-9a-f]{64}$'
+        principal_subject_hash:
+          type: string
+          pattern: '^sha256:[0-9a-f]{64}$'
+        effect_digest:
+          type: string
+          pattern: '^sha256:[0-9a-f]{64}$'
+        run_id:
+          type: string
+        sequence_number:
+          type: integer
+          minimum: 0
+        prev_capsule_hash:
+          type: string
+          pattern: '^sha256:[0-9a-f]{64}$'
+        connection_id:
+          type: [string, 'null']
+        region:
+          type: string
+          enum: [eu, ch, us]
+        authority:
+          type: string
+    HostSignedReceiptResponse:
+      type: object
+      required: [entry_id, state, already_registered, capsule_id, statement_cbor, field_salts]
+      properties:
+        entry_id:
+          type: string
+        state:
+          type: string
+          enum: [pending, integrated]
+        already_registered:
+          type: boolean
+        capsule_id:
+          type: string
+        statement_cbor:
+          type: string
+        field_salts:
+          type: object
+          additionalProperties:
+            type: string
+        action_line:
+          type: string
+        action_line_text:
+          type: string
+        action_line_parts:
+          type: object
+    PendingEntryResponse:
+      type: object
+      required: [entry_id, state, received_at]
+      properties:
+        entry_id:
+          type: string
+        state:
+          type: string
+          enum: [pending]
+        received_at:
+          type: string
+          format: date-time
+    IntegratedEntryResponse:
+      type: object
+      required:
+        - entry_id
+        - state
+        - shard_origin
+        - entry_index
+        - leaf_hash
+        - statement
+        - receipt
+        - received_at
+        - integrated_at
+        - checkpoint_size
+        - checkpoint
+        - anchor
+      properties:
+        entry_id:
+          type: string
+        state:
+          type: string
+          enum: [integrated]
+        shard_origin:
+          type: string
+        entry_index:
+          type: integer
+          minimum: 0
+        leaf_hash:
+          type: string
+        statement:
+          type: string
+        receipt:
+          type: string
+        received_at:
+          type: string
+          format: date-time
+        integrated_at:
+          type: string
+          format: date-time
+        checkpoint_size:
+          type: integer
+          minimum: 1
+        checkpoint:
+          type: string
+        anchor:
+          type: [object, 'null']
+          required: [origin, index, tree_size, inclusion, anchored_at]
+          properties:
+            origin: { type: string }
+            index: { type: integer, minimum: 0 }
+            tree_size: { type: integer, minimum: 1 }
+            inclusion: { type: string }
+            anchored_at: { type: string, format: date-time }
+        bundle_cbor:
+          type: string
+        action_line:
+          type: string
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        reason:
+          type: string
+        state:
+          type: string
+    InvalidFieldError:
+      type: object
+      properties:
+        error:
+          type: string
+        field:
+          type: string
+        state:
+          type: string
+    RateLimitError:
+      type: object
+      required: [error, retry_after_seconds]
+      properties:
+        error:
+          type: string
+          enum: [rate_limit_exceeded]
+        retry_after_seconds:
+          type: integer
+          minimum: 1
+    ServiceUnavailableError:
+      type: object
+      properties:
+        error:
+          type: string
+        state:
+          type: string
+        reason:
+          type: string

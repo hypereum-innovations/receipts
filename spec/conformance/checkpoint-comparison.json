@@ -1,0 +1,3630 @@
+{
+ "suite": "hivemind-receipts-checkpoint-comparison",
+ "note": "Comparisons of two signed checkpoints of one log. Each case gives the two checkpoints, a signed trust file with the trust root keys that verify it, and, where given, a consistency proof (sizes and base64 node hashes). `expect` is the whole report a comparison must give: the verdict, whether equivocation is proven, the origin, a summary of each checkpoint and the reason. The log has seven entries; its fork rewrote entry 1. Every case appears twice, the second time with the checkpoints in the other order. A conflict is proven only by the same size with different roots, a signed empty tree with another root, or proof nodes that rebuild the larger root and give another root at the smaller size; any other proof that does not verify is invalid input. Every key here is a test key made from the seed written beside it, used for these cases and nothing else.",
+ "test_keys": [
+  {
+   "label": "trust-root",
+   "kid": "comparison-trust-root",
+   "seed_hex": "5b3c52d275626c94139847914d313c01d35bf574daf4b69799e09f2f80b74364",
+   "note_verifier": null
+  },
+  {
+   "label": "log",
+   "kid": "comparison-log",
+   "seed_hex": "6b66454a33fb57d715d3691a06aeace05906a41965108d20b385a2a573539393",
+   "note_verifier": "comparison.vectors.example/log/1+1af6a252+Adb9eq2Tw9IMQ9lDN2zaosoASg3w8f/671j1dZIAzbwg"
+  },
+  {
+   "label": "other-log",
+   "kid": "comparison-other-log",
+   "seed_hex": "63ed0f0e1f853a7a50661ca1a8b77c431d660e6f6b5c084f3568d99d05631628",
+   "note_verifier": "other-log.vectors.example/log/1+913dd847+AbMAC4whQI5fS9O/inMtfrjYZBedMRaoOpuTOxlps4V0"
+  },
+  {
+   "label": "unpinned",
+   "kid": "comparison-unpinned",
+   "seed_hex": "28b9932a3eac63260a3b55f2c1659669f8e49a1b54ce44cb3a23d94edbe87803",
+   "note_verifier": null
+  },
+  {
+   "label": "witness",
+   "kid": "comparison-witness",
+   "seed_hex": "e283e9bc4e86bed4b332eb02515ac808f49436578ea43e081196e542f254bcf2",
+   "note_verifier": null
+  }
+ ],
+ "log": {
+  "origin": "comparison.vectors.example/log/1",
+  "entries": [
+   "entry-0",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "entry-4",
+   "entry-5",
+   "entry-6"
+  ],
+  "fork": {
+   "index": 1,
+   "entry": "entry-1-rewritten"
+  }
+ },
+ "cases": [
+  {
+   "name": "sizes 7 and 7, same root",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "CONSISTENT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "checkpoints are identical at tree size 7"
+   }
+  },
+  {
+   "name": "sizes 7 and 7, same root, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "CONSISTENT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "checkpoints are identical at tree size 7"
+   }
+  },
+  {
+   "name": "sizes 7 and 7, honest and fork",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nBCOZ4mhGvae3gUydJikAO4+Ycb1FX5pGSu98bYMM9zs=\n\n— comparison.vectors.example/log/1 GvaiUsgrj86OXwZoTqV26AuOxFvqAJ+lDCBa67aEYwtganpM6cs/ipVndn5Y4mfOWvkSR0lJpp9iFwYzgu2eQ/xDtgc=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "EQUIVOCATION_PROVEN",
+    "equivocation_proven": true,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "direct split-view fork at tree size 7: root 9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d != 042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b"
+   }
+  },
+  {
+   "name": "sizes 7 and 7, honest and fork, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nBCOZ4mhGvae3gUydJikAO4+Ycb1FX5pGSu98bYMM9zs=\n\n— comparison.vectors.example/log/1 GvaiUsgrj86OXwZoTqV26AuOxFvqAJ+lDCBa67aEYwtganpM6cs/ipVndn5Y4mfOWvkSR0lJpp9iFwYzgu2eQ/xDtgc=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "EQUIVOCATION_PROVEN",
+    "equivocation_proven": true,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "direct split-view fork at tree size 7: root 042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b != 9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, the log's proof",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "LyelCCwdQq+kiKw1Cp/EOQwIT1T3Hs3/hZ6Y24QptHk=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "CONSISTENT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof verifies from tree size 3 to 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, the log's proof, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "LyelCCwdQq+kiKw1Cp/EOQwIT1T3Hs3/hZ6Y24QptHk=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "CONSISTENT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof verifies from tree size 3 to 7"
+   }
+  },
+  {
+   "name": "sizes 4 and 7, honest, the log's proof",
+   "checkpoint_a": "comparison.vectors.example/log/1\n4\nJWueiCXl03CkrgBdCQHqKRl34pJ/XPjj5yZg3QlRnts=\n\n— comparison.vectors.example/log/1 GvaiUpypvANW8F03mcCzYsg0Le0Q9SHoAeIfwRml34W9zOlW4TGfVlpHxXJyGSVtjS0PxUkxelbH4KOXStqsmZeEkAo=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 4,
+    "second_size": 7,
+    "hashes": [
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "CONSISTENT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 4,
+     "root_hash": "256b9e8825e5d370a4ae005d0901ea291977e2927f5cf8e3e72660dd09519edb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof verifies from tree size 4 to 7"
+   }
+  },
+  {
+   "name": "sizes 4 and 7, honest, the log's proof, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n4\nJWueiCXl03CkrgBdCQHqKRl34pJ/XPjj5yZg3QlRnts=\n\n— comparison.vectors.example/log/1 GvaiUpypvANW8F03mcCzYsg0Le0Q9SHoAeIfwRml34W9zOlW4TGfVlpHxXJyGSVtjS0PxUkxelbH4KOXStqsmZeEkAo=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 4,
+    "second_size": 7,
+    "hashes": [
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "CONSISTENT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 4,
+     "root_hash": "256b9e8825e5d370a4ae005d0901ea291977e2927f5cf8e3e72660dd09519edb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof verifies from tree size 4 to 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, no proof",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "CANNOT_CHECK",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "tree sizes differ (3 vs 7) and no consistency proof was supplied"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, no proof, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "CANNOT_CHECK",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "tree sizes differ (3 vs 7) and no consistency proof was supplied"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, first node changed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "hJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "LyelCCwdQq+kiKw1Cp/EOQwIT1T3Hs3/hZ6Y24QptHk=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, first node changed, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "hJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "LyelCCwdQq+kiKw1Cp/EOQwIT1T3Hs3/hZ6Y24QptHk=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, last node changed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "LyelCCwdQq+kiKw1Cp/EOQwIT1T3Hs3/hZ6Y24QptHk=",
+     "ZCnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, last node changed, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "LyelCCwdQq+kiKw1Cp/EOQwIT1T3Hs3/hZ6Y24QptHk=",
+     "ZCnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, path one node short",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "LyelCCwdQq+kiKw1Cp/EOQwIT1T3Hs3/hZ6Y24QptHk="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, path one node short, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "LyelCCwdQq+kiKw1Cp/EOQwIT1T3Hs3/hZ6Y24QptHk="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, path one node long",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "LyelCCwdQq+kiKw1Cp/EOQwIT1T3Hs3/hZ6Y24QptHk=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, path one node long, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "LyelCCwdQq+kiKw1Cp/EOQwIT1T3Hs3/hZ6Y24QptHk=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, proof that names sizes 2 and 7",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 2,
+    "second_size": 7,
+    "hashes": [
+     "sXAD4LO7yB/hFu2xQMOXJyVIScxGUrD3xPJvi52fmH0=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "consistency proof is for tree sizes 2 -> 7, expected 3 -> 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, proof that names sizes 2 and 7, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 2,
+    "second_size": 7,
+    "hashes": [
+     "sXAD4LO7yB/hFu2xQMOXJyVIScxGUrD3xPJvi52fmH0=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "consistency proof is for tree sizes 2 -> 7, expected 3 -> 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, the proof of the forked log",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "RXGLNM4bu9qrC4g3JwjC2dp+IghFxO3BVv/ApLG0EDA=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "sizes 3 and 7, honest, the proof of the forked log, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "RXGLNM4bu9qrC4g3JwjC2dp+IghFxO3BVv/ApLG0EDA=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "size 3 honest and size 7 fork, the forked log's proof",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nBCOZ4mhGvae3gUydJikAO4+Ycb1FX5pGSu98bYMM9zs=\n\n— comparison.vectors.example/log/1 GvaiUsgrj86OXwZoTqV26AuOxFvqAJ+lDCBa67aEYwtganpM6cs/ipVndn5Y4mfOWvkSR0lJpp9iFwYzgu2eQ/xDtgc=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "RXGLNM4bu9qrC4g3JwjC2dp+IghFxO3BVv/ApLG0EDA=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "EQUIVOCATION_PROVEN",
+    "equivocation_proven": true,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes rebuild the signed root at tree size 7 and give another root at tree size 3"
+   }
+  },
+  {
+   "name": "size 3 honest and size 7 fork, the forked log's proof, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nBCOZ4mhGvae3gUydJikAO4+Ycb1FX5pGSu98bYMM9zs=\n\n— comparison.vectors.example/log/1 GvaiUsgrj86OXwZoTqV26AuOxFvqAJ+lDCBa67aEYwtganpM6cs/ipVndn5Y4mfOWvkSR0lJpp9iFwYzgu2eQ/xDtgc=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "BJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "RXGLNM4bu9qrC4g3JwjC2dp+IghFxO3BVv/ApLG0EDA=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "EQUIVOCATION_PROVEN",
+    "equivocation_proven": true,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes rebuild the signed root at tree size 7 and give another root at tree size 3"
+   }
+  },
+  {
+   "name": "size 4 honest and size 7 fork, the forked log's proof",
+   "checkpoint_a": "comparison.vectors.example/log/1\n4\nJWueiCXl03CkrgBdCQHqKRl34pJ/XPjj5yZg3QlRnts=\n\n— comparison.vectors.example/log/1 GvaiUpypvANW8F03mcCzYsg0Le0Q9SHoAeIfwRml34W9zOlW4TGfVlpHxXJyGSVtjS0PxUkxelbH4KOXStqsmZeEkAo=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nBCOZ4mhGvae3gUydJikAO4+Ycb1FX5pGSu98bYMM9zs=\n\n— comparison.vectors.example/log/1 GvaiUsgrj86OXwZoTqV26AuOxFvqAJ+lDCBa67aEYwtganpM6cs/ipVndn5Y4mfOWvkSR0lJpp9iFwYzgu2eQ/xDtgc=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 4,
+    "second_size": 7,
+    "hashes": [
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 4,
+     "root_hash": "256b9e8825e5d370a4ae005d0901ea291977e2927f5cf8e3e72660dd09519edb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 4 and 7"
+   }
+  },
+  {
+   "name": "size 4 honest and size 7 fork, the forked log's proof, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nBCOZ4mhGvae3gUydJikAO4+Ycb1FX5pGSu98bYMM9zs=\n\n— comparison.vectors.example/log/1 GvaiUsgrj86OXwZoTqV26AuOxFvqAJ+lDCBa67aEYwtganpM6cs/ipVndn5Y4mfOWvkSR0lJpp9iFwYzgu2eQ/xDtgc=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n4\nJWueiCXl03CkrgBdCQHqKRl34pJ/XPjj5yZg3QlRnts=\n\n— comparison.vectors.example/log/1 GvaiUpypvANW8F03mcCzYsg0Le0Q9SHoAeIfwRml34W9zOlW4TGfVlpHxXJyGSVtjS0PxUkxelbH4KOXStqsmZeEkAo=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 4,
+    "second_size": 7,
+    "hashes": [
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 4,
+     "root_hash": "256b9e8825e5d370a4ae005d0901ea291977e2927f5cf8e3e72660dd09519edb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 4 and 7"
+   }
+  },
+  {
+   "name": "size 3 honest and size 7 fork, the forked log's proof with one node changed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nBCOZ4mhGvae3gUydJikAO4+Ycb1FX5pGSu98bYMM9zs=\n\n— comparison.vectors.example/log/1 GvaiUsgrj86OXwZoTqV26AuOxFvqAJ+lDCBa67aEYwtganpM6cs/ipVndn5Y4mfOWvkSR0lJpp9iFwYzgu2eQ/xDtgc=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "hJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "RXGLNM4bu9qrC4g3JwjC2dp+IghFxO3BVv/ApLG0EDA=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "size 3 honest and size 7 fork, the forked log's proof with one node changed, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nBCOZ4mhGvae3gUydJikAO4+Ycb1FX5pGSu98bYMM9zs=\n\n— comparison.vectors.example/log/1 GvaiUsgrj86OXwZoTqV26AuOxFvqAJ+lDCBa67aEYwtganpM6cs/ipVndn5Y4mfOWvkSR0lJpp9iFwYzgu2eQ/xDtgc=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 3,
+    "second_size": 7,
+    "hashes": [
+     "hJ19zbVrz+vTEzBMmDnxlqPUtu873AsIKY+TrIGR8Kg=",
+     "J0ebarMh0u5HdFL2i6UndI6GPK/o+9HfK/idFXDRtpc=",
+     "RXGLNM4bu9qrC4g3JwjC2dp+IghFxO3BVv/ApLG0EDA=",
+     "5CnFtcyqlSPDcpfxhGdm+QMTfoIZXFGZ5r5XEw0QBsg="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "RFC 9162 consistency proof nodes do not rebuild the signed root at tree size 7, which shows nothing about the log between tree sizes 3 and 7"
+   }
+  },
+  {
+   "name": "size 0 with the empty-tree root and size 7, no proof",
+   "checkpoint_a": "comparison.vectors.example/log/1\n0\n47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\n\n— comparison.vectors.example/log/1 GvaiUiduxAA7QRX1za66sNt47Hff6cvAwDldzPEGk8sZTNLwaySqKwL/s9FL7ET+vOWs4HI5BsN+VgqNDSugrsY2+Qo=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "CONSISTENT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 0,
+     "root_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "valid empty tree (size 0) is consistent with tree size 7"
+   }
+  },
+  {
+   "name": "size 0 with the empty-tree root and size 7, no proof, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n0\n47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\n\n— comparison.vectors.example/log/1 GvaiUiduxAA7QRX1za66sNt47Hff6cvAwDldzPEGk8sZTNLwaySqKwL/s9FL7ET+vOWs4HI5BsN+VgqNDSugrsY2+Qo=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "CONSISTENT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 0,
+     "root_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "valid empty tree (size 0) is consistent with tree size 7"
+   }
+  },
+  {
+   "name": "size 0 with another root and size 7",
+   "checkpoint_a": "comparison.vectors.example/log/1\n0\nXJvr4/VbStE7PpKI9sen+qCOVyiB1lKOWdRT8/JflyI=\n\n— comparison.vectors.example/log/1 GvaiUgDzUKLWkUwRG3VDjmkc1zfnAUI8DD0BqqWE5eAnqGHvXc/eDvVPOTZgNNULWBZvwPOmz+iEhhc+pRQtpPbJrQQ=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "EQUIVOCATION_PROVEN",
+    "equivocation_proven": true,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 0,
+     "root_hash": "5c9bebe3f55b4ad13b3e9288f6c7a7faa08e572881d6528e59d453f3f25f9722",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "signed empty tree (size 0) carries invalid root hash 5c9bebe3f55b4ad13b3e9288f6c7a7faa08e572881d6528e59d453f3f25f9722 (expected e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855)"
+   }
+  },
+  {
+   "name": "size 0 with another root and size 7, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n0\nXJvr4/VbStE7PpKI9sen+qCOVyiB1lKOWdRT8/JflyI=\n\n— comparison.vectors.example/log/1 GvaiUgDzUKLWkUwRG3VDjmkc1zfnAUI8DD0BqqWE5eAnqGHvXc/eDvVPOTZgNNULWBZvwPOmz+iEhhc+pRQtpPbJrQQ=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "EQUIVOCATION_PROVEN",
+    "equivocation_proven": true,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 0,
+     "root_hash": "5c9bebe3f55b4ad13b3e9288f6c7a7faa08e572881d6528e59d453f3f25f9722",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "signed empty tree (size 0) carries invalid root hash 5c9bebe3f55b4ad13b3e9288f6c7a7faa08e572881d6528e59d453f3f25f9722 (expected e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855)"
+   }
+  },
+  {
+   "name": "size 0 with the empty-tree root and size 7, a proof with a node",
+   "checkpoint_a": "comparison.vectors.example/log/1\n0\n47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\n\n— comparison.vectors.example/log/1 GvaiUiduxAA7QRX1za66sNt47Hff6cvAwDldzPEGk8sZTNLwaySqKwL/s9FL7ET+vOWs4HI5BsN+VgqNDSugrsY2+Qo=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 0,
+    "second_size": 7,
+    "hashes": [
+     "kTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 0,
+     "root_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "malformed consistency proof from empty tree size 0 to 7"
+   }
+  },
+  {
+   "name": "size 0 with the empty-tree root and size 7, a proof with a node, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n0\n47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\n\n— comparison.vectors.example/log/1 GvaiUiduxAA7QRX1za66sNt47Hff6cvAwDldzPEGk8sZTNLwaySqKwL/s9FL7ET+vOWs4HI5BsN+VgqNDSugrsY2+Qo=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "consistency_proof": {
+    "first_size": 0,
+    "second_size": 7,
+    "hashes": [
+     "kTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0="
+    ]
+   },
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 0,
+     "root_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "malformed consistency proof from empty tree size 0 to 7"
+   }
+  },
+  {
+   "name": "two origins",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "other-log.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— other-log.vectors.example/log/1 kT3YR5vhVV2Dhe8zNo7Ee7w9GWwO2YXEUFmBnBa2gQOUFTECL0ZZT0ADfp9E1JCDGfzfnNnGG3aQSjz2t4/KoDLfSAA=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": null,
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": []
+    },
+    "checkpoint_b": {
+     "origin": "other-log.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": []
+    },
+    "reason": "checkpoints have different origins: comparison.vectors.example/log/1 vs other-log.vectors.example/log/1"
+   }
+  },
+  {
+   "name": "two origins, reversed",
+   "checkpoint_a": "other-log.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— other-log.vectors.example/log/1 kT3YR5vhVV2Dhe8zNo7Ee7w9GWwO2YXEUFmBnBa2gQOUFTECL0ZZT0ADfp9E1JCDGfzfnNnGG3aQSjz2t4/KoDLfSAA=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": null,
+    "checkpoint_a": {
+     "origin": "other-log.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": []
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": []
+    },
+    "reason": "checkpoints have different origins: other-log.vectors.example/log/1 vs comparison.vectors.example/log/1"
+   }
+  },
+  {
+   "name": "one checkpoint signed by a key that is not pinned",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nBCOZ4mhGvae3gUydJikAO4+Ycb1FX5pGSu98bYMM9zs=\n\n— comparison.vectors.example/log/1 7MuAnEB4OcCcA+2AFpkzQtqUFTj6FtLx3aTM952jq/7B0ST0PKw+TiX3GPWFzXhzuRJKpcf+zH0twyRVXO1osqYVxAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b",
+     "signer_key_ids": []
+    },
+    "reason": "checkpoint B does not carry a valid origin-bound log signature for comparison.vectors.example/log/1"
+   }
+  },
+  {
+   "name": "one checkpoint signed by a key that is not pinned, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nBCOZ4mhGvae3gUydJikAO4+Ycb1FX5pGSu98bYMM9zs=\n\n— comparison.vectors.example/log/1 7MuAnEB4OcCcA+2AFpkzQtqUFTj6FtLx3aTM952jq/7B0ST0PKw+TiX3GPWFzXhzuRJKpcf+zH0twyRVXO1osqYVxAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-log",
+      "public_key": "pQEBAk5jb21wYXJpc29uLWxvZwMnIAYhWCDW_Xqtk8PSDEPZQzds2qLKAEoN8PH_-u9Y9XWSAM28IA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "comparison.vectors.example/log/1",
+      "kid": "comparison-log",
+      "operator": "Comparison Vectors Operator"
+     },
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "3IIE6l3-hW8DbN_M0LyOA-jvZnVEc9X-4d-Ls3zqjI0DPcOD_QJHGp9dM4t-1x_YshZpxScT2QxCupG1StP1BA"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "INVALID_INPUT",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "042399e26846bda7b7814c9d2629003b8f9871bd455f9a464aef7c6d830cf73b",
+     "signer_key_ids": []
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": [
+      "1af6a252"
+     ]
+    },
+    "reason": "checkpoint A does not carry a valid origin-bound log signature for comparison.vectors.example/log/1"
+   }
+  },
+  {
+   "name": "no key pinned for the origin",
+   "checkpoint_a": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "B2lw6TT68b3xY8E1CHRXt_rujQT-Lcpgq_NN4ORrGFoP8W-sInRCxYoA-9w5PfjldKdGEJsroe_p2I_HhYzrAw"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "CANNOT_CHECK",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": []
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": []
+    },
+    "reason": "no trusted log key pinned for origin comparison.vectors.example/log/1"
+   }
+  },
+  {
+   "name": "no key pinned for the origin, reversed",
+   "checkpoint_a": "comparison.vectors.example/log/1\n7\nkTlgHMHKirKnoMLBNMBIRfKxulSag9bIRc/NpDnMWF0=\n\n— comparison.vectors.example/log/1 GvaiUqnmiw5gVkuivO4Vq+A64zP09pBvWDdLornfW2bqnSln6THBToME1eERSUGhE/uvPT0EyiEcj2Oe+u8sqONANAM=\n",
+   "checkpoint_b": "comparison.vectors.example/log/1\n3\npkvybgkSj2/i/m+LLYyAHhZrV8BHp82bK4Ceepai8cs=\n\n— comparison.vectors.example/log/1 GvaiUt2e8MMPOQEuuPlQ8XS0PGR034hc85zIOolEELTivU+GoSB15E3wn+D0uS8kTbChIY7CuK1keu0ex4YgKaxqtgI=\n",
+   "trust": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "comparison-other-log",
+      "public_key": "pQEBAlRjb21wYXJpc29uLW90aGVyLWxvZwMnIAYhWCCzAAuMIUCOX0vTv4pzLX642GQXnTEWqDqbkzsZabOFdA",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "other-log.vectors.example/log/1",
+      "kid": "comparison-other-log",
+      "operator": "Comparison Vectors Operator"
+     }
+    ],
+    "issuers": [],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness.vectors.example",
+       "key": "witness.vectors.example+7af9c1b2+BE+e5Sss1XtyCTjJGbmx2rKn8KzdFo+xejB7IrebAgLC",
+       "operator": "Outside Witness Operator",
+       "independent": true
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature"
+    ],
+    "signature": {
+     "kid": "comparison-trust-root",
+     "alg": "EdDSA",
+     "value": "B2lw6TT68b3xY8E1CHRXt_rujQT-Lcpgq_NN4ORrGFoP8W-sInRCxYoA-9w5PfjldKdGEJsroe_p2I_HhYzrAw"
+    }
+   },
+   "trust_roots": [
+    "pQEBAlVjb21wYXJpc29uLXRydXN0LXJvb3QDJyAGIVggOA_KE2awb4ZhO1xMwmOotUIh9sxS_JLw14jfA4O9Pyk"
+   ],
+   "expect": {
+    "verdict": "CANNOT_CHECK",
+    "equivocation_proven": false,
+    "origin": "comparison.vectors.example/log/1",
+    "checkpoint_a": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 7,
+     "root_hash": "9139601cc1ca8ab2a7a0c2c134c04845f2b1ba549a83d6c845cfcda439cc585d",
+     "signer_key_ids": []
+    },
+    "checkpoint_b": {
+     "origin": "comparison.vectors.example/log/1",
+     "tree_size": 3,
+     "root_hash": "a64bf26e09128f6fe2fe6f8b2d8c801e166b57c047a7cd9b2b809e7a96a2f1cb",
+     "signer_key_ids": []
+    },
+    "reason": "no trusted log key pinned for origin comparison.vectors.example/log/1"
+   }
+  }
+ ]
+}

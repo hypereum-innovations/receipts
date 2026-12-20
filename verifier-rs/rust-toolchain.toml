@@ -1,0 +1,7 @@
+# The compiler for every build of this crate. The browser module (wasm/hv_verify_bg.wasm) is reproduced byte for
+# byte by this compiler only; build-wasm.mjs checks the version before it builds, and rustup reads this file for
+# every cargo command in this directory.
+[toolchain]
+channel = "1.93.1"
+targets = ["wasm32-unknown-unknown"]
+profile = "minimal"

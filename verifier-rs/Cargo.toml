@@ -1,0 +1,74 @@
+[package]
+name = "hivemind-receipts-verify"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Offline verifier for Hivemind Receipts, with native and WebAssembly builds."
+repository = "https://github.com/hypereum-innovations/receipts"
+readme = "README.md"
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "NOTICE"]
+homepage = "https://receipts.hivemindax.com"
+keywords = ["scitt", "cose", "merkle", "transparency", "verification"]
+categories = ["cryptography", "authentication", "wasm"]
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+# The browser verify page's module (wasm/): `node build-wasm.mjs --write`, checked by `node build-wasm.mjs --check`.
+wasm = ["dep:wasm-bindgen"]
+# Optional policy, criteria, and TUF repository engines (off by default so the Class-1 verifier and browser WASM stay small).
+# When a feature is left out of the build, a check that needs it returns `unavailable(unsupported)`.
+cedar = ["dep:cedar-policy"]
+cel = ["dep:cel"]
+tuf = ["dep:tough", "dep:tokio", "dep:url"]
+full = ["cedar", "cel", "tuf"]
+
+[dependencies]
+sha2 = "0.10"
+hmac = "0.12"
+# Constant-time comparison of the salt and field commitments in src/capsule.rs.
+subtle = "2"
+# RUSTSEC-2026-0387 covers crypto-bigint 0.5.5 via p256 0.13.2 -> elliptic-curve 0.13.8.
+# The timing issue concerns secret integers. The verifier uses public keys, digests and signatures
+# (`p256::ecdsa::VerifyingKey::verify`) without a secret scalar.
+p256 = { version = "0.13", features = ["ecdsa"] }
+p384 = { version = "0.13", features = ["ecdsa"] }
+fips204 = { version = "0.5", default-features = false, features = ["ml-dsa-44", "ml-dsa-65", "ml-dsa-87"] }
+ed25519-dalek = "3"
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cedar-policy = { version = "4", optional = true }
+# Note on RUSTSEC-2024-0436 (paste 1.0.15 unmaintained warning via cel 0.10.0): `cel` is behind the off-by-default
+# `cel` feature, so `paste` is absent from the default Class-1 and browser WASM builds.
+cel = { version = "0.10", optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+url = { version = "2", optional = true }
+# ASN.1 / X.509 for RFC 3161 + ERS (RFC 4998) parity with the TS core.
+der = { version = "0.7", features = ["alloc", "derive", "oid"] }
+const-oid = "0.9"
+x509-cert = "0.2"
+# RUSTSEC-2023-0071 (rsa 0.9.10) concerns timing of RSA private-key operations. RustSec lists >= 0.10.0 as patched.
+# The verifier holds no RSA private key and neither decrypts nor signs. In src/rfc3161.rs it checks public RFC 3161
+# TimeStampToken and TSA certificate signatures with `rsa::pkcs1v15::VerifyingKey::<Sha256>::verify` and the
+# SHA-384 and SHA-512 variants.
+rsa = { version = "0.9", features = ["sha2"] }
+ecdsa = "0.16"
+spki = "0.7"
+signature = "2"
+
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+# The optional `tuf` feature selects tough 0.21.0 in Cargo.lock. RUSTSEC-2020-0024 was fixed in >= 0.7.1.
+tough = { version = "0.21", optional = true }
+tokio = { version = "1", features = ["rt"], optional = true }
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+getrandom02 = { package = "getrandom", version = "0.2", features = ["js"] }
+getrandom03 = { package = "getrandom", version = "0.3", features = ["wasm_js"], optional = true }
+
+[profile.release]
+lto = true
+codegen-units = 1
+

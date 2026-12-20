@@ -1,0 +1,146 @@
+{
+ "suite": "hivemind-receipts-archive-v1",
+ "note": "The production log log.hivemindax.com/2026 as archived on 2026-11-06, read offline. Its two signing keys were disabled on 2026-11-06 at 01:00:33 UTC and scheduled on 2026-11-07 for deletion on 2026-12-07; the version 2 trust file below marks them retired (valid_until) and no new receipt is issued with them. entries: the 4 log entries with their inclusion proofs and the size-4 checkpoint (hv verify-entry). receipt: the one statement whose format 1 receipt was kept, with the size-3 checkpoint it was issued against (hv verify --checkpoint). The trust file is not signed: no trust root key existed then.",
+ "sha256": {
+  "checkpoint": "25c78080ef9a89eb6ccfc8b0a41542429af80779c52449fd52971797ec81ba72",
+  "transparency_proof_0": "eea6d77787323952624bc35cce22cf4b96c05f42654148fb6731440588f638df",
+  "transparency_proof_1": "d5136703a842f4bc47b97c5c8c0c272d0c46d75184674232c19fd542b1389f6e",
+  "transparency_proof_2": "f9a019e28f8d2f4ffb7ddf7eecf34304fa1a4a8cd4c51d6395a981411fa35634",
+  "transparency_proof_3": "d0412ba613322df7c0f2337cc895ff064e0af56f1da0f8312e84cf41167fd4b8",
+  "live-bundle/statement.hvr": "a7d5e99248414964853d68609133c06b5064a561153ca13c0a72f1f25abcf109",
+  "live-bundle/checkpoint.txt": "77b7d24d2a7a048e482e45050889d1f5a5a7dad1e3c65dced0de643c0e6109c4",
+  "live-bundle/trust.json": "ce9d6443928a2e01957624ea826700b7499e1b73c45a305baab4e78cf4329572"
+ },
+ "trust": {
+  "version": 2,
+  "keys": [
+   {
+    "kid": "Rx-uiNyTmAj4L4b5coT42jjuj87aVn-oUNdHp7lsMqQ",
+    "public_key": "pQEBAlgrUngtdWlOeVRtQWo0TDRiNWNvVDQyamp1ajg3YVZuLW9VTmRIcDdsc01xUQMnIAYhWCBBF3A5F2f0cy7vA8cBz4ZDil4_7jcxkhhPfFFa8Iriug",
+    "alg": "EdDSA",
+    "valid_from": 1793562270,
+    "valid_until": 1793926833,
+    "reason": "retired"
+   },
+   {
+    "kid": "4rNCv0rPePZkoNgP5CZzsYoltOKkLPO8zbV7E0CPRRo",
+    "public_key": "pQEBAlgrNHJOQ3YwclBlUFprb05nUDVDWnpzWW9sdE9La0xQTzh6YlY3RTBDUFJSbwMnIAYhWCD5uCc4MCGbeMJpgTNV-QO-_ICP-uIs3abrsubJRHid7A",
+    "alg": "EdDSA",
+    "valid_from": 1793488596,
+    "valid_until": 1793926833,
+    "reason": "retired"
+   }
+  ],
+  "logs": [
+   {
+    "origin": "log.hivemindax.com/2026",
+    "kid": "Rx-uiNyTmAj4L4b5coT42jjuj87aVn-oUNdHp7lsMqQ",
+    "operator": "Hypereum Ltd"
+   }
+  ],
+  "issuers": [
+   {
+    "id": "iss_069a8bd4bba7dd84",
+    "keys": [
+     "4rNCv0rPePZkoNgP5CZzsYoltOKkLPO8zbV7E0CPRRo"
+    ],
+    "complete": true,
+    "verified_domain": "receipts.hivemindax.com"
+   }
+  ],
+  "witness_policy": {
+   "quorum": 2,
+   "witnesses": [
+    {
+     "name": "witness-0.log.hivemindax.com",
+     "key": "witness-0.log.hivemindax.com+b4b89f45+BN2f1OfZtgTMM02f1LMm82OcSR2Wqkt5eAv2sF0AE5WF",
+     "operator": "Hypereum Ltd",
+     "independent": false
+    },
+    {
+     "name": "witness-1.log.hivemindax.com",
+     "key": "witness-1.log.hivemindax.com+61c2c21e+BGLdnyGcqm2Z+WadWUZyu2t0d/S8VsTfviQ5j5BLhdyY",
+     "operator": "Hypereum Ltd",
+     "independent": false
+    },
+    {
+     "name": "witness-2.log.hivemindax.com",
+     "key": "witness-2.log.hivemindax.com+81715ad1+BFOXfu3OgSjOeMDCXcCVI8akmmFV5+TxyW7lrv56tvAJ",
+     "operator": "Hypereum Ltd",
+     "independent": false
+    }
+   ]
+  },
+  "required_checks": [
+   "envelope",
+   "issuer_identity",
+   "signature",
+   "capsule",
+   "inclusion",
+   "checkpoint_signature",
+   "witness_quorum"
+  ]
+ },
+ "entries": [
+  {
+   "version": 1,
+   "origin": "log.hivemindax.com/2026",
+   "entry": "0oRYZaMBJwN4MWFwcGxpY2F0aW9uL3ZuZC5oaXZlbWluZC5yZWdpc3RyYXRpb24tcG9saWN5K2Nib3IEWCtSeC11aU55VG1BajRMNGI1Y29UNDJqanVqODdhVm4tb1VOZEhwN2xzTXFRoFjpo2Zwb2xpY3l4X3NpZ25hdHVyZSArIGtub3duIGlzc3VlciBraWQgKyBhY3RpdmUgc3RhdHVzICsgY2Fwc3VsZSBwcm9maWxlIHZhbGlkaXR5OyA2MDAgcmVxL21pbiBwZXIgaXNzdWVyZ3Byb2ZpbGV4K3VybjpoaXZlbWluZDpyZWNlaXB0czpyZWdpc3RyYXRpb24tcG9saWN5OjFpYWRtaXNzaW9ueD9zaWduYXR1cmUgKyBrbm93biBpc3N1ZXIga2lkICsgYWN0aXZlIHN0YXR1cyArIHByb2ZpbGUgdmFsaWRpdHlYQDQxoepZoRtU5lyN7Nn7jn2Du7HXcwC4osJPSHPboj8klHwTqdVdwqVo/Kxnqvjyrdo86Tw2YCdb3z7jLZHSsA8=",
+   "inclusion": {
+    "treeSize": 4,
+    "leafIndex": 0,
+    "hashes": [
+     "HxOA52uZp2VbR7dsjMBp0UwkuF/VbZxS7R2jlrqZNX4=",
+     "wycqIHasODXYQY+1mXHN5+U9llclgAgOQ/cXp+cCS68="
+    ]
+   },
+   "checkpoint": "log.hivemindax.com/2026\n4\n7AYzAhbf4FSr+GchD4Rjt2q6vnu7irfC3//qNKjeEKU=\n\n— log.hivemindax.com/2026 mmCnbLuDDO+gOYUB7wG7fpl4j84xZwkf2MMTTO7+Amhb4d8/RP+fuwD2O191BQIyRAMtpGKP4ow3Z+xIgm8qZQF+rQs=\n— witness-0.log.hivemindax.com tLifRQAAAABq55xU5Xdu4Vxk10RmpIq2Sfj8PJ3RgxzyYLwH0chLw6BTh8fOazOQDduyfeZ3t7lOpRjo8aMWxh4geKrvBtNjrNCZBQ==\n— witness-1.log.hivemindax.com YcLCHgAAAABq55xUWcV+Lur1/f2e4FyoOCOz2LMZSzx/RWRtwAKmUPJKpik1efR3BtBpWNO2k/ZFmZRuabuQ8J1QvTCyNwgYlYpADg==\n— witness-2.log.hivemindax.com gXFa0QAAAABq55xUky7Yv7ZxaE7hSqYgCJ9LTvvzwKMXtihbh4EUjqwPfvw/rqBPls2BQf7VCe4tUFFyWLpJUve+YAdLB30zkOY0AQ==\n"
+  },
+  {
+   "version": 1,
+   "origin": "log.hivemindax.com/2026",
+   "entry": "0oRYX6MBJwN4K2FwcGxpY2F0aW9uL3ZuZC5oaXZlbWluZC50cnVzdC1hbmNob3JzK2Nib3IEWCtSeC11aU55VG1BajRMNGI1Y29UNDJqanVqODdhVm4tb1VOZEhwN2xzTXFRoFigomdhbmNob3Jzo2N2ZHNuUkZDOTE2Ml9TSEEyNTZmb3JpZ2lud2xvZy5oaXZlbWluZGF4LmNvbS8yMDI2Z2xvZ19raWR4K1J4LXVpTnlUbUFqNEw0YjVjb1Q0MmpqdWo4N2FWbi1vVU5kSHA3bHNNcVFncHJvZmlsZXgldXJuOmhpdmVtaW5kOnJlY2VpcHRzOnRydXN0LWFuY2hvcnM6MVhADP4FuNCe1G8qgiW+4jGzgcPL3T+0QGAHckkZjkMbAJRqatSS9CvZXt7DsonalfLVSpfp7ESVSZdH064nN46lCA==",
+   "inclusion": {
+    "treeSize": 4,
+    "leafIndex": 1,
+    "hashes": [
+     "9xGKTmoJq1k6SO+KzzRgv66J1KHsj6TDoWizGOwCHt4=",
+     "wycqIHasODXYQY+1mXHN5+U9llclgAgOQ/cXp+cCS68="
+    ]
+   },
+   "checkpoint": "log.hivemindax.com/2026\n4\n7AYzAhbf4FSr+GchD4Rjt2q6vnu7irfC3//qNKjeEKU=\n\n— log.hivemindax.com/2026 mmCnbLuDDO+gOYUB7wG7fpl4j84xZwkf2MMTTO7+Amhb4d8/RP+fuwD2O191BQIyRAMtpGKP4ow3Z+xIgm8qZQF+rQs=\n— witness-0.log.hivemindax.com tLifRQAAAABq55xU5Xdu4Vxk10RmpIq2Sfj8PJ3RgxzyYLwH0chLw6BTh8fOazOQDduyfeZ3t7lOpRjo8aMWxh4geKrvBtNjrNCZBQ==\n— witness-1.log.hivemindax.com YcLCHgAAAABq55xUWcV+Lur1/f2e4FyoOCOz2LMZSzx/RWRtwAKmUPJKpik1efR3BtBpWNO2k/ZFmZRuabuQ8J1QvTCyNwgYlYpADg==\n— witness-2.log.hivemindax.com gXFa0QAAAABq55xUky7Yv7ZxaE7hSqYgCJ9LTvvzwKMXtihbh4EUjqwPfvw/rqBPls2BQf7VCe4tUFFyWLpJUve+YAdLB30zkOY0AQ==\n"
+  },
+  {
+   "version": 1,
+   "origin": "log.hivemindax.com/2026",
+   "entry": "0oRY2qQBJwN4MmFwcGxpY2F0aW9uL3ZuZC5oaXZlbWluZC5hZ2VudC1hY3Rpb24tY2Fwc3VsZStjYm9yBFgrNHJOQ3YwclBlUFprb05nUDVDWnpzWW9sdE9La0xQTzh6YlY3RTBDUFJSbw+jAXgfaHR0cHM6Ly9yZWNlaXB0cy5oaXZlbWluZGF4LmNvbQJ4R3NoYTI1NjplY2Y0YWZiOTMxYTAwZDdiNzY1MTkxZWQ3NWI2OTFlY2YzNTRhYzg4MDQ0YTZlYThmZjhhZmU0NDVkMWU5OWFlBhpq55xAoFkD7K5lYWdlbnT2ZmVmZmVjdKNmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1NjpkZjE3NGMzZTIzYzBhZWM5NTA4NGVmMThjNTE0MWIwNGQzNTcwMTcwMmQ0OTRiMjI2MTQ2OWNlMzRjYWNiZTcycnN1bW1hcnlfY29tbWl0bWVudHhHc2hhMjU2OmM1Y2MzYmVkNzkyNjAxMWRlZGM2N2VlYTkzNWUwOTgyYTNlZWNlZGExODUwNTEyNzI1ZmEyMmM4NGQwM2ZlYzZncHJpdmFjeaJvc2FsdF9jb21taXRtZW50eEdzaGEyNTY6NGI2YTBlZDBhNjA2OWE1NGNhYWZhMTJmODc1NWM2ZjliYzI2Y2U3ZDNkY2QwYzYxMGI3MTk1NDAwNDQ1ODc2NHRkaXNjbG9zdXJlX3BvbGljeV9pZHFkZWZhdWx0LXNhbHRlZC12MWdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToxaWFjdGlvbl9pZHgaMDFKR0ZLOFBSMERTTTBLRVRFU1QwMDAwMDFpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDFUMjA6MDg6MzIuODk2WmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZGp0b29scy9jYWxsaXJpc2tfdGllcmV3cml0ZXF0YXJnZXRfY29tbWl0bWVudHhHc2hhMjU2OjBiOTZjODVmMjRjNzZkNjZiOGQ3Mjg0M2E3MTk5MWE5ZDU3Y2Q1MTQxYWNiNWM4NGZkNGYyNGQ0MDQ2Y2Q3NDZpcHJpbmNpcGFsoXJzdWJqZWN0X2NvbW1pdG1lbnR4R3NoYTI1Njo3OTA4NTFmMzc1NjQ1ZWE4ZGEyZDc2NzFlNjFhYTkwNDFiMWRmM2IwODQ2MTI0ZTg4OWNiY2NkNGQyMDUyZWY2amNhcHN1bGVfaWR4R3NoYTI1NjplY2Y0YWZiOTMxYTAwZDdiNzY1MTkxZWQ3NWI2OTFlY2YzNTRhYzg4MDQ0YTZlYThmZjhhZmU0NDVkMWU5OWFla2Rpc3Bvc2l0aW9uoWlhdXRob3JpdHlmcG9saWN5bXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1Njo4MjdlMmNkMzRhOTM5MmM5ZmIzZjFmMjUzMThmYzNiNjNmNGFmZTE3MjBkZTM5M2UzZTgzNDNmMjEyNTEzZjkxWECVM3aukIzPlO5JDUu1xKguowJMn4Jv58nZGBS9RaWr6pjR6La6A1iMY4dhZ0HFs4ygPBnZxa4hlOVVvZXBqssC",
+   "inclusion": {
+    "treeSize": 4,
+    "leafIndex": 2,
+    "hashes": [
+     "CJ5fME1ihSxuYFZ6kt2L5NII6daoowHc/+pPEFQ4Bpk=",
+     "xMIpsScDYF2kag2UDUWOwuyhWh1Kvh+gHBcncxCJZrY="
+    ]
+   },
+   "checkpoint": "log.hivemindax.com/2026\n4\n7AYzAhbf4FSr+GchD4Rjt2q6vnu7irfC3//qNKjeEKU=\n\n— log.hivemindax.com/2026 mmCnbLuDDO+gOYUB7wG7fpl4j84xZwkf2MMTTO7+Amhb4d8/RP+fuwD2O191BQIyRAMtpGKP4ow3Z+xIgm8qZQF+rQs=\n— witness-0.log.hivemindax.com tLifRQAAAABq55xU5Xdu4Vxk10RmpIq2Sfj8PJ3RgxzyYLwH0chLw6BTh8fOazOQDduyfeZ3t7lOpRjo8aMWxh4geKrvBtNjrNCZBQ==\n— witness-1.log.hivemindax.com YcLCHgAAAABq55xUWcV+Lur1/f2e4FyoOCOz2LMZSzx/RWRtwAKmUPJKpik1efR3BtBpWNO2k/ZFmZRuabuQ8J1QvTCyNwgYlYpADg==\n— witness-2.log.hivemindax.com gXFa0QAAAABq55xUky7Yv7ZxaE7hSqYgCJ9LTvvzwKMXtihbh4EUjqwPfvw/rqBPls2BQf7VCe4tUFFyWLpJUve+YAdLB30zkOY0AQ==\n"
+  },
+  {
+   "version": 1,
+   "origin": "log.hivemindax.com/2026",
+   "entry": "0oRYraQBJwN4MmFwcGxpY2F0aW9uL3ZuZC5oaXZlbWluZC5hZ2VudC1hY3Rpb24tY2Fwc3VsZStjYm9yBFgrNHJOQ3YwclBlUFprb05nUDVDWnpzWW9sdE9La0xQTzh6YlY3RTBDUFJSbw+jAXgfaHR0cHM6Ly9yZWNlaXB0cy5oaXZlbWluZGF4LmNvbQJ4GjAxTTZDQk45TkZHMkpWSkhBUUdUTjJOQTUxBhpq55xToFkEJbBlYWdlbnSiaWZyYW1ld29ya2xoeXBlcmV1bS1vcHNua2V5X3RodW1icHJpbnR4R3NoYTI1NjphYmJjODUyNWJkYTYzNDQ2ZmQ4MTYwMjE3YmI5MTE0OWIwNWVmNmIyN2EzYzlhYjA4ODBhMmUxNWQ1ZDgxOGIzZXBoYXNlZ291dGNvbWVmZWZmZWN0omZzdGF0dXNpY29uZmlybWVkb3Jlc3BvbnNlX2RpZ2VzdHhHc2hhMjU2OjgwMDcxOGE4NzBiYjM3NTZiYmNiN2JmYzAxYmVmMDZiYzg4NTBmODllYTZhM2M5MmNjOWM1MGEzZjY2NjRmNjZncHJpdmFjeaJvc2FsdF9jb21taXRtZW50eEdzaGEyNTY6YzM4NzA5YjI5YjZkYzQxODcyNjVhYTIzZjY3ZDY4NmFmOTM0ZjQ3OWRjNTFlZjBhNzE1ZmE2MWE2MzMzMjAxNHRkaXNjbG9zdXJlX3BvbGljeV9pZHgeaW8uaGl2ZW1pbmQuZGlzY2xvc3VyZS5kZWZhdWx0Z3Byb2ZpbGV4H3VybjpoaXZlbWluZDpyZWNlaXB0czpjYXBzdWxlOjFpYWN0aW9uX2lkeBowMU02Q0JOOU5GRzJKVkpIQVFHVE4yTkE1MWlhc3N1cmFuY2Wia2xlZGdlcl9tb2RlanN0YW5kYWxvbmVwYXR0ZXN0YXRpb25fbW9kZWRub25laWNhdXNhbGl0eaBpaXNzdWVkX2F0eBgyMDI2LTExLTAxVDIwOjA4OjUxLjYzMVppb3BlcmF0aW9uo2RraW5kZW90aGVyZm1ldGhvZG9oeXBlcmV1bS5kZXBsb3lpcmlza190aWVyZXdyaXRlaXByaW5jaXBhbKFyc3ViamVjdF9jb21taXRtZW50eEdzaGEyNTY6YWFjM2Y3ZjliZWZhMzE4M2UzMDQxNzkyMjEyYzI2YTFkMjRmOGZmYmYwOWFhNWJhODk5MTY1ZmVlMTUxMzQ4YmpjYXBzdWxlX2lkeEdzaGEyNTY6YmUxM2QwYzgyNDcwY2MzN2I1YjhkMWRkZjIzNWZkNzc1MTAyZTk1OWZlYzg2OWY0YWJkNzAxMzdmYzI4MGExMGpleHRlbnNpb25zonRpby5oaXZlbWluZC5vcHNfa2luZGZkZXBsb3l4GWlvLmhpdmVtaW5kLmN1c3RvbWVyX3plcm/1a2Rpc3Bvc2l0aW9uoWlhdXRob3JpdHl4HXVybjpoeXBlcmV1bTp0cmFuc3BhcmVuY3ktb3BzbXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1Njo3ZTU3YzZiMzQ1NDgyMDRlNzZkNDgyMTEyNDQ4N2YwYzZlZGVmNjc3NzMzZmFmMzQwOTFkNzA3N2MxMmFkZTkyWEDhndH+YJxAXnpC3oFf+eQxrSaVv4uKXh88W7vG1Hw2+0VoGgYVmsAsYlcivQXjiLl00Rp7QOqGJCkLPe1KRX8K",
+   "inclusion": {
+    "treeSize": 4,
+    "leafIndex": 3,
+    "hashes": [
+     "NLLy6+sqBHdfc9w9Vm05ZD8PnZsLu19YMzB30Yd0FcY=",
+     "xMIpsScDYF2kag2UDUWOwuyhWh1Kvh+gHBcncxCJZrY="
+    ]
+   },
+   "checkpoint": "log.hivemindax.com/2026\n4\n7AYzAhbf4FSr+GchD4Rjt2q6vnu7irfC3//qNKjeEKU=\n\n— log.hivemindax.com/2026 mmCnbLuDDO+gOYUB7wG7fpl4j84xZwkf2MMTTO7+Amhb4d8/RP+fuwD2O191BQIyRAMtpGKP4ow3Z+xIgm8qZQF+rQs=\n— witness-0.log.hivemindax.com tLifRQAAAABq55xU5Xdu4Vxk10RmpIq2Sfj8PJ3RgxzyYLwH0chLw6BTh8fOazOQDduyfeZ3t7lOpRjo8aMWxh4geKrvBtNjrNCZBQ==\n— witness-1.log.hivemindax.com YcLCHgAAAABq55xUWcV+Lur1/f2e4FyoOCOz2LMZSzx/RWRtwAKmUPJKpik1efR3BtBpWNO2k/ZFmZRuabuQ8J1QvTCyNwgYlYpADg==\n— witness-2.log.hivemindax.com gXFa0QAAAABq55xUky7Yv7ZxaE7hSqYgCJ9LTvvzwKMXtihbh4EUjqwPfvw/rqBPls2BQf7VCe4tUFFyWLpJUve+YAdLB30zkOY0AQ==\n"
+  }
+ ],
+ "receipt": {
+  "statement": "0oRY2qQBJwN4MmFwcGxpY2F0aW9uL3ZuZC5oaXZlbWluZC5hZ2VudC1hY3Rpb24tY2Fwc3VsZStjYm9yBFgrNHJOQ3YwclBlUFprb05nUDVDWnpzWW9sdE9La0xQTzh6YlY3RTBDUFJSbw+jAXgfaHR0cHM6Ly9yZWNlaXB0cy5oaXZlbWluZGF4LmNvbQJ4R3NoYTI1NjplY2Y0YWZiOTMxYTAwZDdiNzY1MTkxZWQ3NWI2OTFlY2YzNTRhYzg4MDQ0YTZlYThmZjhhZmU0NDVkMWU5OWFlBhpq55xAoRkBioFZATfShFjBpQEnA3geYXBwbGljYXRpb24vc2NpdHQtcmVjZWlwdCtjb3NlBFgrUngtdWlOeVRtQWo0TDRiNWNvVDQyamp1ajg3YVZuLW9VTmRIcDdsc01xUQ+jAXdsb2cuaGl2ZW1pbmRheC5jb20vMjAyNgJ4R3NoYTI1NjplY2Y0YWZiOTMxYTAwZDdiNzY1MTkxZWQ3NWI2OTFlY2YzNTRhYzg4MDQ0YTZlYThmZjhhZmU0NDVkMWU5OWFlBhpq55xCGQGLAaEZAYyhIIFYJoMDAoFYIMTCKbEnA2BdpGoNlA1FjsLsoVodSr4foBwXJ3MQiWa29lhA7QG7L3+OnL5TqF3Z3ARG9goREYnP5Fvf8vJTZALv67W09T6S6DXh40mfLYY8T3lcKuJDfdGhaOllWYhbQD7ECFkD7K5lYWdlbnT2ZmVmZmVjdKNmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1NjpkZjE3NGMzZTIzYzBhZWM5NTA4NGVmMThjNTE0MWIwNGQzNTcwMTcwMmQ0OTRiMjI2MTQ2OWNlMzRjYWNiZTcycnN1bW1hcnlfY29tbWl0bWVudHhHc2hhMjU2OmM1Y2MzYmVkNzkyNjAxMWRlZGM2N2VlYTkzNWUwOTgyYTNlZWNlZGExODUwNTEyNzI1ZmEyMmM4NGQwM2ZlYzZncHJpdmFjeaJvc2FsdF9jb21taXRtZW50eEdzaGEyNTY6NGI2YTBlZDBhNjA2OWE1NGNhYWZhMTJmODc1NWM2ZjliYzI2Y2U3ZDNkY2QwYzYxMGI3MTk1NDAwNDQ1ODc2NHRkaXNjbG9zdXJlX3BvbGljeV9pZHFkZWZhdWx0LXNhbHRlZC12MWdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToxaWFjdGlvbl9pZHgaMDFKR0ZLOFBSMERTTTBLRVRFU1QwMDAwMDFpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDFUMjA6MDg6MzIuODk2WmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZGp0b29scy9jYWxsaXJpc2tfdGllcmV3cml0ZXF0YXJnZXRfY29tbWl0bWVudHhHc2hhMjU2OjBiOTZjODVmMjRjNzZkNjZiOGQ3Mjg0M2E3MTk5MWE5ZDU3Y2Q1MTQxYWNiNWM4NGZkNGYyNGQ0MDQ2Y2Q3NDZpcHJpbmNpcGFsoXJzdWJqZWN0X2NvbW1pdG1lbnR4R3NoYTI1Njo3OTA4NTFmMzc1NjQ1ZWE4ZGEyZDc2NzFlNjFhYTkwNDFiMWRmM2IwODQ2MTI0ZTg4OWNiY2NkNGQyMDUyZWY2amNhcHN1bGVfaWR4R3NoYTI1NjplY2Y0YWZiOTMxYTAwZDdiNzY1MTkxZWQ3NWI2OTFlY2YzNTRhYzg4MDQ0YTZlYThmZjhhZmU0NDVkMWU5OWFla2Rpc3Bvc2l0aW9uoWlhdXRob3JpdHlmcG9saWN5bXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1Njo4MjdlMmNkMzRhOTM5MmM5ZmIzZjFmMjUzMThmYzNiNjNmNGFmZTE3MjBkZTM5M2UzZTgzNDNmMjEyNTEzZjkxWECVM3aukIzPlO5JDUu1xKguowJMn4Jv58nZGBS9RaWr6pjR6La6A1iMY4dhZ0HFs4ygPBnZxa4hlOVVvZXBqssC",
+  "checkpoint": "log.hivemindax.com/2026\n3\nFLJAyvf3NVj+/3iC7a9RbI7uJzne5OonNIfK6qbZ6LA=\n\n— log.hivemindax.com/2026 mmCnbKbkCQm5GHVTnC89PWzA8oGT80lRfUuKZw4CcddZ+8G1SNoy0YZ/VvwKhmF/G2JleQJ3iuJAVd8/MGyjYn6TVAg=\n— witness-0.log.hivemindax.com tLifRQAAAABq55xBMrDN8KoZzlWdAOgB7duB2q/C29K9EBQAoNmMtAPgrjin1ZiFM5lpCe3+pqJkQ6wkFIlKQmCs5q0Rw7+cXrm+DA==\n— witness-1.log.hivemindax.com YcLCHgAAAABq55xBzd6nqk6mtfc4E3XsakvdTsVJ5PVSmHQPn/qmpaRx3EbRM9aHzCQCMzH/KLlPBZfz58gU8pP6Xbs54BK09FcMDA==\n— witness-2.log.hivemindax.com gXFa0QAAAABq55xBcAZTaWMNSQMvKqV2O/Qj/UCaWToTIpzq/+d4X7GP4LHtAb/LsFyeOnrHpDvRB8wc5Szxg/1Qn6Fy8jN9gTiFAw==\n"
+ }
+}

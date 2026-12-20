@@ -1,0 +1,154 @@
+name: Release Receipts
+on:
+  push:
+    tags: ['receipts-npm-*-crate-*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: receipts-release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - name: Match the tag to both manifests
+        run: |
+          cli=$(node -p "require('./cli/package.json').version")
+          crate=$(cd verifier-rs && cargo metadata --format-version 1 --no-deps --locked | jq -er '.packages[0].version')
+          test "$GITHUB_REF_NAME" = "receipts-npm-$cli-crate-$crate"
+      - name: Check both native builds and the browser module
+        working-directory: verifier-rs
+        run: |
+          cargo test --locked --release --all-targets
+          cargo test --locked --release --all-targets --features full
+          cargo install --locked wasm-bindgen-cli --version 0.2.130
+          node build-wasm.mjs --check
+          cargo package --locked
+      - name: Verify the shipped test receipt with both commands
+        run: |
+          (cd cli && npm ci --ignore-scripts && npm pack && node dist/cli.js --help)
+          node <<'JS'
+          const fs = require('node:fs')
+          const v = require('./spec/conformance/format2/vectors.json')
+          const sample = v.cases.find(c => c.name === 'valid-entry-0')
+          fs.writeFileSync('receipt.hvr', Buffer.from(sample.bundle, 'base64url'))
+          fs.writeFileSync('trust.json', JSON.stringify(v.trust))
+          fs.writeFileSync('root.cose', Buffer.from(v.trust_root, 'base64url'))
+          JS
+          args=(verify receipt.hvr --trust trust.json --trust-root root.cose)
+          ./verifier-rs/target/release/hivemind-receipts-verify "${args[@]}" > rust.txt
+          node cli/dist/cli.js "${args[@]}" > cli.txt
+          grep -Fx 'VERDICT: VERIFIED' rust.txt
+          grep -Fx 'VERDICT: VERIFIED' cli.txt
+
+  npm:
+    needs: [test]
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.x'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Publish the command line with npm provenance
+        working-directory: cli
+        run: |
+          node -e "const [a,b,c]=process.argv[1].split('.').map(Number); if (!(a>11 || a===11 && (b>5 || b===5 && c>=1))) process.exit(1)" "$(npm --version)"
+          npm ci --ignore-scripts
+          npm publish --provenance --access public
+
+  crate:
+    needs: [test]
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+        with:
+          cosign-release: 'v3.1.5'
+      - name: Sign the package digest and source revision
+        working-directory: verifier-rs
+        run: |
+          cargo package --locked
+          cargo publish --dry-run --locked
+          cd target/package
+          sha256sum hivemind-receipts-verify-*.crate > SHA256SUMS
+          (cd tmp-crate && sha256sum --check ../SHA256SUMS)
+          jq -n --arg digest "$(cut -d' ' -f1 SHA256SUMS)" --arg file "$(cut -d' ' -f3 SHA256SUMS)" \
+            --arg commit "$GITHUB_SHA" --arg source "$GITHUB_REPOSITORY" --arg workflow "$GITHUB_WORKFLOW_REF" \
+            --arg run "$GITHUB_RUN_ID" --arg tag "$GITHUB_REF_NAME" \
+            '{file:$file,sha256:$digest,commit:$commit,source:$source,workflow:$workflow,run:$run,tag:$tag}' > provenance.json
+          cosign sign-blob --yes --bundle provenance.sigstore.json provenance.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: crate-provenance
+          if-no-files-found: error
+          path: |
+            verifier-rs/target/package/*.crate
+            verifier-rs/target/package/SHA256SUMS
+            verifier-rs/target/package/provenance*.json
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9
+        id: auth
+      - name: Publish the crate and compare the packaged bytes
+        working-directory: verifier-rs
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          cargo publish --locked
+          cd target/package
+          file=$(cut -d' ' -f3 SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/registry"
+          curl -fsSL --retry 5 --retry-all-errors --max-time 60 \
+            "https://static.crates.io/crates/hivemind-receipts-verify/$file" -o "$RUNNER_TEMP/registry/$file"
+          sums=$PWD/SHA256SUMS
+          cd "$RUNNER_TEMP/registry"
+          sha256sum --check "$sums"
+
+  release-files:
+    needs: [crate]
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: crate-provenance
+          path: release-files
+      - name: Attach the crate, SHA256SUMS and provenance.json to the release of the tag
+        working-directory: release-files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          crate=$(cut -d' ' -f3 SHA256SUMS)
+          case "$crate" in *.crate) ;; *) echo "No .crate named in SHA256SUMS" >&2; exit 1 ;; esac
+          test -s "$crate"
+          test -s provenance.json
+          test -s provenance.sigstore.json
+          sha256sum --check SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes "The crate of this tag, its SHA-256 sum and its provenance file signed with Sigstore, from run $GITHUB_RUN_ID." \
+            "$crate" SHA256SUMS provenance.json provenance.sigstore.json

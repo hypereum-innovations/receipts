@@ -1,0 +1,1675 @@
+{
+ "suite": "hivemind-receipts-format2-codec",
+ "note": "Decoder cases: each input is accepted or refused by the format rules alone, before any signature is checked.",
+ "receipts": [
+  {
+   "name": "valid",
+   "bytes": "0oRYZKQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-iAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwYaau8SwBkBiwGhGQGMoSCBWEiDAwCCWCDlTvz5Pgjp-KXNFfm6VnOdAKe_kY2E4iCbGrToCge6GVggM3Bh_M1mH3b3JeZaxJ024MNWvk3G6HKQgPqTnEgQxib2WEAGHqg4-TT_d2QORbdl5zzWiStLzryLlXc9mNxLEhLeLxcFl_ZexXPN1ljlseCMefKPw7I_0it0o1shsV-XE1kL",
+   "valid": true,
+   "format": 2
+  },
+  {
+   "name": "format-1-content-type",
+   "bytes": "0oRYlaUBJwN4HmFwcGxpY2F0aW9uL3NjaXR0LXJlY2VpcHQrY29zZQRQdmVjdG9ycy1sb2ctZXUtMQ-jAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwJuc2hhMjU2OmVudHJ5LTAGGmrvEsAZAYsBoRkBjKEggVhIgwMAglgg5U78-T4I6filzRX5ulZznQCnv5GNhOIgmxq06AoHuhlYIDNwYfzNZh929yXmWsSdNuDDVr5NxuhykID6k5xIEMYm9lhARA8fh4mcaDINS4Nvu1j6zIvxuwoq2os7PHOYhijGSqXMOkdSc6cvbxlsJn7m9oeomHSeDz3w40sHovMFwYOeBg",
+   "valid": true,
+   "format": 1
+  },
+  {
+   "name": "carries-sub",
+   "bytes": "0oRYdKQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-jAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwJuc2hhMjU2OmVudHJ5LTAGGmrvEsAZAYsBoRkBjKEggVhIgwMAglgg5U78-T4I6filzRX5ulZznQCnv5GNhOIgmxq06AoHuhlYIDNwYfzNZh929yXmWsSdNuDDVr5NxuhykID6k5xIEMYm9lhAVzQZr5xqrZZUDJ7aii1ZwPt6Rt6JbN-gEjhWQ2ycrwC8bYb6V79XU24DoUwXnCj0WMy1FCsuuQRHP4wkBT1mCg",
+   "valid": false,
+   "error": "carries sub"
+  },
+  {
+   "name": "lacks-iss",
+   "bytes": "0oRYIaQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-hBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQBvrmHvPC8UUhyFw7pG6B_c8a1WPgBCrSUKMNblJJxm3fGygW1awSi7_XIoCHFoMl-N7IYV4ea6G35WAa9yJUgo",
+   "valid": false,
+   "error": "lacks iss"
+  },
+  {
+   "name": "lacks-iat",
+   "bytes": "0oRYXqQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-hAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMxkBiwGhGQGMoSCBWEiDAwCCWCDlTvz5Pgjp-KXNFfm6VnOdAKe_kY2E4iCbGrToCge6GVggM3Bh_M1mH3b3JeZaxJ024MNWvk3G6HKQgPqTnEgQxib2WEC3dPDHF0LGiH4VrkbxzWLrv9LHpmMUdaWx2Vvq2hjGpQROd8zVx5HaAqpSQkyyrdrYO6ZUMVitQ0qxVzoRtwwE",
+   "valid": false,
+   "error": "lacks iat"
+  },
+  {
+   "name": "iss-not-text",
+   "bytes": "0oRYI6QBJwRQdmVjdG9ycy1sb2ctZXUtMQ-iAQcGGmrvEsAZAYsBoRkBjKEggVhIgwMAglgg5U78-T4I6filzRX5ulZznQCnv5GNhOIgmxq06AoHuhlYIDNwYfzNZh929yXmWsSdNuDDVr5NxuhykID6k5xIEMYm9lhAQ7UE7v69hGA30WjAQtDuMdPxTgGhplGUqYVW97HcpiuJbSOJGdvGloC9QqcOAne4cTflK7OIDWEuV5BnN2xkDA",
+   "valid": false,
+   "error": "iss is not a non-empty text string"
+  },
+  {
+   "name": "iat-negative",
+   "bytes": "0oRYYKQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-iAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwYgGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQE4hietZYuHMohO7XxKNIIYWxS1Qv3Gne4_L_Rm5EujQUs02Lfh1h7iku9Aa8clAxR9280XPWdKjzowvS1RzwgY",
+   "valid": false,
+   "error": "iat is not an unsigned integer"
+  },
+  {
+   "name": "other-claim",
+   "bytes": "0oRYaqQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-jAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwQaavBkQAYaau8SwBkBiwGhGQGMoSCBWEiDAwCCWCDlTvz5Pgjp-KXNFfm6VnOdAKe_kY2E4iCbGrToCge6GVggM3Bh_M1mH3b3JeZaxJ024MNWvk3G6HKQgPqTnEgQxib2WECvUoR7X5aht7GsqDim6z0C1KWm8TSHDU5wsGLXvInz5gTR25YdmzY100_30CHpmoAM6UJ44cERlJ4cjHcvbOMM",
+   "valid": false,
+   "error": "CWT claims carry claim 4"
+  },
+  {
+   "name": "other-protected-label",
+   "bytes": "0oRYaKUBJwRQdmVjdG9ycy1sb2ctZXUtMQ-iAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwYaau8SwBghYXgZAYsBoRkBjKEggVhIgwMAglgg5U78-T4I6filzRX5ulZznQCnv5GNhOIgmxq06AoHuhlYIDNwYfzNZh929yXmWsSdNuDDVr5NxuhykID6k5xIEMYm9lhAy6cu_VC8kf46hEMclFmu2t573LKu1k5ZjGsNIvaqeF9BLJLt9qD6mZqxRM2fofaME-rdBQ86KMDfX7lXL9YQCQ",
+   "valid": false,
+   "error": "protected header carries label 33"
+  },
+  {
+   "name": "vds-2",
+   "bytes": "0oRYZKQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-iAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwYaau8SwBkBiwKhGQGMoSCBWEiDAwCCWCDlTvz5Pgjp-KXNFfm6VnOdAKe_kY2E4iCbGrToCge6GVggM3Bh_M1mH3b3JeZaxJ024MNWvk3G6HKQgPqTnEgQxib2WEBDkIHelnNk-Mo-mnP3YdDjvRL-VZHppFhWiJXvQaEOLap-kmz3mzsuEjQufwqbnz3mDds_s_Bwz6iElcKPuXEK",
+   "valid": false,
+   "error": "lacks vds 1"
+  },
+  {
+   "name": "untagged",
+   "bytes": "hFhkpAEnBFB2ZWN0b3JzLWxvZy1ldS0xD6IBeEByZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEvc2hhcmQvNGE5MmQ3MjY2ZWU0YTYyM2VmMDc5ZTAzBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQs",
+   "valid": false,
+   "error": "not a tagged COSE_Sign1"
+  },
+  {
+   "name": "payload-attached",
+   "bytes": "0oRYZKQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-iAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwYaau8SwBkBiwGhGQGMoSCBWEiDAwCCWCDlTvz5Pgjp-KXNFfm6VnOdAKe_kY2E4iCbGrToCge6GVggM3Bh_M1mH3b3JeZaxJ024MNWvk3G6HKQgPqTnEgQxiZYID_gJtlDKemxIdH03gV3PtsPtbgVWBpvgbjiDFeiVvRgWEAGHqg4-TT_d2QORbdl5zzWiStLzryLlXc9mNxLEhLeLxcFl_ZexXPN1ljlseCMefKPw7I_0it0o1shsV-XE1kL",
+   "valid": false,
+   "error": "payload is not detached"
+  },
+  {
+   "name": "two-inclusion-proofs",
+   "bytes": "0oRYZKQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-iAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwYaau8SwBkBiwGhGQGMoSCCWEiDAwCCWCDlTvz5Pgjp-KXNFfm6VnOdAKe_kY2E4iCbGrToCge6GVggM3Bh_M1mH3b3JeZaxJ024MNWvk3G6HKQgPqTnEgQxiZYSIMDAYJYII3_wgrlcTS8L5hNV8Tk_tod43t7R_D8ktiSuiNN_d9BWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQs",
+   "valid": false,
+   "error": "other than one inclusion proof"
+  },
+  {
+   "name": "leaf-index-not-below-tree-size",
+   "bytes": "0oRYZKQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-iAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwYaau8SwBkBiwGhGQGMoSCBWEiDAwOCWCDlTvz5Pgjp-KXNFfm6VnOdAKe_kY2E4iCbGrToCge6GVggM3Bh_M1mH3b3JeZaxJ024MNWvk3G6HKQgPqTnEgQxib2WEAGHqg4-TT_d2QORbdl5zzWiStLzryLlXc9mNxLEhLeLxcFl_ZexXPN1ljlseCMefKPw7I_0it0o1shsV-XE1kL",
+   "valid": false,
+   "error": "leaf index is not below its tree size"
+  },
+  {
+   "name": "short-hash",
+   "bytes": "0oRYZKQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-iAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwYaau8SwBkBiwGhGQGMoSCBWEeDAwCCWB_lTvz5Pgjp-KXNFfm6VnOdAKe_kY2E4iCbGrToCge6WCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQs",
+   "valid": false,
+   "error": "not a 32-byte hash"
+  }
+ ],
+ "origins": [
+  {
+   "origin": "receipts.hivemindax.com/log/eu/1",
+   "kind": "anchor"
+  },
+  {
+   "origin": "receipts.hivemindax.com/log/eu/1/shard/4a92d7266ee4a623ef079e03",
+   "kind": "shard"
+  },
+  {
+   "origin": "receipts.hivemindax.com/log/eu2/12",
+   "kind": "anchor"
+  },
+  {
+   "origin": "log.hivemindax.com/2026",
+   "kind": null,
+   "error": "has 2 parts"
+  },
+  {
+   "origin": "Receipts.hivemindax.com/log/eu/1",
+   "kind": null,
+   "error": "not a lowercase DNS name"
+  },
+  {
+   "origin": "receipts.hivemindax.com/log/eu/0",
+   "kind": null,
+   "error": "not a positive decimal"
+  },
+  {
+   "origin": "receipts.hivemindax.com/log/eu/01",
+   "kind": null,
+   "error": "not a positive decimal"
+  },
+  {
+   "origin": "receipts.hivemindax.com/log/e/1",
+   "kind": null,
+   "error": "region"
+  },
+  {
+   "origin": "receipts.hivemindax.com/logs/eu/1",
+   "kind": null,
+   "error": "does not continue with /log/"
+  },
+  {
+   "origin": "receipts.hivemindax.com/log/eu/1/shard/abc",
+   "kind": null,
+   "error": "shard id"
+  },
+  {
+   "origin": "receipts.hivemindax.com/log/eu/1/shard/4A92D7266EE4A623EF079E03",
+   "kind": null,
+   "error": "shard id"
+  },
+  {
+   "origin": "receipts.hivemindax.com/log/eu/1/shards/4a92d7266ee4a623ef079e03",
+   "kind": null,
+   "error": "does not continue with /shard/"
+  }
+ ],
+ "anchor_entries": [
+  {
+   "name": "valid",
+   "bytes": "cmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwozClArQW0yVU1wNmJFaDBmVGVCWGMrMncrMXVCVllHbStCdU9JTVY2Slc5R0E9Cg",
+   "valid": true
+  },
+  {
+   "name": "no-final-newline",
+   "bytes": "cmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwozClArQW0yVU1wNmJFaDBmVGVCWGMrMncrMXVCVllHbStCdU9JTVY2Slc5R0E9",
+   "valid": false,
+   "error": "does not end with a newline"
+  },
+  {
+   "name": "extension-line",
+   "bytes": "cmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwozClArQW0yVU1wNmJFaDBmVGVCWGMrMncrMXVCVllHbStCdU9JTVY2Slc5R0E9CmV4dGVuc2lvbgo",
+   "valid": false,
+   "error": "has 4 lines"
+  },
+  {
+   "name": "anchor-origin",
+   "bytes": "cmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xCjMKUCtBbTJVTXA2YkVoMGZUZUJYYysydysxdUJWWUdtK0J1T0lNVjZKVzlHQT0K",
+   "valid": false,
+   "error": "is not a shard origin"
+  },
+  {
+   "name": "size-leading-zero",
+   "bytes": "cmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwowMwpQK0FtMlVNcDZiRWgwZlRlQlhjKzJ3KzF1QlZZR20rQnVPSU1WNkpXOUdBPQo",
+   "valid": false,
+   "error": "without leading zeros"
+  },
+  {
+   "name": "size-plus-sign",
+   "bytes": "cmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMworMwpQK0FtMlVNcDZiRWgwZlRlQlhjKzJ3KzF1QlZZR20rQnVPSU1WNkpXOUdBPQo",
+   "valid": false,
+   "error": "without leading zeros"
+  },
+  {
+   "name": "size-hex",
+   "bytes": "cmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwoweDMKUCtBbTJVTXA2YkVoMGZUZUJYYysydysxdUJWWUdtK0J1T0lNVjZKVzlHQT0K",
+   "valid": false,
+   "error": "without leading zeros"
+  },
+  {
+   "name": "root-unpadded-base64",
+   "bytes": "cmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwozClArQW0yVU1wNmJFaDBmVGVCWGMrMncrMXVCVllHbStCdU9JTVY2Slc5R0EK",
+   "valid": false,
+   "error": "base64"
+  },
+  {
+   "name": "root-non-canonical-base64",
+   "bytes": "cmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwozClArQW0yVU1wNmJFaDBmVGVCWGMrMncrMXVCVllHbStCdU9JTVY2Slc5R0I9Cg",
+   "valid": false,
+   "error": "not canonical base64"
+  },
+  {
+   "name": "root-31-bytes",
+   "bytes": "cmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwozClArQW0yVU1wNmJFaDBmVGVCWGMrMncrMXVCVllHbStCdU9JTVY2Slc5QT09Cg",
+   "valid": false,
+   "error": "is 31 bytes"
+  },
+  {
+   "name": "invalid-utf8",
+   "bytes": "cmVjZWn_cHRzLnZlY3RvcnMuZXhhbXBsZS9sb2cvZXUvMS9zaGFyZC80YTkyZDcyNjZlZTRhNjIzZWYwNzllMDMKMwpQK0FtMlVNcDZiRWgwZlRlQlhjKzJ3KzF1QlZZR20rQnVPSU1WNkpXOUdBPQo",
+   "valid": false,
+   "error": "not valid UTF-8"
+  }
+ ],
+ "bundles": [
+  {
+   "name": "valid-full",
+   "bytes": "pWF2AmlzdGF0ZW1lbnRZBbnShFiFpAEnA3gyYXBwbGljYXRpb24vdm5kLmhpdmVtaW5kLmFnZW50LWFjdGlvbi1jYXBzdWxlK2Nib3IEUHZlY3RvcnMtaXNzdWVyLWEPowF0aXNzXzkxNjg5ODNmZDAyZDUyYjUCeBowMUpDMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAYaau8StqEZAYqBWPzShFhkpAEnBFB2ZWN0b3JzLWxvZy1ldS0xD6IBeEByZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEvc2hhcmQvNGE5MmQ3MjY2ZWU0YTYyM2VmMDc5ZTAzBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQtZA-iuZWFnZW50oWlzcGlmZmVfaWR4IHNwaWZmZTovL3ZlY3RvcnMuZXhhbXBsZS9hZ2VudC8xZmVmZmVjdKJmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1Njo5NDE3NDY3MDI2ZmJhNzdlODczMzU4OWI3OTRiN2JkYjE0MDZjZmM5YThmOWY0ZTQ4Mzg5NTg5NjM4Y2Y5ZDFjZ3ByaXZhY3mib3NhbHRfY29tbWl0bWVudHhHc2hhMjU2OjExODk0OTcxOTI0ZjBlOGZlZmU4Y2Y4Y2JiNTE1ZDNkMzM3NTIyMjcyZDMzYTliMjMxN2U0MDA3MjZmNjcyODB0ZGlzY2xvc3VyZV9wb2xpY3lfaWR4HmlvLmhpdmVtaW5kLmRpc2Nsb3N1cmUuZGVmYXVsdGdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToyaWFjdGlvbl9pZHgaMDFKQzAwMDAwMDAwMDAwMDAwMDAwMDAwMDBpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDdUMTE6NTk6NTAuMDAwWmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZHNoaXZlbWluZC5lbWFpbC5zZW5kaXJpc2tfdGllcnZleHRlcm5hbF9jb21tdW5pY2F0aW9ucXRhcmdldF9jb21taXRtZW50eEdzaGEyNTY6YzYxZTNjNDJlNzljYTQ5YTUxZGJjMTg0YmYyMjJlM2ZhMzM4ZjY2ZGY0MjI4OTEwOTZhZTRiMzRjZmY3NGJmM2lwcmluY2lwYWyhcnN1YmplY3RfY29tbWl0bWVudHhHc2hhMjU2OjZjNTE3Y2NlZmZhMTYzZTBmM2YwMzk4ZDdkZGMwZThkNmVjMzljM2U1ZWJlNTVjZGE5MTAzZDExM2U4ZGM2NmRqY2Fwc3VsZV9pZHhHc2hhMjU2OjE5NTQ3M2NjZWI4YmI4NjNjYmNkYWE0MmNhODlmNWFiM2ZkZTJmYWI2NTkzMWZiYTFhNmFiZjM5YmI3ZjZlMmNrZGlzcG9zaXRpb26haWF1dGhvcml0eWpkZWNpc2lvbjowbXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1NjpkZjJmOGM4NDk2ODgyMGMwM2NmZTc1NjQ0MDIxZjZjMWY3MjJlOTBlMmQwM2NiYTdlNTIxYjhiMTcwMjE5M2QyWEAd46O5Thgr58N47Rh7yoflz13Ro50DEdmGQ2sCJg3MpIguI0vt3EV0GyL11SPYMtI7C2rqf8bSJznaGCz0N2EOcGFuY2hvcl9pbmNsdXNpb26DAgGBWCD1ymfkEPSuG7ljC9KxMgknPeCBGiFNDjSbi1FgTPqIa3BzaGFyZF9jaGVja3BvaW50eQETcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwozClArQW0yVU1wNmJFaDBmVGVCWGMrMncrMXVCVllHbStCdU9JTVY2Slc5R0E9CgrigJQgcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMyB1TjZVL2d0Qjc0UDhtQVZOcjJTSityNWZEa292elZTV1k4djZmYm9mL3lteVJNRFVoUEtSN1hKREpoVXdMUjBTY3dWMGZ0TjAzVmsyckdLcG5xT3VVS1J5ZGd3PQpxYW5jaG9yX2NoZWNrcG9pbnR5AVxyZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEKMgpWUG9CcUtCdXAvcjhnZC80czhlMGx4QXE2RGtMMmJBVnh1V3kwdlk4cHBvPQoK4oCUIHJlY2VpcHRzLnZlY3RvcnMuZXhhbXBsZS9sb2cvZXUvMSB4dzZaQ3hDZ0h1SnJURFZCNzNwNjJyeEN5RllFdW4zL1dTWUlYL2JybkRnVnI4OCsxNWdkSGhuTDFRY2dlV3F2eGp4RXVOSm5ERit5VDNYa3NoQ2s3TFVEOWdvPQrigJQgd2l0bmVzcy0xLnZlY3RvcnMuZXhhbXBsZSBjKzBPY2dBQUFBQnE3eEw4L25Sem5MZS85bS96V3BjUW5MSG9PclJnK2w0SzFDUVFNamhra3pYWWpHWk1iVTJZM1JXUEcxWkFWNXIzTEdLVE8zWjNyTUhxOXg2Vm5wSGxEQUVqQUE9PQo",
+   "valid": true,
+   "format": 2
+  },
+  {
+   "name": "valid-with-consistency",
+   "bytes": "pmF2AmlzdGF0ZW1lbnRZBbnShFiFpAEnA3gyYXBwbGljYXRpb24vdm5kLmhpdmVtaW5kLmFnZW50LWFjdGlvbi1jYXBzdWxlK2Nib3IEUHZlY3RvcnMtaXNzdWVyLWEPowF0aXNzXzkxNjg5ODNmZDAyZDUyYjUCeBowMUpDMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAYaau8StqEZAYqBWPzShFhkpAEnBFB2ZWN0b3JzLWxvZy1ldS0xD6IBeEByZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEvc2hhcmQvNGE5MmQ3MjY2ZWU0YTYyM2VmMDc5ZTAzBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQtZA-iuZWFnZW50oWlzcGlmZmVfaWR4IHNwaWZmZTovL3ZlY3RvcnMuZXhhbXBsZS9hZ2VudC8xZmVmZmVjdKJmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1Njo5NDE3NDY3MDI2ZmJhNzdlODczMzU4OWI3OTRiN2JkYjE0MDZjZmM5YThmOWY0ZTQ4Mzg5NTg5NjM4Y2Y5ZDFjZ3ByaXZhY3mib3NhbHRfY29tbWl0bWVudHhHc2hhMjU2OjExODk0OTcxOTI0ZjBlOGZlZmU4Y2Y4Y2JiNTE1ZDNkMzM3NTIyMjcyZDMzYTliMjMxN2U0MDA3MjZmNjcyODB0ZGlzY2xvc3VyZV9wb2xpY3lfaWR4HmlvLmhpdmVtaW5kLmRpc2Nsb3N1cmUuZGVmYXVsdGdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToyaWFjdGlvbl9pZHgaMDFKQzAwMDAwMDAwMDAwMDAwMDAwMDAwMDBpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDdUMTE6NTk6NTAuMDAwWmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZHNoaXZlbWluZC5lbWFpbC5zZW5kaXJpc2tfdGllcnZleHRlcm5hbF9jb21tdW5pY2F0aW9ucXRhcmdldF9jb21taXRtZW50eEdzaGEyNTY6YzYxZTNjNDJlNzljYTQ5YTUxZGJjMTg0YmYyMjJlM2ZhMzM4ZjY2ZGY0MjI4OTEwOTZhZTRiMzRjZmY3NGJmM2lwcmluY2lwYWyhcnN1YmplY3RfY29tbWl0bWVudHhHc2hhMjU2OjZjNTE3Y2NlZmZhMTYzZTBmM2YwMzk4ZDdkZGMwZThkNmVjMzljM2U1ZWJlNTVjZGE5MTAzZDExM2U4ZGM2NmRqY2Fwc3VsZV9pZHhHc2hhMjU2OjE5NTQ3M2NjZWI4YmI4NjNjYmNkYWE0MmNhODlmNWFiM2ZkZTJmYWI2NTkzMWZiYTFhNmFiZjM5YmI3ZjZlMmNrZGlzcG9zaXRpb26haWF1dGhvcml0eWpkZWNpc2lvbjowbXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1NjpkZjJmOGM4NDk2ODgyMGMwM2NmZTc1NjQ0MDIxZjZjMWY3MjJlOTBlMmQwM2NiYTdlNTIxYjhiMTcwMjE5M2QyWEAd46O5Thgr58N47Rh7yoflz13Ro50DEdmGQ2sCJg3MpIguI0vt3EV0GyL11SPYMtI7C2rqf8bSJznaGCz0N2EOcGFuY2hvcl9pbmNsdXNpb26DAgGBWCD1ymfkEPSuG7ljC9KxMgknPeCBGiFNDjSbi1FgTPqIa3BzaGFyZF9jaGVja3BvaW50eQETcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwozClArQW0yVU1wNmJFaDBmVGVCWGMrMncrMXVCVllHbStCdU9JTVY2Slc5R0E9CgrigJQgcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMyB1TjZVL2d0Qjc0UDhtQVZOcjJTSityNWZEa292elZTV1k4djZmYm9mL3lteVJNRFVoUEtSN1hKREpoVXdMUjBTY3dWMGZ0TjAzVmsyckdLcG5xT3VVS1J5ZGd3PQpxYW5jaG9yX2NoZWNrcG9pbnR41XJlY2VpcHRzLnZlY3RvcnMuZXhhbXBsZS9sb2cvZXUvMQoyClZQb0JxS0J1cC9yOGdkLzRzOGUwbHhBcTZEa0wyYkFWeHVXeTB2WThwcG89CgrigJQgcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xIHh3NlpDeENnSHVKclREVkI3M3A2MnJ4Q3lGWUV1bjMvV1NZSVgvYnJuRGdWcjg4KzE1Z2RIaG5MMVFjZ2VXcXZ4anhFdU5KbkRGK3lUM1hrc2hDazdMVUQ5Z289CnJhbmNob3JfY29uc2lzdGVuY3mBgnkBXHJlY2VpcHRzLnZlY3RvcnMuZXhhbXBsZS9sb2cvZXUvMQozCnFOQ3FYNTU2ZmlSWTV6aEJNZlA4bThiUXdjOXpJcVJmRXVvR21odE1iV1U9CgrigJQgcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xIHh3NlpDNXFqYzFTOVN2dzBwUTRUYU1ZSUl3VktWMld3YVYxZ2tITGM0aXJaOGo4TGp1Yk1EM1Vxay9DTkpmcDhacGcxVlJFNCtkZzVIL3YwdERlcDUrNTNBZ289CuKAlCB3aXRuZXNzLTEudmVjdG9ycy5leGFtcGxlIGMrME9jZ0FBQUFCcTd4TTRjY05wdFQ1aVYzVVVuOStHN3lsWmxJZ0kxSWZnWXdHd0ZZcXB0V0RsVGphQ1M3aWhmZEhSUWlmZmhWcms1OWJWTW83d3ZlYUlHQ0RIekpZNEZZTkpEUT09CoMCA4FYICPh5S6ZKWUcj-k6UbSfUki1OOkaJOoy_ANNRQbbLlzo",
+   "valid": true,
+   "format": 2
+  },
+  {
+   "name": "valid-statement-only",
+   "bytes": "omF2AmlzdGF0ZW1lbnRZBbnShFiFpAEnA3gyYXBwbGljYXRpb24vdm5kLmhpdmVtaW5kLmFnZW50LWFjdGlvbi1jYXBzdWxlK2Nib3IEUHZlY3RvcnMtaXNzdWVyLWEPowF0aXNzXzkxNjg5ODNmZDAyZDUyYjUCeBowMUpDMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAYaau8StqEZAYqBWPzShFhkpAEnBFB2ZWN0b3JzLWxvZy1ldS0xD6IBeEByZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEvc2hhcmQvNGE5MmQ3MjY2ZWU0YTYyM2VmMDc5ZTAzBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQtZA-iuZWFnZW50oWlzcGlmZmVfaWR4IHNwaWZmZTovL3ZlY3RvcnMuZXhhbXBsZS9hZ2VudC8xZmVmZmVjdKJmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1Njo5NDE3NDY3MDI2ZmJhNzdlODczMzU4OWI3OTRiN2JkYjE0MDZjZmM5YThmOWY0ZTQ4Mzg5NTg5NjM4Y2Y5ZDFjZ3ByaXZhY3mib3NhbHRfY29tbWl0bWVudHhHc2hhMjU2OjExODk0OTcxOTI0ZjBlOGZlZmU4Y2Y4Y2JiNTE1ZDNkMzM3NTIyMjcyZDMzYTliMjMxN2U0MDA3MjZmNjcyODB0ZGlzY2xvc3VyZV9wb2xpY3lfaWR4HmlvLmhpdmVtaW5kLmRpc2Nsb3N1cmUuZGVmYXVsdGdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToyaWFjdGlvbl9pZHgaMDFKQzAwMDAwMDAwMDAwMDAwMDAwMDAwMDBpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDdUMTE6NTk6NTAuMDAwWmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZHNoaXZlbWluZC5lbWFpbC5zZW5kaXJpc2tfdGllcnZleHRlcm5hbF9jb21tdW5pY2F0aW9ucXRhcmdldF9jb21taXRtZW50eEdzaGEyNTY6YzYxZTNjNDJlNzljYTQ5YTUxZGJjMTg0YmYyMjJlM2ZhMzM4ZjY2ZGY0MjI4OTEwOTZhZTRiMzRjZmY3NGJmM2lwcmluY2lwYWyhcnN1YmplY3RfY29tbWl0bWVudHhHc2hhMjU2OjZjNTE3Y2NlZmZhMTYzZTBmM2YwMzk4ZDdkZGMwZThkNmVjMzljM2U1ZWJlNTVjZGE5MTAzZDExM2U4ZGM2NmRqY2Fwc3VsZV9pZHhHc2hhMjU2OjE5NTQ3M2NjZWI4YmI4NjNjYmNkYWE0MmNhODlmNWFiM2ZkZTJmYWI2NTkzMWZiYTFhNmFiZjM5YmI3ZjZlMmNrZGlzcG9zaXRpb26haWF1dGhvcml0eWpkZWNpc2lvbjowbXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1NjpkZjJmOGM4NDk2ODgyMGMwM2NmZTc1NjQ0MDIxZjZjMWY3MjJlOTBlMmQwM2NiYTdlNTIxYjhiMTcwMjE5M2QyWEAd46O5Thgr58N47Rh7yoflz13Ro50DEdmGQ2sCJg3MpIguI0vt3EV0GyL11SPYMtI7C2rqf8bSJznaGCz0N2EO",
+   "valid": true,
+   "format": 2
+  },
+  {
+   "name": "format-1-bare-statement",
+   "bytes": "0oRYhaQBJwN4MmFwcGxpY2F0aW9uL3ZuZC5oaXZlbWluZC5hZ2VudC1hY3Rpb24tY2Fwc3VsZStjYm9yBFB2ZWN0b3JzLWlzc3Vlci1hD6MBdGlzc185MTY4OTgzZmQwMmQ1MmI1AngaMDFKQzAwMDAwMDAwMDAwMDAwMDAwMDAwMDAGGmrvErahGQGKgVj80oRYZKQBJwRQdmVjdG9ycy1sb2ctZXUtMQ-iAXhAcmVjZWlwdHMudmVjdG9ycy5leGFtcGxlL2xvZy9ldS8xL3NoYXJkLzRhOTJkNzI2NmVlNGE2MjNlZjA3OWUwMwYaau8SwBkBiwGhGQGMoSCBWEiDAwCCWCDlTvz5Pgjp-KXNFfm6VnOdAKe_kY2E4iCbGrToCge6GVggM3Bh_M1mH3b3JeZaxJ024MNWvk3G6HKQgPqTnEgQxib2WEAGHqg4-TT_d2QORbdl5zzWiStLzryLlXc9mNxLEhLeLxcFl_ZexXPN1ljlseCMefKPw7I_0it0o1shsV-XE1kLWQPormVhZ2VudKFpc3BpZmZlX2lkeCBzcGlmZmU6Ly92ZWN0b3JzLmV4YW1wbGUvYWdlbnQvMWZlZmZlY3SiZnN0YXR1c2ljb25maXJtZWRvcmVzcG9uc2VfZGlnZXN0eEdzaGEyNTY6OTQxNzQ2NzAyNmZiYTc3ZTg3MzM1ODliNzk0YjdiZGIxNDA2Y2ZjOWE4ZjlmNGU0ODM4OTU4OTYzOGNmOWQxY2dwcml2YWN5om9zYWx0X2NvbW1pdG1lbnR4R3NoYTI1NjoxMTg5NDk3MTkyNGYwZThmZWZlOGNmOGNiYjUxNWQzZDMzNzUyMjI3MmQzM2E5YjIzMTdlNDAwNzI2ZjY3MjgwdGRpc2Nsb3N1cmVfcG9saWN5X2lkeB5pby5oaXZlbWluZC5kaXNjbG9zdXJlLmRlZmF1bHRncHJvZmlsZXgfdXJuOmhpdmVtaW5kOnJlY2VpcHRzOmNhcHN1bGU6MmlhY3Rpb25faWR4GjAxSkMwMDAwMDAwMDAwMDAwMDAwMDAwMDAwaWFzc3VyYW5jZaJrbGVkZ2VyX21vZGVoYW5jaG9yZWRwYXR0ZXN0YXRpb25fbW9kZWRub25laWNhdXNhbGl0eaBpaXNzdWVkX2F0eBgyMDI2LTExLTA3VDExOjU5OjUwLjAwMFppb3BlcmF0aW9upGRraW5kY21jcGZtZXRob2RzaGl2ZW1pbmQuZW1haWwuc2VuZGlyaXNrX3RpZXJ2ZXh0ZXJuYWxfY29tbXVuaWNhdGlvbnF0YXJnZXRfY29tbWl0bWVudHhHc2hhMjU2OmM2MWUzYzQyZTc5Y2E0OWE1MWRiYzE4NGJmMjIyZTNmYTMzOGY2NmRmNDIyODkxMDk2YWU0YjM0Y2ZmNzRiZjNpcHJpbmNpcGFsoXJzdWJqZWN0X2NvbW1pdG1lbnR4R3NoYTI1Njo2YzUxN2NjZWZmYTE2M2UwZjNmMDM5OGQ3ZGRjMGU4ZDZlYzM5YzNlNWViZTU1Y2RhOTEwM2QxMTNlOGRjNjZkamNhcHN1bGVfaWR4R3NoYTI1NjoxOTU0NzNjY2ViOGJiODYzY2JjZGFhNDJjYTg5ZjVhYjNmZGUyZmFiNjU5MzFmYmExYTZhYmYzOWJiN2Y2ZTJja2Rpc3Bvc2l0aW9uoWlhdXRob3JpdHlqZGVjaXNpb246MG12ZXJkaWN0X2NsYXNzaGV4ZWN1dGVkbnJlcXVlc3RfZGlnZXN0eEdzaGEyNTY6ZGYyZjhjODQ5Njg4MjBjMDNjZmU3NTY0NDAyMWY2YzFmNzIyZTkwZTJkMDNjYmE3ZTUyMWI4YjE3MDIxOTNkMlhAHeOjuU4YK-fDeO0Ye8qH5c9d0aOdAxHZhkNrAiYNzKSILiNL7dxFdBsi9dUj2DLSOwtq6n_G0ic52hgs9DdhDg",
+   "valid": true,
+   "format": 1
+  },
+  {
+   "name": "unknown-key",
+   "bytes": "o2F2AmlzdGF0ZW1lbnRZBbnShFiFpAEnA3gyYXBwbGljYXRpb24vdm5kLmhpdmVtaW5kLmFnZW50LWFjdGlvbi1jYXBzdWxlK2Nib3IEUHZlY3RvcnMtaXNzdWVyLWEPowF0aXNzXzkxNjg5ODNmZDAyZDUyYjUCeBowMUpDMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAYaau8StqEZAYqBWPzShFhkpAEnBFB2ZWN0b3JzLWxvZy1ldS0xD6IBeEByZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEvc2hhcmQvNGE5MmQ3MjY2ZWU0YTYyM2VmMDc5ZTAzBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQtZA-iuZWFnZW50oWlzcGlmZmVfaWR4IHNwaWZmZTovL3ZlY3RvcnMuZXhhbXBsZS9hZ2VudC8xZmVmZmVjdKJmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1Njo5NDE3NDY3MDI2ZmJhNzdlODczMzU4OWI3OTRiN2JkYjE0MDZjZmM5YThmOWY0ZTQ4Mzg5NTg5NjM4Y2Y5ZDFjZ3ByaXZhY3mib3NhbHRfY29tbWl0bWVudHhHc2hhMjU2OjExODk0OTcxOTI0ZjBlOGZlZmU4Y2Y4Y2JiNTE1ZDNkMzM3NTIyMjcyZDMzYTliMjMxN2U0MDA3MjZmNjcyODB0ZGlzY2xvc3VyZV9wb2xpY3lfaWR4HmlvLmhpdmVtaW5kLmRpc2Nsb3N1cmUuZGVmYXVsdGdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToyaWFjdGlvbl9pZHgaMDFKQzAwMDAwMDAwMDAwMDAwMDAwMDAwMDBpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDdUMTE6NTk6NTAuMDAwWmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZHNoaXZlbWluZC5lbWFpbC5zZW5kaXJpc2tfdGllcnZleHRlcm5hbF9jb21tdW5pY2F0aW9ucXRhcmdldF9jb21taXRtZW50eEdzaGEyNTY6YzYxZTNjNDJlNzljYTQ5YTUxZGJjMTg0YmYyMjJlM2ZhMzM4ZjY2ZGY0MjI4OTEwOTZhZTRiMzRjZmY3NGJmM2lwcmluY2lwYWyhcnN1YmplY3RfY29tbWl0bWVudHhHc2hhMjU2OjZjNTE3Y2NlZmZhMTYzZTBmM2YwMzk4ZDdkZGMwZThkNmVjMzljM2U1ZWJlNTVjZGE5MTAzZDExM2U4ZGM2NmRqY2Fwc3VsZV9pZHhHc2hhMjU2OjE5NTQ3M2NjZWI4YmI4NjNjYmNkYWE0MmNhODlmNWFiM2ZkZTJmYWI2NTkzMWZiYTFhNmFiZjM5YmI3ZjZlMmNrZGlzcG9zaXRpb26haWF1dGhvcml0eWpkZWNpc2lvbjowbXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1NjpkZjJmOGM4NDk2ODgyMGMwM2NmZTc1NjQ0MDIxZjZjMWY3MjJlOTBlMmQwM2NiYTdlNTIxYjhiMTcwMjE5M2QyWEAd46O5Thgr58N47Rh7yoflz13Ro50DEdmGQ2sCJg3MpIguI0vt3EV0GyL11SPYMtI7C2rqf8bSJznaGCz0N2EOaXdvcmtzcGFjZWRhY21l",
+   "valid": false,
+   "error": "unknown key workspace"
+  },
+  {
+   "name": "version-1",
+   "bytes": "omF2AWlzdGF0ZW1lbnRZBbnShFiFpAEnA3gyYXBwbGljYXRpb24vdm5kLmhpdmVtaW5kLmFnZW50LWFjdGlvbi1jYXBzdWxlK2Nib3IEUHZlY3RvcnMtaXNzdWVyLWEPowF0aXNzXzkxNjg5ODNmZDAyZDUyYjUCeBowMUpDMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAYaau8StqEZAYqBWPzShFhkpAEnBFB2ZWN0b3JzLWxvZy1ldS0xD6IBeEByZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEvc2hhcmQvNGE5MmQ3MjY2ZWU0YTYyM2VmMDc5ZTAzBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQtZA-iuZWFnZW50oWlzcGlmZmVfaWR4IHNwaWZmZTovL3ZlY3RvcnMuZXhhbXBsZS9hZ2VudC8xZmVmZmVjdKJmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1Njo5NDE3NDY3MDI2ZmJhNzdlODczMzU4OWI3OTRiN2JkYjE0MDZjZmM5YThmOWY0ZTQ4Mzg5NTg5NjM4Y2Y5ZDFjZ3ByaXZhY3mib3NhbHRfY29tbWl0bWVudHhHc2hhMjU2OjExODk0OTcxOTI0ZjBlOGZlZmU4Y2Y4Y2JiNTE1ZDNkMzM3NTIyMjcyZDMzYTliMjMxN2U0MDA3MjZmNjcyODB0ZGlzY2xvc3VyZV9wb2xpY3lfaWR4HmlvLmhpdmVtaW5kLmRpc2Nsb3N1cmUuZGVmYXVsdGdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToyaWFjdGlvbl9pZHgaMDFKQzAwMDAwMDAwMDAwMDAwMDAwMDAwMDBpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDdUMTE6NTk6NTAuMDAwWmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZHNoaXZlbWluZC5lbWFpbC5zZW5kaXJpc2tfdGllcnZleHRlcm5hbF9jb21tdW5pY2F0aW9ucXRhcmdldF9jb21taXRtZW50eEdzaGEyNTY6YzYxZTNjNDJlNzljYTQ5YTUxZGJjMTg0YmYyMjJlM2ZhMzM4ZjY2ZGY0MjI4OTEwOTZhZTRiMzRjZmY3NGJmM2lwcmluY2lwYWyhcnN1YmplY3RfY29tbWl0bWVudHhHc2hhMjU2OjZjNTE3Y2NlZmZhMTYzZTBmM2YwMzk4ZDdkZGMwZThkNmVjMzljM2U1ZWJlNTVjZGE5MTAzZDExM2U4ZGM2NmRqY2Fwc3VsZV9pZHhHc2hhMjU2OjE5NTQ3M2NjZWI4YmI4NjNjYmNkYWE0MmNhODlmNWFiM2ZkZTJmYWI2NTkzMWZiYTFhNmFiZjM5YmI3ZjZlMmNrZGlzcG9zaXRpb26haWF1dGhvcml0eWpkZWNpc2lvbjowbXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1NjpkZjJmOGM4NDk2ODgyMGMwM2NmZTc1NjQ0MDIxZjZjMWY3MjJlOTBlMmQwM2NiYTdlNTIxYjhiMTcwMjE5M2QyWEAd46O5Thgr58N47Rh7yoflz13Ro50DEdmGQ2sCJg3MpIguI0vt3EV0GyL11SPYMtI7C2rqf8bSJznaGCz0N2EO",
+   "valid": false,
+   "error": "bundle format 1 is not 2"
+  },
+  {
+   "name": "version-3",
+   "bytes": "omF2A2lzdGF0ZW1lbnRZBbnShFiFpAEnA3gyYXBwbGljYXRpb24vdm5kLmhpdmVtaW5kLmFnZW50LWFjdGlvbi1jYXBzdWxlK2Nib3IEUHZlY3RvcnMtaXNzdWVyLWEPowF0aXNzXzkxNjg5ODNmZDAyZDUyYjUCeBowMUpDMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAYaau8StqEZAYqBWPzShFhkpAEnBFB2ZWN0b3JzLWxvZy1ldS0xD6IBeEByZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEvc2hhcmQvNGE5MmQ3MjY2ZWU0YTYyM2VmMDc5ZTAzBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQtZA-iuZWFnZW50oWlzcGlmZmVfaWR4IHNwaWZmZTovL3ZlY3RvcnMuZXhhbXBsZS9hZ2VudC8xZmVmZmVjdKJmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1Njo5NDE3NDY3MDI2ZmJhNzdlODczMzU4OWI3OTRiN2JkYjE0MDZjZmM5YThmOWY0ZTQ4Mzg5NTg5NjM4Y2Y5ZDFjZ3ByaXZhY3mib3NhbHRfY29tbWl0bWVudHhHc2hhMjU2OjExODk0OTcxOTI0ZjBlOGZlZmU4Y2Y4Y2JiNTE1ZDNkMzM3NTIyMjcyZDMzYTliMjMxN2U0MDA3MjZmNjcyODB0ZGlzY2xvc3VyZV9wb2xpY3lfaWR4HmlvLmhpdmVtaW5kLmRpc2Nsb3N1cmUuZGVmYXVsdGdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToyaWFjdGlvbl9pZHgaMDFKQzAwMDAwMDAwMDAwMDAwMDAwMDAwMDBpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDdUMTE6NTk6NTAuMDAwWmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZHNoaXZlbWluZC5lbWFpbC5zZW5kaXJpc2tfdGllcnZleHRlcm5hbF9jb21tdW5pY2F0aW9ucXRhcmdldF9jb21taXRtZW50eEdzaGEyNTY6YzYxZTNjNDJlNzljYTQ5YTUxZGJjMTg0YmYyMjJlM2ZhMzM4ZjY2ZGY0MjI4OTEwOTZhZTRiMzRjZmY3NGJmM2lwcmluY2lwYWyhcnN1YmplY3RfY29tbWl0bWVudHhHc2hhMjU2OjZjNTE3Y2NlZmZhMTYzZTBmM2YwMzk4ZDdkZGMwZThkNmVjMzljM2U1ZWJlNTVjZGE5MTAzZDExM2U4ZGM2NmRqY2Fwc3VsZV9pZHhHc2hhMjU2OjE5NTQ3M2NjZWI4YmI4NjNjYmNkYWE0MmNhODlmNWFiM2ZkZTJmYWI2NTkzMWZiYTFhNmFiZjM5YmI3ZjZlMmNrZGlzcG9zaXRpb26haWF1dGhvcml0eWpkZWNpc2lvbjowbXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1NjpkZjJmOGM4NDk2ODgyMGMwM2NmZTc1NjQ0MDIxZjZjMWY3MjJlOTBlMmQwM2NiYTdlNTIxYjhiMTcwMjE5M2QyWEAd46O5Thgr58N47Rh7yoflz13Ro50DEdmGQ2sCJg3MpIguI0vt3EV0GyL11SPYMtI7C2rqf8bSJznaGCz0N2EO",
+   "valid": false,
+   "error": "bundle format 3 is not 2"
+  },
+  {
+   "name": "no-statement",
+   "bytes": "oWF2Ag",
+   "valid": false,
+   "error": "lacks the statement"
+  },
+  {
+   "name": "anchor-leaf-index-out-of-range",
+   "bytes": "o2F2AmlzdGF0ZW1lbnRZBbnShFiFpAEnA3gyYXBwbGljYXRpb24vdm5kLmhpdmVtaW5kLmFnZW50LWFjdGlvbi1jYXBzdWxlK2Nib3IEUHZlY3RvcnMtaXNzdWVyLWEPowF0aXNzXzkxNjg5ODNmZDAyZDUyYjUCeBowMUpDMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAYaau8StqEZAYqBWPzShFhkpAEnBFB2ZWN0b3JzLWxvZy1ldS0xD6IBeEByZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEvc2hhcmQvNGE5MmQ3MjY2ZWU0YTYyM2VmMDc5ZTAzBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQtZA-iuZWFnZW50oWlzcGlmZmVfaWR4IHNwaWZmZTovL3ZlY3RvcnMuZXhhbXBsZS9hZ2VudC8xZmVmZmVjdKJmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1Njo5NDE3NDY3MDI2ZmJhNzdlODczMzU4OWI3OTRiN2JkYjE0MDZjZmM5YThmOWY0ZTQ4Mzg5NTg5NjM4Y2Y5ZDFjZ3ByaXZhY3mib3NhbHRfY29tbWl0bWVudHhHc2hhMjU2OjExODk0OTcxOTI0ZjBlOGZlZmU4Y2Y4Y2JiNTE1ZDNkMzM3NTIyMjcyZDMzYTliMjMxN2U0MDA3MjZmNjcyODB0ZGlzY2xvc3VyZV9wb2xpY3lfaWR4HmlvLmhpdmVtaW5kLmRpc2Nsb3N1cmUuZGVmYXVsdGdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToyaWFjdGlvbl9pZHgaMDFKQzAwMDAwMDAwMDAwMDAwMDAwMDAwMDBpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDdUMTE6NTk6NTAuMDAwWmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZHNoaXZlbWluZC5lbWFpbC5zZW5kaXJpc2tfdGllcnZleHRlcm5hbF9jb21tdW5pY2F0aW9ucXRhcmdldF9jb21taXRtZW50eEdzaGEyNTY6YzYxZTNjNDJlNzljYTQ5YTUxZGJjMTg0YmYyMjJlM2ZhMzM4ZjY2ZGY0MjI4OTEwOTZhZTRiMzRjZmY3NGJmM2lwcmluY2lwYWyhcnN1YmplY3RfY29tbWl0bWVudHhHc2hhMjU2OjZjNTE3Y2NlZmZhMTYzZTBmM2YwMzk4ZDdkZGMwZThkNmVjMzljM2U1ZWJlNTVjZGE5MTAzZDExM2U4ZGM2NmRqY2Fwc3VsZV9pZHhHc2hhMjU2OjE5NTQ3M2NjZWI4YmI4NjNjYmNkYWE0MmNhODlmNWFiM2ZkZTJmYWI2NTkzMWZiYTFhNmFiZjM5YmI3ZjZlMmNrZGlzcG9zaXRpb26haWF1dGhvcml0eWpkZWNpc2lvbjowbXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1NjpkZjJmOGM4NDk2ODgyMGMwM2NmZTc1NjQ0MDIxZjZjMWY3MjJlOTBlMmQwM2NiYTdlNTIxYjhiMTcwMjE5M2QyWEAd46O5Thgr58N47Rh7yoflz13Ro50DEdmGQ2sCJg3MpIguI0vt3EV0GyL11SPYMtI7C2rqf8bSJznaGCz0N2EOcGFuY2hvcl9pbmNsdXNpb26DAgKA",
+   "valid": false,
+   "error": "not below its tree size"
+  },
+  {
+   "name": "anchor-short-hash",
+   "bytes": "o2F2AmlzdGF0ZW1lbnRZBbnShFiFpAEnA3gyYXBwbGljYXRpb24vdm5kLmhpdmVtaW5kLmFnZW50LWFjdGlvbi1jYXBzdWxlK2Nib3IEUHZlY3RvcnMtaXNzdWVyLWEPowF0aXNzXzkxNjg5ODNmZDAyZDUyYjUCeBowMUpDMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAYaau8StqEZAYqBWPzShFhkpAEnBFB2ZWN0b3JzLWxvZy1ldS0xD6IBeEByZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEvc2hhcmQvNGE5MmQ3MjY2ZWU0YTYyM2VmMDc5ZTAzBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQtZA-iuZWFnZW50oWlzcGlmZmVfaWR4IHNwaWZmZTovL3ZlY3RvcnMuZXhhbXBsZS9hZ2VudC8xZmVmZmVjdKJmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1Njo5NDE3NDY3MDI2ZmJhNzdlODczMzU4OWI3OTRiN2JkYjE0MDZjZmM5YThmOWY0ZTQ4Mzg5NTg5NjM4Y2Y5ZDFjZ3ByaXZhY3mib3NhbHRfY29tbWl0bWVudHhHc2hhMjU2OjExODk0OTcxOTI0ZjBlOGZlZmU4Y2Y4Y2JiNTE1ZDNkMzM3NTIyMjcyZDMzYTliMjMxN2U0MDA3MjZmNjcyODB0ZGlzY2xvc3VyZV9wb2xpY3lfaWR4HmlvLmhpdmVtaW5kLmRpc2Nsb3N1cmUuZGVmYXVsdGdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToyaWFjdGlvbl9pZHgaMDFKQzAwMDAwMDAwMDAwMDAwMDAwMDAwMDBpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDdUMTE6NTk6NTAuMDAwWmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZHNoaXZlbWluZC5lbWFpbC5zZW5kaXJpc2tfdGllcnZleHRlcm5hbF9jb21tdW5pY2F0aW9ucXRhcmdldF9jb21taXRtZW50eEdzaGEyNTY6YzYxZTNjNDJlNzljYTQ5YTUxZGJjMTg0YmYyMjJlM2ZhMzM4ZjY2ZGY0MjI4OTEwOTZhZTRiMzRjZmY3NGJmM2lwcmluY2lwYWyhcnN1YmplY3RfY29tbWl0bWVudHhHc2hhMjU2OjZjNTE3Y2NlZmZhMTYzZTBmM2YwMzk4ZDdkZGMwZThkNmVjMzljM2U1ZWJlNTVjZGE5MTAzZDExM2U4ZGM2NmRqY2Fwc3VsZV9pZHhHc2hhMjU2OjE5NTQ3M2NjZWI4YmI4NjNjYmNkYWE0MmNhODlmNWFiM2ZkZTJmYWI2NTkzMWZiYTFhNmFiZjM5YmI3ZjZlMmNrZGlzcG9zaXRpb26haWF1dGhvcml0eWpkZWNpc2lvbjowbXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1NjpkZjJmOGM4NDk2ODgyMGMwM2NmZTc1NjQ0MDIxZjZjMWY3MjJlOTBlMmQwM2NiYTdlNTIxYjhiMTcwMjE5M2QyWEAd46O5Thgr58N47Rh7yoflz13Ro50DEdmGQ2sCJg3MpIguI0vt3EV0GyL11SPYMtI7C2rqf8bSJznaGCz0N2EOcGFuY2hvcl9pbmNsdXNpb26DAgGBWB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "valid": false,
+   "error": "not a 32-byte hash"
+  },
+  {
+   "name": "empty-consistency",
+   "bytes": "o2F2AmlzdGF0ZW1lbnRZBbnShFiFpAEnA3gyYXBwbGljYXRpb24vdm5kLmhpdmVtaW5kLmFnZW50LWFjdGlvbi1jYXBzdWxlK2Nib3IEUHZlY3RvcnMtaXNzdWVyLWEPowF0aXNzXzkxNjg5ODNmZDAyZDUyYjUCeBowMUpDMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAYaau8StqEZAYqBWPzShFhkpAEnBFB2ZWN0b3JzLWxvZy1ldS0xD6IBeEByZWNlaXB0cy52ZWN0b3JzLmV4YW1wbGUvbG9nL2V1LzEvc2hhcmQvNGE5MmQ3MjY2ZWU0YTYyM2VmMDc5ZTAzBhpq7xLAGQGLAaEZAYyhIIFYSIMDAIJYIOVO_Pk-COn4pc0V-bpWc50Ap7-RjYTiIJsatOgKB7oZWCAzcGH8zWYfdvcl5lrEnTbgw1a-TcbocpCA-pOcSBDGJvZYQAYeqDj5NP93ZA5Ft2XnPNaJK0vOvIuVdz2Y3EsSEt4vFwWX9l7Fc83WWOWx4Ix58o_Dsj_SK3SjWyGxX5cTWQtZA-iuZWFnZW50oWlzcGlmZmVfaWR4IHNwaWZmZTovL3ZlY3RvcnMuZXhhbXBsZS9hZ2VudC8xZmVmZmVjdKJmc3RhdHVzaWNvbmZpcm1lZG9yZXNwb25zZV9kaWdlc3R4R3NoYTI1Njo5NDE3NDY3MDI2ZmJhNzdlODczMzU4OWI3OTRiN2JkYjE0MDZjZmM5YThmOWY0ZTQ4Mzg5NTg5NjM4Y2Y5ZDFjZ3ByaXZhY3mib3NhbHRfY29tbWl0bWVudHhHc2hhMjU2OjExODk0OTcxOTI0ZjBlOGZlZmU4Y2Y4Y2JiNTE1ZDNkMzM3NTIyMjcyZDMzYTliMjMxN2U0MDA3MjZmNjcyODB0ZGlzY2xvc3VyZV9wb2xpY3lfaWR4HmlvLmhpdmVtaW5kLmRpc2Nsb3N1cmUuZGVmYXVsdGdwcm9maWxleB91cm46aGl2ZW1pbmQ6cmVjZWlwdHM6Y2Fwc3VsZToyaWFjdGlvbl9pZHgaMDFKQzAwMDAwMDAwMDAwMDAwMDAwMDAwMDBpYXNzdXJhbmNlomtsZWRnZXJfbW9kZWhhbmNob3JlZHBhdHRlc3RhdGlvbl9tb2RlZG5vbmVpY2F1c2FsaXR5oGlpc3N1ZWRfYXR4GDIwMjYtMTEtMDdUMTE6NTk6NTAuMDAwWmlvcGVyYXRpb26kZGtpbmRjbWNwZm1ldGhvZHNoaXZlbWluZC5lbWFpbC5zZW5kaXJpc2tfdGllcnZleHRlcm5hbF9jb21tdW5pY2F0aW9ucXRhcmdldF9jb21taXRtZW50eEdzaGEyNTY6YzYxZTNjNDJlNzljYTQ5YTUxZGJjMTg0YmYyMjJlM2ZhMzM4ZjY2ZGY0MjI4OTEwOTZhZTRiMzRjZmY3NGJmM2lwcmluY2lwYWyhcnN1YmplY3RfY29tbWl0bWVudHhHc2hhMjU2OjZjNTE3Y2NlZmZhMTYzZTBmM2YwMzk4ZDdkZGMwZThkNmVjMzljM2U1ZWJlNTVjZGE5MTAzZDExM2U4ZGM2NmRqY2Fwc3VsZV9pZHhHc2hhMjU2OjE5NTQ3M2NjZWI4YmI4NjNjYmNkYWE0MmNhODlmNWFiM2ZkZTJmYWI2NTkzMWZiYTFhNmFiZjM5YmI3ZjZlMmNrZGlzcG9zaXRpb26haWF1dGhvcml0eWpkZWNpc2lvbjowbXZlcmRpY3RfY2xhc3NoZXhlY3V0ZWRucmVxdWVzdF9kaWdlc3R4R3NoYTI1NjpkZjJmOGM4NDk2ODgyMGMwM2NmZTc1NjQ0MDIxZjZjMWY3MjJlOTBlMmQwM2NiYTdlNTIxYjhiMTcwMjE5M2QyWEAd46O5Thgr58N47Rh7yoflz13Ro50DEdmGQ2sCJg3MpIguI0vt3EV0GyL11SPYMtI7C2rqf8bSJznaGCz0N2EOcmFuY2hvcl9jb25zaXN0ZW5jeYA",
+   "valid": false,
+   "error": "not a non-empty array"
+  },
+  {
+   "name": "tag-other-than-18",
+   "bytes": "2GKEQKD2gA",
+   "valid": false,
+   "error": "must be a COSE_Sign1 (tag 18)"
+  }
+ ],
+ "trust_files": [
+  {
+   "name": "valid-signed",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ],
+    "signature": {
+     "kid": "vectors-trust-root",
+     "alg": "EdDSA",
+     "value": "jyigsex7KIJ3p1jc3NmB1p9YWSL8FJMxMLkFSQwVad7LfQIF08IpnN5IfnwrriYht4W865SQ0_B8k8HEKZf9AA"
+    }
+   },
+   "valid": true,
+   "signature": "pass"
+  },
+  {
+   "name": "valid-unsigned",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": true,
+   "signature": "unsigned"
+  },
+  {
+   "name": "valid-tampered-after-signing",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "other.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ],
+    "signature": {
+     "kid": "vectors-trust-root",
+     "alg": "EdDSA",
+     "value": "jyigsex7KIJ3p1jc3NmB1p9YWSL8FJMxMLkFSQwVad7LfQIF08IpnN5IfnwrriYht4W865SQ0_B8k8HEKZf9AA"
+    }
+   },
+   "valid": true,
+   "signature": "fail"
+  },
+  {
+   "name": "workspace-field",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ],
+    "workspace_id": "ws-1"
+   },
+   "valid": false,
+   "error": "$.workspace_id: is not a field"
+  },
+  {
+   "name": "issuer-name-field",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example",
+      "name": "Acme"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "$.issuers[0].name: is not a field"
+  },
+  {
+   "name": "version-1",
+   "json": {
+    "version": 1,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "$.version: is not 2"
+  },
+  {
+   "name": "null-optional",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": null
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "valid_until: is not whole seconds"
+  },
+  {
+   "name": "window-reversed",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1790596800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "is not after valid_from"
+  },
+  {
+   "name": "alg-mismatch",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "ES256",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "does not match the COSE_Key"
+  },
+  {
+   "name": "kid-mismatch",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "another-kid",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "is the key of kid"
+  },
+  {
+   "name": "duplicate-kid",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     },
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "repeats key"
+  },
+  {
+   "name": "key-in-log-and-issuer",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-log-eu-1"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "already belongs to another log or issuer"
+  },
+  {
+   "name": "issuer-id-not-opaque",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "acme-corp",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "is not \"iss_\""
+  },
+  {
+   "name": "witness-key-type-0x01",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+053f5579+AdkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "is not a timestamped Ed25519 cosignature key"
+  },
+  {
+   "name": "witness-name-with-plus",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness+1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "is not a valid witness name"
+  },
+  {
+   "name": "quorum-zero",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 0,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "quorum: is not a whole number from 1 to 1"
+  },
+  {
+   "name": "quorum-above-witnesses",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 2,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "quorum: is not a whole number from 1 to 1"
+  },
+  {
+   "name": "unknown-required-check",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum",
+     "looks_fine"
+    ]
+   },
+   "valid": false,
+   "error": "required_checks[10]: is not one of"
+  },
+  {
+   "name": "required-checks-without-signature",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu/1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "required_checks: lacks signature, which every verdict needs"
+  },
+  {
+   "name": "log-origin-with-space",
+   "json": {
+    "version": 2,
+    "keys": [
+     {
+      "kid": "vectors-log-eu-1",
+      "public_key": "pQEBAlB2ZWN0b3JzLWxvZy1ldS0xAycgBiFYIEiIonLkrYJ6u0k36EW6ON2M2I4OluN1TKVgSau_RSoD",
+      "alg": "EdDSA",
+      "valid_from": 1791460800
+     },
+     {
+      "kid": "vectors-issuer-a",
+      "public_key": "pQEBAlB2ZWN0b3JzLWlzc3Vlci1hAycgBiFYINRhEGPkhinWj9Q2E0L2tNgvurtkvg_MzFOGWdKP8sU0",
+      "alg": "EdDSA",
+      "valid_from": 1791460800,
+      "valid_until": 1807012800
+     }
+    ],
+    "logs": [
+     {
+      "origin": "receipts.vectors.example/log/eu 1",
+      "kid": "vectors-log-eu-1",
+      "operator": "Vectors Log Operator"
+     }
+    ],
+    "issuers": [
+     {
+      "id": "iss_9168983fd02d52b5",
+      "keys": [
+       "vectors-issuer-a"
+      ],
+      "complete": true,
+      "verified_domain": "issuer.vectors.example"
+     }
+    ],
+    "witness_policy": {
+     "quorum": 1,
+     "witnesses": [
+      {
+       "name": "witness-1.vectors.example",
+       "key": "witness-1.vectors.example+73ed0e72+BNkPHlOEjI8cW/GGNYGmwd9cK1aWWoviHFQGsG9Tw51s",
+       "operator": "Vectors Log Operator",
+       "independent": false
+      }
+     ]
+    },
+    "required_checks": [
+     "envelope",
+     "trust_file",
+     "issuer_identity",
+     "signature",
+     "key_validity",
+     "capsule",
+     "inclusion",
+     "checkpoint_signature",
+     "anchor_inclusion",
+     "witness_quorum"
+    ]
+   },
+   "valid": false,
+   "error": "is not a valid log origin"
+  }
+ ],
+ "commitments": [
+  {
+   "name": "english-opens",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "Refund approved for the March invoice",
+   "commitment": "sha256:ac0541a0786c69923f9f9102ec14d4c6763f816e1d7fac8cd8834ded760ec55a",
+   "opens": true
+  },
+  {
+   "name": "english-one-code-point-changed",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "Refund approved for the March invoicf",
+   "commitment": "sha256:ac0541a0786c69923f9f9102ec14d4c6763f816e1d7fac8cd8834ded760ec55a",
+   "opens": false
+  },
+  {
+   "name": "italian-opens",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "Il rimborso è stato approvato",
+   "commitment": "sha256:de2613208e3fbb6b0d5a429804b27b9ade5de0e67babe2d149ae373321e17184",
+   "opens": true
+  },
+  {
+   "name": "italian-one-code-point-changed",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "Il rimborso è stato approvatp",
+   "commitment": "sha256:de2613208e3fbb6b0d5a429804b27b9ade5de0e67babe2d149ae373321e17184",
+   "opens": false
+  },
+  {
+   "name": "russian-opens",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "Возврат одобрен",
+   "commitment": "sha256:890708bca572d782ba301945c1c18cfe883f03c54e336848e5db3d70d0927f45",
+   "opens": true
+  },
+  {
+   "name": "russian-one-code-point-changed",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "Возврат одобрео",
+   "commitment": "sha256:890708bca572d782ba301945c1c18cfe883f03c54e336848e5db3d70d0927f45",
+   "opens": false
+  },
+  {
+   "name": "arabic-opens",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "تمت الموافقة على الاسترداد",
+   "commitment": "sha256:d6b66ce14a67c93b88a678182dfe58dfb504eae6dc0ea55a2b5534e0befbc9a6",
+   "opens": true
+  },
+  {
+   "name": "arabic-one-code-point-changed",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "تمت الموافقة على الاسترداذ",
+   "commitment": "sha256:d6b66ce14a67c93b88a678182dfe58dfb504eae6dc0ea55a2b5534e0befbc9a6",
+   "opens": false
+  },
+  {
+   "name": "japanese-opens",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "払い戻しが承認されました",
+   "commitment": "sha256:91a6f23d2328cda7f45fe4210f96c8b4bf2c7dbf9144315f0428877fa9185a48",
+   "opens": true
+  },
+  {
+   "name": "japanese-one-code-point-changed",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "払い戻しが承認されましだ",
+   "commitment": "sha256:91a6f23d2328cda7f45fe4210f96c8b4bf2c7dbf9144315f0428877fa9185a48",
+   "opens": false
+  },
+  {
+   "name": "italian-decomposed-against-composed",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "Il rimborso è stato approvato",
+   "commitment": "sha256:de2613208e3fbb6b0d5a429804b27b9ade5de0e67babe2d149ae373321e17184",
+   "opens": false
+  },
+  {
+   "name": "italian-composed-against-decomposed",
+   "field": "effect.summary",
+   "salt": "Gz1XTF4tXVQbW_m8Pbd-1aqua2guz-kbquGmP0nD1Qk",
+   "value": "Il rimborso è stato approvato",
+   "commitment": "sha256:e94e192fde6497a13efd0ef8a1e1c2d2dca8539e96e91d23e20bcc95e027a76f",
+   "opens": false
+  }
+ ]
+}

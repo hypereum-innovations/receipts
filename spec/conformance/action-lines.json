@@ -1,0 +1,1191 @@
+{
+ "suite": "hivemind-receipts-action-line-1",
+ "note": "The public action line of a signed record: risk_tier and verdict_class pick a fixed sentence, operation.method is placed in it exactly as signed, isolated in <bdi dir=\"auto\"> in html. A pair the table does not hold, a method that is not text or is empty, or a method with a control character gives no_line with its reason. A record without an operation gives an error.",
+ "cases": [
+  {
+   "name": "read-executed-english",
+   "record": {
+    "operation": {
+     "method": "slack.post_message",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Read data with slack.post_message.",
+    "html": "Read data with <bdi dir=\"auto\">slack.post_message</bdi>.",
+    "before": "Read data with ",
+    "method": "slack.post_message",
+    "after": "."
+   }
+  },
+  {
+   "name": "read-blocked-italian",
+   "record": {
+    "operation": {
+     "method": "pagamenti.verifica_identità",
+     "risk_tier": "read"
+    },
+    "verdict_class": "blocked"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to read data with pagamenti.verifica_identità. It was blocked.",
+    "html": "Tried to read data with <bdi dir=\"auto\">pagamenti.verifica_identità</bdi>. It was blocked.",
+    "before": "Tried to read data with ",
+    "method": "pagamenti.verifica_identità",
+    "after": ". It was blocked."
+   }
+  },
+  {
+   "name": "read-denied-russian",
+   "record": {
+    "operation": {
+     "method": "платежи.отправить_счёт",
+     "risk_tier": "read"
+    },
+    "verdict_class": "denied"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to read data with платежи.отправить_счёт. It was denied.",
+    "html": "Tried to read data with <bdi dir=\"auto\">платежи.отправить_счёт</bdi>. It was denied.",
+    "before": "Tried to read data with ",
+    "method": "платежи.отправить_счёт",
+    "after": ". It was denied."
+   }
+  },
+  {
+   "name": "read-errored-arabic",
+   "record": {
+    "operation": {
+     "method": "الفواتير.إرسال",
+     "risk_tier": "read"
+    },
+    "verdict_class": "errored"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to read data with الفواتير.إرسال. It ended with an error.",
+    "html": "Tried to read data with <bdi dir=\"auto\">الفواتير.إرسال</bdi>. It ended with an error.",
+    "before": "Tried to read data with ",
+    "method": "الفواتير.إرسال",
+    "after": ". It ended with an error."
+   }
+  },
+  {
+   "name": "read-engine_failure-japanese",
+   "record": {
+    "operation": {
+     "method": "請求書.送信する",
+     "risk_tier": "read"
+    },
+    "verdict_class": "engine_failure"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to read data with 請求書.送信する. The policy check could not run.",
+    "html": "Tried to read data with <bdi dir=\"auto\">請求書.送信する</bdi>. The policy check could not run.",
+    "before": "Tried to read data with ",
+    "method": "請求書.送信する",
+    "after": ". The policy check could not run."
+   }
+  },
+  {
+   "name": "read-timed_out-english",
+   "record": {
+    "operation": {
+     "method": "slack.post_message",
+     "risk_tier": "read"
+    },
+    "verdict_class": "timed_out"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to read data with slack.post_message. It timed out.",
+    "html": "Tried to read data with <bdi dir=\"auto\">slack.post_message</bdi>. It timed out.",
+    "before": "Tried to read data with ",
+    "method": "slack.post_message",
+    "after": ". It timed out."
+   }
+  },
+  {
+   "name": "write-executed-italian",
+   "record": {
+    "operation": {
+     "method": "pagamenti.verifica_identità",
+     "risk_tier": "write"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Changed data with pagamenti.verifica_identità.",
+    "html": "Changed data with <bdi dir=\"auto\">pagamenti.verifica_identità</bdi>.",
+    "before": "Changed data with ",
+    "method": "pagamenti.verifica_identità",
+    "after": "."
+   }
+  },
+  {
+   "name": "write-blocked-russian",
+   "record": {
+    "operation": {
+     "method": "платежи.отправить_счёт",
+     "risk_tier": "write"
+    },
+    "verdict_class": "blocked"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to change data with платежи.отправить_счёт. It was blocked.",
+    "html": "Tried to change data with <bdi dir=\"auto\">платежи.отправить_счёт</bdi>. It was blocked.",
+    "before": "Tried to change data with ",
+    "method": "платежи.отправить_счёт",
+    "after": ". It was blocked."
+   }
+  },
+  {
+   "name": "write-denied-arabic",
+   "record": {
+    "operation": {
+     "method": "الفواتير.إرسال",
+     "risk_tier": "write"
+    },
+    "verdict_class": "denied"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to change data with الفواتير.إرسال. It was denied.",
+    "html": "Tried to change data with <bdi dir=\"auto\">الفواتير.إرسال</bdi>. It was denied.",
+    "before": "Tried to change data with ",
+    "method": "الفواتير.إرسال",
+    "after": ". It was denied."
+   }
+  },
+  {
+   "name": "write-errored-japanese",
+   "record": {
+    "operation": {
+     "method": "請求書.送信する",
+     "risk_tier": "write"
+    },
+    "verdict_class": "errored"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to change data with 請求書.送信する. It ended with an error.",
+    "html": "Tried to change data with <bdi dir=\"auto\">請求書.送信する</bdi>. It ended with an error.",
+    "before": "Tried to change data with ",
+    "method": "請求書.送信する",
+    "after": ". It ended with an error."
+   }
+  },
+  {
+   "name": "write-engine_failure-english",
+   "record": {
+    "operation": {
+     "method": "slack.post_message",
+     "risk_tier": "write"
+    },
+    "verdict_class": "engine_failure"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to change data with slack.post_message. The policy check could not run.",
+    "html": "Tried to change data with <bdi dir=\"auto\">slack.post_message</bdi>. The policy check could not run.",
+    "before": "Tried to change data with ",
+    "method": "slack.post_message",
+    "after": ". The policy check could not run."
+   }
+  },
+  {
+   "name": "write-timed_out-italian",
+   "record": {
+    "operation": {
+     "method": "pagamenti.verifica_identità",
+     "risk_tier": "write"
+    },
+    "verdict_class": "timed_out"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to change data with pagamenti.verifica_identità. It timed out.",
+    "html": "Tried to change data with <bdi dir=\"auto\">pagamenti.verifica_identità</bdi>. It timed out.",
+    "before": "Tried to change data with ",
+    "method": "pagamenti.verifica_identità",
+    "after": ". It timed out."
+   }
+  },
+  {
+   "name": "destructive-executed-russian",
+   "record": {
+    "operation": {
+     "method": "платежи.отправить_счёт",
+     "risk_tier": "destructive"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Made a permanent change with платежи.отправить_счёт.",
+    "html": "Made a permanent change with <bdi dir=\"auto\">платежи.отправить_счёт</bdi>.",
+    "before": "Made a permanent change with ",
+    "method": "платежи.отправить_счёт",
+    "after": "."
+   }
+  },
+  {
+   "name": "destructive-blocked-arabic",
+   "record": {
+    "operation": {
+     "method": "الفواتير.إرسال",
+     "risk_tier": "destructive"
+    },
+    "verdict_class": "blocked"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to make a permanent change with الفواتير.إرسال. It was blocked.",
+    "html": "Tried to make a permanent change with <bdi dir=\"auto\">الفواتير.إرسال</bdi>. It was blocked.",
+    "before": "Tried to make a permanent change with ",
+    "method": "الفواتير.إرسال",
+    "after": ". It was blocked."
+   }
+  },
+  {
+   "name": "destructive-denied-japanese",
+   "record": {
+    "operation": {
+     "method": "請求書.送信する",
+     "risk_tier": "destructive"
+    },
+    "verdict_class": "denied"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to make a permanent change with 請求書.送信する. It was denied.",
+    "html": "Tried to make a permanent change with <bdi dir=\"auto\">請求書.送信する</bdi>. It was denied.",
+    "before": "Tried to make a permanent change with ",
+    "method": "請求書.送信する",
+    "after": ". It was denied."
+   }
+  },
+  {
+   "name": "destructive-errored-english",
+   "record": {
+    "operation": {
+     "method": "slack.post_message",
+     "risk_tier": "destructive"
+    },
+    "verdict_class": "errored"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to make a permanent change with slack.post_message. It ended with an error.",
+    "html": "Tried to make a permanent change with <bdi dir=\"auto\">slack.post_message</bdi>. It ended with an error.",
+    "before": "Tried to make a permanent change with ",
+    "method": "slack.post_message",
+    "after": ". It ended with an error."
+   }
+  },
+  {
+   "name": "destructive-engine_failure-italian",
+   "record": {
+    "operation": {
+     "method": "pagamenti.verifica_identità",
+     "risk_tier": "destructive"
+    },
+    "verdict_class": "engine_failure"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to make a permanent change with pagamenti.verifica_identità. The policy check could not run.",
+    "html": "Tried to make a permanent change with <bdi dir=\"auto\">pagamenti.verifica_identità</bdi>. The policy check could not run.",
+    "before": "Tried to make a permanent change with ",
+    "method": "pagamenti.verifica_identità",
+    "after": ". The policy check could not run."
+   }
+  },
+  {
+   "name": "destructive-timed_out-russian",
+   "record": {
+    "operation": {
+     "method": "платежи.отправить_счёт",
+     "risk_tier": "destructive"
+    },
+    "verdict_class": "timed_out"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to make a permanent change with платежи.отправить_счёт. It timed out.",
+    "html": "Tried to make a permanent change with <bdi dir=\"auto\">платежи.отправить_счёт</bdi>. It timed out.",
+    "before": "Tried to make a permanent change with ",
+    "method": "платежи.отправить_счёт",
+    "after": ". It timed out."
+   }
+  },
+  {
+   "name": "financial-executed-arabic",
+   "record": {
+    "operation": {
+     "method": "الفواتير.إرسال",
+     "risk_tier": "financial"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Moved money with الفواتير.إرسال.",
+    "html": "Moved money with <bdi dir=\"auto\">الفواتير.إرسال</bdi>.",
+    "before": "Moved money with ",
+    "method": "الفواتير.إرسال",
+    "after": "."
+   }
+  },
+  {
+   "name": "financial-blocked-japanese",
+   "record": {
+    "operation": {
+     "method": "請求書.送信する",
+     "risk_tier": "financial"
+    },
+    "verdict_class": "blocked"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to move money with 請求書.送信する. It was blocked.",
+    "html": "Tried to move money with <bdi dir=\"auto\">請求書.送信する</bdi>. It was blocked.",
+    "before": "Tried to move money with ",
+    "method": "請求書.送信する",
+    "after": ". It was blocked."
+   }
+  },
+  {
+   "name": "financial-denied-english",
+   "record": {
+    "operation": {
+     "method": "slack.post_message",
+     "risk_tier": "financial"
+    },
+    "verdict_class": "denied"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to move money with slack.post_message. It was denied.",
+    "html": "Tried to move money with <bdi dir=\"auto\">slack.post_message</bdi>. It was denied.",
+    "before": "Tried to move money with ",
+    "method": "slack.post_message",
+    "after": ". It was denied."
+   }
+  },
+  {
+   "name": "financial-errored-italian",
+   "record": {
+    "operation": {
+     "method": "pagamenti.verifica_identità",
+     "risk_tier": "financial"
+    },
+    "verdict_class": "errored"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to move money with pagamenti.verifica_identità. It ended with an error.",
+    "html": "Tried to move money with <bdi dir=\"auto\">pagamenti.verifica_identità</bdi>. It ended with an error.",
+    "before": "Tried to move money with ",
+    "method": "pagamenti.verifica_identità",
+    "after": ". It ended with an error."
+   }
+  },
+  {
+   "name": "financial-engine_failure-russian",
+   "record": {
+    "operation": {
+     "method": "платежи.отправить_счёт",
+     "risk_tier": "financial"
+    },
+    "verdict_class": "engine_failure"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to move money with платежи.отправить_счёт. The policy check could not run.",
+    "html": "Tried to move money with <bdi dir=\"auto\">платежи.отправить_счёт</bdi>. The policy check could not run.",
+    "before": "Tried to move money with ",
+    "method": "платежи.отправить_счёт",
+    "after": ". The policy check could not run."
+   }
+  },
+  {
+   "name": "financial-timed_out-arabic",
+   "record": {
+    "operation": {
+     "method": "الفواتير.إرسال",
+     "risk_tier": "financial"
+    },
+    "verdict_class": "timed_out"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to move money with الفواتير.إرسال. It timed out.",
+    "html": "Tried to move money with <bdi dir=\"auto\">الفواتير.إرسال</bdi>. It timed out.",
+    "before": "Tried to move money with ",
+    "method": "الفواتير.إرسال",
+    "after": ". It timed out."
+   }
+  },
+  {
+   "name": "external_communication-executed-japanese",
+   "record": {
+    "operation": {
+     "method": "請求書.送信する",
+     "risk_tier": "external_communication"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Sent a message with 請求書.送信する.",
+    "html": "Sent a message with <bdi dir=\"auto\">請求書.送信する</bdi>.",
+    "before": "Sent a message with ",
+    "method": "請求書.送信する",
+    "after": "."
+   }
+  },
+  {
+   "name": "external_communication-blocked-english",
+   "record": {
+    "operation": {
+     "method": "slack.post_message",
+     "risk_tier": "external_communication"
+    },
+    "verdict_class": "blocked"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to send a message with slack.post_message. It was blocked.",
+    "html": "Tried to send a message with <bdi dir=\"auto\">slack.post_message</bdi>. It was blocked.",
+    "before": "Tried to send a message with ",
+    "method": "slack.post_message",
+    "after": ". It was blocked."
+   }
+  },
+  {
+   "name": "external_communication-denied-italian",
+   "record": {
+    "operation": {
+     "method": "pagamenti.verifica_identità",
+     "risk_tier": "external_communication"
+    },
+    "verdict_class": "denied"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to send a message with pagamenti.verifica_identità. It was denied.",
+    "html": "Tried to send a message with <bdi dir=\"auto\">pagamenti.verifica_identità</bdi>. It was denied.",
+    "before": "Tried to send a message with ",
+    "method": "pagamenti.verifica_identità",
+    "after": ". It was denied."
+   }
+  },
+  {
+   "name": "external_communication-errored-russian",
+   "record": {
+    "operation": {
+     "method": "платежи.отправить_счёт",
+     "risk_tier": "external_communication"
+    },
+    "verdict_class": "errored"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to send a message with платежи.отправить_счёт. It ended with an error.",
+    "html": "Tried to send a message with <bdi dir=\"auto\">платежи.отправить_счёт</bdi>. It ended with an error.",
+    "before": "Tried to send a message with ",
+    "method": "платежи.отправить_счёт",
+    "after": ". It ended with an error."
+   }
+  },
+  {
+   "name": "external_communication-engine_failure-arabic",
+   "record": {
+    "operation": {
+     "method": "الفواتير.إرسال",
+     "risk_tier": "external_communication"
+    },
+    "verdict_class": "engine_failure"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to send a message with الفواتير.إرسال. The policy check could not run.",
+    "html": "Tried to send a message with <bdi dir=\"auto\">الفواتير.إرسال</bdi>. The policy check could not run.",
+    "before": "Tried to send a message with ",
+    "method": "الفواتير.إرسال",
+    "after": ". The policy check could not run."
+   }
+  },
+  {
+   "name": "external_communication-timed_out-japanese",
+   "record": {
+    "operation": {
+     "method": "請求書.送信する",
+     "risk_tier": "external_communication"
+    },
+    "verdict_class": "timed_out"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Tried to send a message with 請求書.送信する. It timed out.",
+    "html": "Tried to send a message with <bdi dir=\"auto\">請求書.送信する</bdi>. It timed out.",
+    "before": "Tried to send a message with ",
+    "method": "請求書.送信する",
+    "after": ". It timed out."
+   }
+  },
+  {
+   "name": "shown-markup-characters",
+   "record": {
+    "operation": {
+     "method": "a<img src=x onerror=1>&\"'",
+     "risk_tier": "write"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Changed data with a<img src=x onerror=1>&\"'.",
+    "html": "Changed data with <bdi dir=\"auto\">a&#60;img src=x onerror=1&#62;&#38;&#34;&#39;</bdi>.",
+    "before": "Changed data with ",
+    "method": "a<img src=x onerror=1>&\"'",
+    "after": "."
+   }
+  },
+  {
+   "name": "shown-outside-the-bmp",
+   "record": {
+    "operation": {
+     "method": "𠀋.send",
+     "risk_tier": "write"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Changed data with 𠀋.send.",
+    "html": "Changed data with <bdi dir=\"auto\">𠀋.send</bdi>.",
+    "before": "Changed data with ",
+    "method": "𠀋.send",
+    "after": "."
+   }
+  },
+  {
+   "name": "shown-leading-and-trailing-spaces",
+   "record": {
+    "operation": {
+     "method": " crm.update ",
+     "risk_tier": "write"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Changed data with  crm.update .",
+    "html": "Changed data with <bdi dir=\"auto\"> crm.update </bdi>.",
+    "before": "Changed data with ",
+    "method": " crm.update ",
+    "after": "."
+   }
+  },
+  {
+   "name": "shown-no-break-space",
+   "record": {
+    "operation": {
+     "method": "crm\u00a0update",
+     "risk_tier": "write"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Changed data with crm\u00a0update.",
+    "html": "Changed data with <bdi dir=\"auto\">crm\u00a0update</bdi>.",
+    "before": "Changed data with ",
+    "method": "crm\u00a0update",
+    "after": "."
+   }
+  },
+  {
+   "name": "shown-combining-accent",
+   "record": {
+    "operation": {
+     "method": "pagamenti.verifica_identita\u0300",
+     "risk_tier": "write"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Changed data with pagamenti.verifica_identita\u0300.",
+    "html": "Changed data with <bdi dir=\"auto\">pagamenti.verifica_identita\u0300</bdi>.",
+    "before": "Changed data with ",
+    "method": "pagamenti.verifica_identita\u0300",
+    "after": "."
+   }
+  },
+  {
+   "name": "shown-zero-width-space",
+   "record": {
+    "operation": {
+     "method": "crm\u200bupdate",
+     "risk_tier": "write"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Changed data with crm\u200bupdate.",
+    "html": "Changed data with <bdi dir=\"auto\">crm\u200bupdate</bdi>.",
+    "before": "Changed data with ",
+    "method": "crm\u200bupdate",
+    "after": "."
+   }
+  },
+  {
+   "name": "shown-right-to-left-override",
+   "record": {
+    "operation": {
+     "method": "crm.\u202eetadpu",
+     "risk_tier": "write"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Changed data with crm.\u202eetadpu.",
+    "html": "Changed data with <bdi dir=\"auto\">crm.\u202eetadpu</bdi>.",
+    "before": "Changed data with ",
+    "method": "crm.\u202eetadpu",
+    "after": "."
+   }
+  },
+  {
+   "name": "shown-line-separator",
+   "record": {
+    "operation": {
+     "method": "crm\u2028update",
+     "risk_tier": "write"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Changed data with crm\u2028update.",
+    "html": "Changed data with <bdi dir=\"auto\">crm\u2028update</bdi>.",
+    "before": "Changed data with ",
+    "method": "crm\u2028update",
+    "after": "."
+   }
+  },
+  {
+   "name": "shown-byte-order-mark",
+   "record": {
+    "operation": {
+     "method": "\ufeffcrm.update",
+     "risk_tier": "write"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "line",
+    "text": "Changed data with \ufeffcrm.update.",
+    "html": "Changed data with <bdi dir=\"auto\">\ufeffcrm.update</bdi>.",
+    "before": "Changed data with ",
+    "method": "\ufeffcrm.update",
+    "after": "."
+   }
+  },
+  {
+   "name": "control-u0000",
+   "record": {
+    "operation": {
+     "method": "crm\u0000read",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_unprintable"
+   }
+  },
+  {
+   "name": "control-u0009",
+   "record": {
+    "operation": {
+     "method": "crm\tread",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_unprintable"
+   }
+  },
+  {
+   "name": "control-u000a",
+   "record": {
+    "operation": {
+     "method": "crm\nread",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_unprintable"
+   }
+  },
+  {
+   "name": "control-u000d",
+   "record": {
+    "operation": {
+     "method": "crm\rread",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_unprintable"
+   }
+  },
+  {
+   "name": "control-u001b",
+   "record": {
+    "operation": {
+     "method": "crm\u001bread",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_unprintable"
+   }
+  },
+  {
+   "name": "control-u001f",
+   "record": {
+    "operation": {
+     "method": "crm\u001fread",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_unprintable"
+   }
+  },
+  {
+   "name": "control-u007f",
+   "record": {
+    "operation": {
+     "method": "crm\u007fread",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_unprintable"
+   }
+  },
+  {
+   "name": "control-u0085",
+   "record": {
+    "operation": {
+     "method": "crm\u0085read",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_unprintable"
+   }
+  },
+  {
+   "name": "control-u009f",
+   "record": {
+    "operation": {
+     "method": "crm\u009fread",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_unprintable"
+   }
+  },
+  {
+   "name": "tier-unknown",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": "admin"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_risk_tier"
+   }
+  },
+  {
+   "name": "tier-other-case",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": "Read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_risk_tier"
+   }
+  },
+  {
+   "name": "tier-trailing-space",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": "read "
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_risk_tier"
+   }
+  },
+  {
+   "name": "tier-not-text",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": 3
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_risk_tier"
+   }
+  },
+  {
+   "name": "tier-null",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": null
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_risk_tier"
+   }
+  },
+  {
+   "name": "tier-in-an-array",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": [
+      "read"
+     ]
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_risk_tier"
+   }
+  },
+  {
+   "name": "tier-named-like-a-prototype-property",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": "constructor"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_risk_tier"
+   }
+  },
+  {
+   "name": "tier-absent",
+   "record": {
+    "operation": {
+     "method": "m.x"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_risk_tier"
+   }
+  },
+  {
+   "name": "operation-is-text",
+   "record": {
+    "operation": "read",
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_risk_tier"
+   }
+  },
+  {
+   "name": "verdict-unknown",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": "read"
+    },
+    "verdict_class": "approved"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_verdict_class"
+   }
+  },
+  {
+   "name": "verdict-other-case",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": "read"
+    },
+    "verdict_class": "Executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_verdict_class"
+   }
+  },
+  {
+   "name": "verdict-null",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": "read"
+    },
+    "verdict_class": null
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_verdict_class"
+   }
+  },
+  {
+   "name": "verdict-absent",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": "read"
+    }
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_verdict_class"
+   }
+  },
+  {
+   "name": "verdict-named-like-a-prototype-property",
+   "record": {
+    "operation": {
+     "method": "m.x",
+     "risk_tier": "read"
+    },
+    "verdict_class": "toString"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_verdict_class"
+   }
+  },
+  {
+   "name": "method-empty",
+   "record": {
+    "operation": {
+     "method": "",
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_missing"
+   }
+  },
+  {
+   "name": "method-absent",
+   "record": {
+    "operation": {
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_missing"
+   }
+  },
+  {
+   "name": "method-null",
+   "record": {
+    "operation": {
+     "method": null,
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_missing"
+   }
+  },
+  {
+   "name": "method-number",
+   "record": {
+    "operation": {
+     "method": 7,
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_missing"
+   }
+  },
+  {
+   "name": "method-boolean",
+   "record": {
+    "operation": {
+     "method": true,
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_missing"
+   }
+  },
+  {
+   "name": "method-array",
+   "record": {
+    "operation": {
+     "method": [
+      "m.x"
+     ],
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_missing"
+   }
+  },
+  {
+   "name": "method-object",
+   "record": {
+    "operation": {
+     "method": {
+      "name": "m.x"
+     },
+     "risk_tier": "read"
+    },
+    "verdict_class": "executed"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "method_missing"
+   }
+  },
+  {
+   "name": "tier-checked-before-verdict",
+   "record": {
+    "operation": {
+     "method": "",
+     "risk_tier": "admin"
+    },
+    "verdict_class": "approved"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_risk_tier"
+   }
+  },
+  {
+   "name": "verdict-checked-before-method",
+   "record": {
+    "operation": {
+     "method": "",
+     "risk_tier": "read"
+    },
+    "verdict_class": "approved"
+   },
+   "expect": {
+    "state": "no_line",
+    "reason": "unknown_verdict_class"
+   }
+  },
+  {
+   "name": "record-null",
+   "record": null,
+   "error": "Cannot read properties of null (reading 'operation')"
+  },
+  {
+   "name": "record-number",
+   "record": 5,
+   "error": "Cannot read properties of undefined (reading 'risk_tier')"
+  },
+  {
+   "name": "record-text",
+   "record": "read",
+   "error": "Cannot read properties of undefined (reading 'risk_tier')"
+  },
+  {
+   "name": "record-array",
+   "record": [],
+   "error": "Cannot read properties of undefined (reading 'risk_tier')"
+  },
+  {
+   "name": "record-without-operation",
+   "record": {
+    "verdict_class": "executed"
+   },
+   "error": "Cannot read properties of undefined (reading 'risk_tier')"
+  },
+  {
+   "name": "operation-null",
+   "record": {
+    "operation": null,
+    "verdict_class": "executed"
+   },
+   "error": "Cannot read properties of null (reading 'risk_tier')"
+  }
+ ]
+}

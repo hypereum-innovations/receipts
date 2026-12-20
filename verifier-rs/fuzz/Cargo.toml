@@ -1,0 +1,29 @@
+[package]
+name = "hivemind-receipts-verify-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.hivemind-receipts-verify]
+path = ".."
+
+[[bin]]
+name = "cbor_decode"
+path = "fuzz_targets/cbor_decode.rs"
+
+[[bin]]
+name = "verify_receipt"
+path = "fuzz_targets/verify_receipt.rs"
+
+[[bin]]
+name = "der_and_rfc3161"
+path = "fuzz_targets/der_and_rfc3161.rs"
+test = false
+doc = false
+bench = false

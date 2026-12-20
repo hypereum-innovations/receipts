@@ -1,0 +1,728 @@
+
+
+
+
+Network Working Group                                        G. De Lillo
+Internet-Draft                                              Hypereum Ltd
+Intended status: Standards Track                        14 December 2026
+Expires: 17 June 2027
+
+
+      SCITT Agent Action Receipts and Transparent Capsule Profile
+                  draft-hypereum-scitt-agent-action-00
+
+Abstract
+
+   This document proposes an Agent Action Capsule profile for Supply
+   Chain Integrity, Transparency, and Trust (SCITT).  A capsule records
+   a decision about one action and, when available, a commitment to the
+   response.  The profile specifies how to identify a capsule, sign it,
+   and check its inclusion in a transparency log using evidence carried
+   with the statement.
+
+Note to Readers
+
+   This individual draft has not been submitted to the IETF.  The SCITT
+   Working Group mailing list is scitt@ietf.org.
+
+Status of This Memo
+
+   This Internet-Draft is submitted in full conformance with the
+   provisions of BCP 78 and BCP 79.
+
+   Internet-Drafts are working documents of the Internet Engineering
+   Task Force (IETF).  Note that other groups may also distribute
+   working documents as Internet-Drafts.  The list of current Internet-
+   Drafts is at https://datatracker.ietf.org/drafts/current/.
+
+   Internet-Drafts are draft documents valid for a maximum of six months
+   and may be updated, replaced, or obsoleted by other documents at any
+   time.  It is inappropriate to use Internet-Drafts as reference
+   material or to cite them other than as "work in progress."
+
+   This Internet-Draft will expire on 17 June 2027.
+
+Copyright Notice
+
+   Copyright (c) 2026 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+   license-info) in effect on the date of publication of this document.
+
+
+
+De Lillo                  Expires 17 June 2027                  [Page 1]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+   Please review these documents carefully, as they describe your rights
+   and restrictions with respect to this document.  Code Components
+   extracted from this document must include Revised BSD License text as
+   described in Section 4.e of the Trust Legal Provisions and are
+   provided without warranty as described in the Revised BSD License.
+
+Table of Contents
+
+   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
+   2.  Conventions and terminology . . . . . . . . . . . . . . . . .   3
+   3.  Related individual submissions  . . . . . . . . . . . . . . .   3
+   4.  Agent Action Capsule  . . . . . . . . . . . . . . . . . . . .   3
+     4.1.  Recording and checking an action  . . . . . . . . . . . .   3
+     4.2.  Scope of the model check  . . . . . . . . . . . . . . . .   4
+     4.3.  Canonical digests . . . . . . . . . . . . . . . . . . . .   5
+   5.  Signed statements and receipts  . . . . . . . . . . . . . . .   5
+     5.1.  Envelope  . . . . . . . . . . . . . . . . . . . . . . . .   5
+     5.2.  Optional countersignature . . . . . . . . . . . . . . . .   6
+     5.3.  Inclusion and witnesses . . . . . . . . . . . . . . . . .   6
+     5.4.  Archival evidence (RFC 4998 + RFC 3161) . . . . . . . . .   7
+   6.  Commitments and selective disclosure  . . . . . . . . . . . .   7
+   7.  Capsule grammar . . . . . . . . . . . . . . . . . . . . . . .   7
+   8.  Security Considerations . . . . . . . . . . . . . . . . . . .   9
+   9.  Privacy Considerations  . . . . . . . . . . . . . . . . . . .  10
+   10. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  10
+   11. References  . . . . . . . . . . . . . . . . . . . . . . . . .  10
+     11.1.  Normative References . . . . . . . . . . . . . . . . . .  10
+     11.2.  Informative References . . . . . . . . . . . . . . . . .  11
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  13
+
+1.  Introduction
+
+   An agent may invoke a tool, a Model Context Protocol (MCP) endpoint,
+   an Agent-to-Agent (A2A) task or an HTTP API on behalf of a person or
+   workload.  Recording only successful calls omits authorization
+   failures.  Logging arguments verbatim can expose personal data and
+   prompts.
+
+   A tool call may be refused before dispatch.  A dispatched call may
+   time out after changing the target system.  A reader needs to
+   distinguish an issuer's account of a decision from evidence of an
+   observed response.
+
+
+
+
+
+
+
+
+
+De Lillo                  Expires 17 June 2027                  [Page 2]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+   This document proposes the profile urn:hivemind:receipts:capsule:1.
+   It applies the Signed Statement and Receipt model of [RFC9943] to one
+   action.  The issuer signs the capsule.  A transparency service can
+   then attach a receipt to that statement.  A verifier uses local trust
+   anchors to check the evidence.  A valid signature alone cannot
+   establish that an action took place or that every action was
+   recorded.
+
+   The SCITT Reference APIs [I-D.ietf-scitt-scrapi] describe exchanges
+   with a transparency service.  The offline checks here do not require
+   those exchanges at verification time.
+
+2.  Conventions and terminology
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in BCP
+   14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+3.  Related individual submissions
+
+   [I-D.mih-scitt-agent-action-capsule] describes a capsule for one
+   action, including its disposition and a distinction between an
+   attempt and an observed result.  This proposal builds on that
+   distinction.  It specifies its own encoding and identifier.
+
+   [I-D.emirdag-scitt-ai-agent-execution] defines an
+   AgentInteractionRecord as the payload of a signed statement.  Its
+   registration policy addresses ordering and sequence completeness.
+   Neither citation implies wire compatibility with the capsule defined
+   here.  A capsule can reference runtime evidence in
+   runtime.attestation_ref and identify the attestation method in
+   assurance.attestation_mode.
+
+4.  Agent Action Capsule
+
+4.1.  Recording and checking an action
+
+   1.  An issuer MUST emit a signed capsule for each verdict, including
+       refusals, errors and timeouts.  The grammar below lists all six
+       values.
+
+   2.  If effect.status is confirmed, verdict_class MUST be executed and
+       effect.response_digest MUST contain a commitment to the observed
+       response.
+
+
+
+
+
+De Lillo                  Expires 17 June 2027                  [Page 3]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+   3.  For assurance.ledger_mode == "anchored", the verifier MUST
+       require an inclusion proof, a signed checkpoint and the witness
+       signatures required by its trust policy.  It MUST NOT accept the
+       claim if any required check fails or cannot be performed.
+
+   4.  Class-1 verification MUST be deterministic for the same evidence
+       and trust policy.  It MUST NOT consult the network, a language
+       model or the verifier's current clock.  Each verification run
+       MUST bind its run identifier to the verifier build digest,
+       statement bytes, checkpoint text and canonical trust roots.
+
+   For separate inputs, trim the checkpoint text and replace CRLF with
+   LF for this identifier only.  Use UTF-8 for text, lowercase
+   hexadecimal for the build digest and result, and raw bytes for inner
+   hashes.  The canonical trust input is the JSON trust file, including
+   its signature when present.  The identifier is the prefix vrun_
+   followed by the hexadecimal SHA-256 digest of the following
+   concatenation.
+
+   build_digest || SHA-256(statement) || SHA-256(checkpoint)
+                || SHA-256(canonical_trust_roots)
+
+   This identifier covers those inputs only.  A verifier without a build
+   digest cannot make the same claim about the build.
+
+4.2.  Scope of the model check
+
+   TLC checked the following invariants on a bounded TLA+ model with one
+   capsule identifier, four witnesses, three honest witnesses and a
+   quorum of three.
+
+   *  INV_NoUnsignedRegistered
+
+   *  INV_AnchoredRequiresVerifiedReceipt
+
+   *  INV_NoSplitViewWithWitnessQuorum
+
+   *  INV_ConfirmedEffectHasObservedDigest
+
+   This check covers the model within those bounds.  It does not
+   establish implementation correctness, completeness of real-world
+   recording or offline determinism.
+
+
+
+
+
+
+
+
+
+De Lillo                  Expires 17 June 2027                  [Page 4]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+4.3.  Canonical digests
+
+   Remove the capsule_id entry from the capsule map to obtain the core.
+   The identifier (capsuleCborDigest) MUST have the form sha256:<hex>.
+   Here <hex> is the lowercase hexadecimal SHA-256 digest of the core
+   encoded as deterministic CBOR (Section 4.2 of [RFC8949], using the
+   core rules in Section 4.2.1).  The issuer inserts this identifier
+   into the map before signing it.
+
+   For input accepted by the JSON Canonicalization Scheme [RFC8785],
+   implementations SHOULD also compute capsuleJsonDigest (JSON-DIGEST)
+   as sha256:<hex> over the UTF-8 bytes of that serialization of the
+   core.  This informational digest plays no role in the identifier,
+   signature or inclusion check.
+
+5.  Signed statements and receipts
+
+5.1.  Envelope
+
+   The signed statement is a tagged COSE_Sign1 structure (tag 18,
+   [RFC9052]).  The tag and four-element array start with 0xd2 0x84.
+   The protected header of the statement has these fields.
+
+   *  Parameter 1 (alg) identifies the algorithm.  Operator-hosted
+      issuers and log receipt signers MUST use EdDSA (-8) with Ed25519.
+      The operator MUST also use Ed25519 for log checkpoints.  External
+      issuers MAY use Ed25519, ES256 (-7), ES384 (-35) or ML-DSA-44, ML-
+      DSA-65 or ML-DSA-87 (-48, -49 or -50 respectively, [RFC9964]) as
+      permitted by the verifier's trust policy.
+
+   *  Parameter 3 (content_type) MUST identify the payload as
+      "application/vnd.hivemind.agent-action-capsule+cbor".
+
+   *  Parameter 4 (kid) MUST identify the issuer key.  A base64url-
+      encoded COSE Key Thumbprint [RFC9679] is RECOMMENDED.
+
+   *  Parameter 15 (cwt_claims, [RFC9597]) SHOULD carry the issuer (iss,
+      1), the action identifier as subject (sub, 2) and the issuance
+      time (iat, 6).
+
+   [RFC9943] defines two media types.
+
+   *  "application/scitt-statement+cose" identifies the statement.
+
+   *  "application/scitt-receipt+cose" identifies a receipt.
+
+
+
+
+
+
+De Lillo                  Expires 17 June 2027                  [Page 5]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+   A format 1 .hvr file contains the transparent statement.  This
+   document proposes "application/vnd.hivemind.receipt+cose" for that
+   file.  A container that wraps the statement with additional evidence
+   uses a different encoding.
+
+   An implementation can correlate an event with the capsule by
+   recording the identifier in a local OpenTelemetry span attribute
+   named gen_ai.action.receipt.capsule_id.  That attribute is outside
+   the signed statement.
+
+5.2.  Optional countersignature
+
+   A statement MAY carry an ML-DSA-65 countersignature ([FIPS204],
+   algorithm -49 in [RFC9964]).  This profile uses the legacy
+   CounterSignature label 7 in the unprotected header.  [RFC9338]
+   describes the transition to CounterSignatureV2.  Verifiers that
+   require the additional signature MUST check it against a trusted key.
+   The unprotected header alone cannot establish such a requirement.
+   For certificate processing the ML-DSA-65 algorithm identifier is
+   2.16.840.1.101.3.4.3.18 (id-ml-dsa-65).  The COSE algorithm number is
+   distinct from this object identifier.  Private label -25900 is
+   reserved for timestamp tokens.
+
+5.3.  Inclusion and witnesses
+
+   The statement carries receipts under unprotected header parameter 394
+   (receipts, [RFC9942]).  A receipt identifies the SHA-256 Merkle tree
+   of [RFC9162] by setting protected parameter 395 (vds) to 1.  The
+   unprotected parameter 396 (vdp) maps proof type -1 to an array of
+   byte strings.  A single inclusion proof has the following form.
+
+   vdp = {-1: [bstr .cbor [tree_size, leaf_index, [* sha256_hash]]]}
+
+   Each hash is a 32-byte string.  Remove unprotected parameters 394 and
+   -25900 from the statement and encode the tagged structure again.
+   Compute the leaf hash as SHA-256(0x00 || statement_leaf_bytes).  The
+   log signs the recomputed root as a detached COSE_Sign1 payload with
+   empty external authenticated data.
+
+   The verifier MUST check inclusion against the signed root and verify
+   the log signature on a checkpoint for the same log, size and root.
+   The verifier MUST check the C2SP signed note with the log's Ed25519
+   key (type 0x01) and check the configured quorum of timestamped
+   witness cosignatures (type 0x04).  It MUST count only distinct
+   trusted witnesses.
+
+
+
+
+
+
+De Lillo                  Expires 17 June 2027                  [Page 6]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+   Quorum size and independence depend on the relying party's policy.
+   For example, under a 3-of-5 independent witness policy, a verifier
+   MUST require at least three distinct independent tlog-cosignature
+   witnesses from the five named in the policy.
+
+5.4.  Archival evidence (RFC 4998 + RFC 3161)
+
+   An archive MAY preserve checkpoint or batch Merkle roots through
+   algorithm transitions.  Under the example 10-year evidence policy, an
+   archive MUST encapsulate batch roots in ASN.1 DER EvidenceRecord
+   structures [RFC4998] stamped with CMS TimeStampToken values
+   [RFC3161].  A timestamp for a root does not determine the instant at
+   which a tool executed or guarantee a preservation period.
+
+6.  Commitments and selective disclosure
+
+   The issuer MUST keep the subject, target, request body, response body
+   and effect summary out of the logged capsule in cleartext.  For this
+   profile, the issuer generates a fresh 32-byte random salt per record
+   and places its SHA-256 digest in privacy.salt_commitment.
+
+   For each committed value the issuer computes HMAC-SHA-256 keyed by
+   that salt.  The input is the UTF-8 field name, one zero byte and the
+   deterministic CBOR encoding of the value, in order.  The field names
+   are principal.subject, operation.target, request, response and
+   effect.summary.  The output is encoded with the same prefix and
+   hexadecimal convention as the capsule identifier.
+
+   HMAC-SHA-256(salt_32, field_name || 0x00 || det_cbor(value))
+   privacy.salt_commitment = sha256(salt_32)
+
+   Here salt_32 is the secret 32-byte record salt and || denotes byte
+   concatenation.  A verifier MUST recompute both commitments when
+   checking a disclosure and compare equal-length digests in constant
+   time.
+
+   For presentations of a subset of attributes to multiple verifiers, an
+   issuer MAY separately sign the attribute vector with BBS over
+   BLS12-381 [I-D.irtf-cfrg-bbs-signatures].  Unlinkable proofs cannot
+   hide links revealed by the disclosed attributes themselves.
+   [RFC9380] describes the underlying hash-to-curve techniques.  This
+   document does not specify a BBS proof encoding.
+
+7.  Capsule grammar
+
+   The following Concise Data Definition Language (CDDL) [RFC8610]
+   grammar specifies the capsule map for this profile.
+
+
+
+
+De Lillo                  Expires 17 June 2027                  [Page 7]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+   sha256-digest = tstr .regexp "^sha256:[0-9a-f]{64}$"
+   ulid-str      = tstr .regexp "^[0-9A-HJKMNP-TV-Z]{26}$"
+
+   verdict-class = "executed" / "blocked" / "denied"
+                 / "errored" / "engine_failure" / "timed_out"
+
+   risk-tier     = "read" / "write" / "destructive"
+                 / "financial" / "external_communication"
+
+   ledger-mode   = "standalone" / "chained" / "anchored"
+   attest-mode   = "none" / "nitro" / "sev-snp" / "tdx" / "gpu"
+
+   agent-action-capsule = {
+     profile: "urn:hivemind:receipts:capsule:1",
+     capsule_id: sha256-digest,
+     action_id: ulid-str,
+     ? retry_of: ulid-str,
+     agent: {
+       ? spiffe_id: tstr,
+       ? agent_card_digest: sha256-digest,
+       ? key_thumbprint: tstr,
+     },
+     principal: {
+       subject_commitment: sha256-digest,
+       ? delegation_chain_digest: sha256-digest,
+       ? token_issuer: tstr,
+       ? token_scopes: [* tstr],
+     },
+     operation: {
+       kind: "mcp" / "a2a" / "http" / "tool" / "other",
+       method: tstr,
+       ? target_commitment: sha256-digest,
+       ? tool_schema_digest: sha256-digest,
+       risk_tier: risk-tier,
+     },
+     request_digest: sha256-digest,
+     verdict_class: verdict-class,
+     ? effect: {
+       status: "confirmed" / "asserted" / "none",
+       ? response_digest: sha256-digest,
+       ? summary_commitment: sha256-digest,
+     },
+     disposition: {
+       ? authority: tstr,
+       ? decision_digest: sha256-digest,
+       ? approval_digest: sha256-digest,
+       ? break_glass: bool,
+     },
+
+
+
+De Lillo                  Expires 17 June 2027                  [Page 8]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+     ? criteria_ref: sha256-digest,
+     ? model: {
+       ? provider: tstr,
+       ? model_id: tstr,
+       ? model_version: tstr,
+       ? region: tstr,
+       ? provider_request_id: tstr,
+     },
+     ? runtime: {
+       ? image_digest: sha256-digest,
+       ? attestation_ref: tstr,
+     },
+     causality: {
+       ? parent_capsule_ids: [* sha256-digest],
+       ? mission_root: sha256-digest,
+       ? trace_id: tstr,
+       ? span_id: tstr,
+       ? a2a_task_id: tstr,
+       ? mcp_request_id: tstr,
+     },
+     assurance: {
+       ledger_mode: ledger-mode,
+       attestation_mode: attest-mode,
+     },
+     privacy: {
+       disclosure_policy_id: tstr,
+       salt_commitment: sha256-digest,
+     },
+     issued_at: tstr,
+     ? extensions: { * tstr => any },
+   }
+
+8.  Security Considerations
+
+   Before evaluating signatures a verifier MUST reject non-deterministic
+   CBOR, including indefinite lengths, duplicate or unsorted map keys,
+   non-shortest encodings and invalid UTF-8.  A key identifier only
+   selects a candidate key.  The verifier MUST establish trust in that
+   key independently of the statement.
+
+   Separate issuer and transparency service signing keys and access
+   permissions.  A compromise of one signing role should not confer the
+   other role's ability to sign.  A hybrid signature protects against
+   loss of one algorithm only if the verifier requires both signatures.
+
+
+
+
+
+
+
+De Lillo                  Expires 17 June 2027                  [Page 9]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+   Two quorums of size Q among N witnesses intersect in at least 2Q - N
+   witnesses.  Preventing conflicting roots at one size by this argument
+   requires that the intersection contain an honest witness that refuses
+   to sign conflicting checkpoints.  For example, two groups of three
+   among five can intersect in just one dishonest witness (2*3 - 5 = 1).
+
+9.  Privacy Considerations
+
+   Public transparency logs MUST NOT record customer workspace
+   identifiers, user email addresses, agent names or tool arguments.  A
+   secret 256-bit salt limits offline guessing of low-entropy values,
+   but disclosing it lets a recipient test guesses against every
+   commitment in that record.  Even without a salt, identifiers and
+   timestamps can correlate events.
+
+   An archive can encrypt the off-log salt under a per-subject or per-
+   workspace data encryption key wrapped by a key management service.
+   Destroying the key can make that copy inaccessible without modifying
+   the Merkle tree.  It does not erase copies held by recipients.
+
+10.  IANA Considerations
+
+   This document requests registration of two media types in the Media
+   Types registry.
+
+   *  application/vnd.hivemind.receipt+cose for the format 1 transparent
+      statement (file extension .hvr).
+
+   *  application/vnd.hivemind.agent-action-capsule+cbor for the capsule
+      payload.
+
+11.  References
+
+11.1.  Normative References
+
+   [FIPS204]  National Institute of Standards and Technology, "Module-
+              Lattice-Based Digital Signature Standard", FIPS PUB 204,
+              13 August 2024, <https://doi.org/10.6028/NIST.FIPS.204>.
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", RFC 2119, DOI 10.17487/RFC2119, March
+              1997, <https://www.rfc-editor.org/info/rfc2119>.
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", RFC 8174, DOI 10.17487/RFC8174, May 2017,
+              <https://www.rfc-editor.org/info/rfc8174>.
+
+
+
+
+
+De Lillo                  Expires 17 June 2027                 [Page 10]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+   [RFC8610]  Birkholz, H., Vigano, C., and C. Bormann, "Concise Data
+              Definition Language (CDDL): A Notational Convention to
+              Express Concise Binary Object Representation (CBOR) and
+              JSON Data Structures", RFC 8610, DOI 10.17487/RFC8610,
+              June 2019, <https://www.rfc-editor.org/info/rfc8610>.
+
+   [RFC8949]  Bormann, C. and P. Hoffman, "Concise Binary Object
+              Representation (CBOR)", RFC 8949, DOI 10.17487/RFC8949,
+              December 2020, <https://www.rfc-editor.org/info/rfc8949>.
+
+   [RFC9052]  Schaad, J., "CBOR Object Signing and Encryption (COSE):
+              Structures and Process", RFC 9052, DOI 10.17487/RFC9052,
+              August 2022, <https://www.rfc-editor.org/info/rfc9052>.
+
+   [RFC9162]  Laurie, B., Messeri, E., and R. Stradling, "Certificate
+              Transparency Version 2.0", RFC 9162, DOI 10.17487/RFC9162,
+              December 2021, <https://www.rfc-editor.org/info/rfc9162>.
+
+   [RFC9597]  Looker, T. and M. B. Jones, "CBOR Web Token (CWT) Claims
+              in COSE Headers", RFC 9597, DOI 10.17487/RFC9597, June
+              2024, <https://www.rfc-editor.org/info/rfc9597>.
+
+   [RFC9679]  Isobe, K., Tschofenig, H., and O. Steele, "CBOR Object
+              Signing and Encryption (COSE) Key Thumbprint", RFC 9679,
+              DOI 10.17487/RFC9679, December 2024,
+              <https://www.rfc-editor.org/info/rfc9679>.
+
+   [RFC9942]  Steele, O., Birkholz, H., Delignat-Lavaud, A., and C.
+              Fournet, "CBOR Object Signing and Encryption (COSE)
+              Receipts", RFC 9942, DOI 10.17487/RFC9942, June 2026,
+              <https://www.rfc-editor.org/info/rfc9942>.
+
+   [RFC9943]  Birkholz, H., Delignat-Lavaud, A., Fournet, C., Deshpande,
+              Y., and S. Lasker, "An Architecture for Trustworthy and
+              Transparent Digital Supply Chains", RFC 9943,
+              DOI 10.17487/RFC9943, June 2026,
+              <https://www.rfc-editor.org/info/rfc9943>.
+
+   [RFC9964]  Prorock, M. and O. Steele, "ML-DSA for JSON Object Signing
+              and Encryption (JOSE) and CBOR Object Signing and
+              Encryption (COSE)", RFC 9964, DOI 10.17487/RFC9964, May
+              2026, <https://www.rfc-editor.org/info/rfc9964>.
+
+11.2.  Informative References
+
+   [I-D.emirdag-scitt-ai-agent-execution]
+              Emirdag, P. and D. Feichtinger, "AI Agent Execution
+              Profile of SCITT", Work in Progress, Internet-Draft,
+
+
+
+De Lillo                  Expires 17 June 2027                 [Page 11]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+              draft-emirdag-scitt-ai-agent-execution-01, 12 October
+              2026, <https://datatracker.ietf.org/doc/html/draft-
+              emirdag-scitt-ai-agent-execution-01>.
+
+   [I-D.ietf-scitt-scrapi]
+              Birkholz, H., Geater, J., and A. Delignat-Lavaud, "Supply
+              Chain Integrity, Transparency, and Trust (SCITT) Reference
+              APIs", Work in Progress, Internet-Draft, draft-ietf-scitt-
+              scrapi-11, 26 June 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-scitt-
+              scrapi-11>.
+
+   [I-D.irtf-cfrg-bbs-signatures]
+              Looker, T., Kalos, V., Whitehead, A., Lodder, M., and G.
+              M. Bernstein, "The BBS Signature Scheme", Work in
+              Progress, Internet-Draft, draft-irtf-cfrg-bbs-signatures-
+              15, 19 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-
+              bbs-signatures-15>.
+
+   [I-D.mih-scitt-agent-action-capsule]
+              Mih, S., "An Agent Action Capsule Profile for SCITT", Work
+              in Progress, Internet-Draft, draft-mih-scitt-agent-action-
+              capsule-06, 25 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-mih-scitt-
+              agent-action-capsule-06>.
+
+   [RFC3161]  Adams, C., Cain, P., Pinkas, D., and R. Zuccherato,
+              "Internet X.509 Public Key Infrastructure Time-Stamp
+              Protocol (TSP)", RFC 3161, DOI 10.17487/RFC3161, August
+              2001, <https://www.rfc-editor.org/info/rfc3161>.
+
+   [RFC4998]  Gondrom, T., Brandner, R., and U. Pordesch, "Evidence
+              Record Syntax (ERS)", RFC 4998, DOI 10.17487/RFC4998,
+              August 2007, <https://www.rfc-editor.org/info/rfc4998>.
+
+   [RFC8785]  Rundgren, A., Jordan, B., and S. Erdtman, "JSON
+              Canonicalization Scheme (JCS)", RFC 8785,
+              DOI 10.17487/RFC8785, June 2020,
+              <https://www.rfc-editor.org/info/rfc8785>.
+
+   [RFC9338]  Schaad, J., "CBOR Object Signing and Encryption (COSE):
+              Countersignatures", RFC 9338, DOI 10.17487/RFC9338,
+              December 2022, <https://www.rfc-editor.org/info/rfc9338>.
+
+
+
+
+
+
+
+De Lillo                  Expires 17 June 2027                 [Page 12]
+
+Internet-Draft         SCITT Agent Action Receipts         December 2026
+
+
+   [RFC9380]  Faz-Hernandez, A., Scott, S., Sullivan, N., Wahby, R. S.,
+              and C. A. Wood, "Hashing to Elliptic Curves", RFC 9380,
+              DOI 10.17487/RFC9380, August 2023,
+              <https://www.rfc-editor.org/info/rfc9380>.
+
+Author's Address
+
+   Giovanni De Lillo
+   Hypereum Ltd
+   71-75 Shelton Street, Covent Garden
+   London
+   WC2H 9JQ
+   United Kingdom
+   Email: security@hivemindax.com
+   URI:   https://receipts.hivemindax.com
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+De Lillo                  Expires 17 June 2027                 [Page 13]

@@ -1,0 +1,880 @@
+{
+ "suite": "hivemind-receipts-strict-decoding",
+ "note": "Strict decoding. Checkpoints: verify `text` (or `bytes`, decoded as UTF-8 without repair) against `verifiers`; an accepted case gives the origin, the tree size, whether a known log key signed it and each cosignature line from a known witness; a refused case gives words its error holds. Notes: the text ends at the last empty line. Verifier keys: name+id+base64(type||key). CBOR: map keys sorted bytewise (RFC 8949 section 4.2.1). Every refused case is signed over exactly its bytes, so only its rule refuses it.",
+ "checkpoints": [
+  {
+   "name": "valid",
+   "rule": "baseline",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgE=\n— witness-1.vectors.example tbS3+AAAAABq7xLAHaZgnS2KQ68RzqlhfOJ4yP/3UzDCtA70QyMkoiPFjnHNhJArlScwKh7uIBjDiqVZrSeyg1uHFedSSc4V4lrnAQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": true,
+    "origin": "log.vectors.example/strict",
+    "tree_size": 7,
+    "log_valid": true,
+    "cosignatures": [
+     {
+      "name": "witness-1.vectors.example",
+      "timestamp": 1794052800,
+      "valid": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "tree-size-zero",
+   "rule": "tree size",
+   "text": "log.vectors.example/strict\n0\n47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\n\n— log.vectors.example/strict ygvy28AGznzlXbCttH2EEcf1weNh1VUkYlQsen74muzKgz8rOrVQ996XJ4qcAzrMuicoiq3BRoXvbEQBqOabMCwEFQ0=\n— witness-1.vectors.example tbS3+AAAAABq7xLAehQmPGBgc0eQspPTQohJIOrvjJraJ/CTxV+DD2P0M46b3PMm8BEg5pL9gyoIUnegDPem3E2CFZRZzjsj6xCMAA==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": true,
+    "origin": "log.vectors.example/strict",
+    "tree_size": 0,
+    "log_valid": true,
+    "cosignatures": [
+     {
+      "name": "witness-1.vectors.example",
+      "timestamp": 1794052800,
+      "valid": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "script-english",
+   "rule": "five scripts: english",
+   "text": "log.vectors.example/payments\n12\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\nReceipts for the March close \n\n— log.vectors.example/payments O2EygPvi6oIrswl7K1Mw9IKganIgpPK4aihLEF2Ng8OQZlh+DgT/Z18JbF9Dcl1tNjgMzZn/XLM3E91BJEWAmFRAAAU=\n— witness.vectors.example/one RuxLbAAAAABq7xLAasVCbXq6gZPDDZo7pghkm+xeP8GgUJsvu64B69sGtegvKiZeKocptQBExatLDrM5lAcwSbTA6gMMiCKHPuDmAQ==\n",
+   "verifiers": [
+    "log.vectors.example/payments+3b613280+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness.vectors.example/one+46ec4b6c+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": true,
+    "origin": "log.vectors.example/payments",
+    "tree_size": 12,
+    "log_valid": true,
+    "cosignatures": [
+     {
+      "name": "witness.vectors.example/one",
+      "timestamp": 1794052800,
+      "valid": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "script-italian",
+   "rule": "five scripts: italian",
+   "text": "registro.vectors.example/pagamenti-città\n12\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\nRicevute della chiusura di marzo: è tutto, caffe\u0300 compreso\n\n— registro.vectors.example/pagamenti-città 20ctjnFnjAN8HIidvP4G1sCoYieO44cIzag5oYL36KQkA0dO6pL4L5WU0y+5xXd2CDq6ysrJ/mw4ZzATVJ6FSR3rBQk=\n— testimone.vectors.example/perche\u0300 atiFUwAAAABq7xLAabEIla+z2o8NnP9S0B8388G+G5tRNqLdRHL3S51ejsUPCKuDg2IxNZUjRYm2SwxfPrVPnCjkfOWml6BNh5ucBw==\n",
+   "verifiers": [
+    "registro.vectors.example/pagamenti-città+db472d8e+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "testimone.vectors.example/perche\u0300+6ad88553+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": true,
+    "origin": "registro.vectors.example/pagamenti-città",
+    "tree_size": 12,
+    "log_valid": true,
+    "cosignatures": [
+     {
+      "name": "testimone.vectors.example/perche\u0300",
+      "timestamp": 1794052800,
+      "valid": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "script-russian",
+   "rule": "five scripts: russian",
+   "text": "журнал.vectors.example/платежи\n12\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\nКвитанции за закрытие марта\n\n— журнал.vectors.example/платежи OoFMlOmUY23Uf1wmcuSCGSyYGQNuZsjTnnHgyjdXGHZ5aVIdPlDblMFhMslcAJ8SuTfmfDfWU4rMaa55fc4durhn9QM=\n— свидетель.vectors.example/один ppJ7RgAAAABq7xLAmlWa7yi6OPeoPW+Y6cdqGXXYmfv8hgforTf9gC0WNiq9sZGDEv3W48Bfo96OvSEg1qu2Qax09ub1DdVRVoMqAQ==\n",
+   "verifiers": [
+    "журнал.vectors.example/платежи+3a814c94+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "свидетель.vectors.example/один+a6927b46+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": true,
+    "origin": "журнал.vectors.example/платежи",
+    "tree_size": 12,
+    "log_valid": true,
+    "cosignatures": [
+     {
+      "name": "свидетель.vectors.example/один",
+      "timestamp": 1794052800,
+      "valid": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "script-arabic",
+   "rule": "five scripts: arabic",
+   "text": "سجل.vectors.example/المدفوعات\n12\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\nإيصالات إغلاق شهر مارس\n\n— سجل.vectors.example/المدفوعات XghSJ2zmSHSfUjEwoMJ5A8ZVR9jyJxpeqsUuttlZkf6vVmqIHTybvkCSWm1o+UcuP6BFCnyElIrA48StNUd/mACtfQU=\n— شاهد.vectors.example/واحد XS6+DgAAAABq7xLA2/mzTGHRSBGf345nxKI+U5PdZw62Dc/gayyUkFLqttgMv8Dwrq94Dp5Dm5aXpW8t37UYP4G76ZDGYDvj435yDQ==\n",
+   "verifiers": [
+    "سجل.vectors.example/المدفوعات+5e085227+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "شاهد.vectors.example/واحد+5d2ebe0e+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": true,
+    "origin": "سجل.vectors.example/المدفوعات",
+    "tree_size": 12,
+    "log_valid": true,
+    "cosignatures": [
+     {
+      "name": "شاهد.vectors.example/واحد",
+      "timestamp": 1794052800,
+      "valid": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "script-japanese",
+   "rule": "five scripts: japanese",
+   "text": "台帳.vectors.example/支払い\n12\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n三月締めの領収書\n\n— 台帳.vectors.example/支払い xc/uP8/hMRpKw7n+F+ELztdKCqUCyE9JQFmimTuWiRtlpbPMncHWzCUT3LzihxVFSP2SGmLVjf338jaWigpuJh9OLw0=\n— 証人.vectors.example/一 6AsuJQAAAABq7xLA4Cr1Vog/IWhOJOV5pzg1Huu8G8ux830/CIUFtD3OJG9nkbX79Ffl2QKNzkkIllpF/tthqYDVC8pQGBm36rSyCA==\n",
+   "verifiers": [
+    "台帳.vectors.example/支払い+c5cfee3f+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "証人.vectors.example/一+e80b2e25+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": true,
+    "origin": "台帳.vectors.example/支払い",
+    "tree_size": 12,
+    "log_valid": true,
+    "cosignatures": [
+     {
+      "name": "証人.vectors.example/一",
+      "timestamp": 1794052800,
+      "valid": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "tree-size-leading-zero",
+   "rule": "tree size",
+   "text": "log.vectors.example/strict\n04\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy27lFLE8hN3AodUc4CuTujFKCnhhw8duHZdzyE32pB6XA5hqcL8fyxMQ0rFZOgSjhg95WpvbZd8KOvUDAsAXjyg8=\n— witness-1.vectors.example tbS3+AAAAABq7xLA60wgkQ2epsIwiO5FYKrJbGhExIDbsSAsaa32W9bKAjBaeM4mkQ79bp2dBma8PFn7tHfvMvIWkPRZg6mdLtqFDg==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "without leading zeros"
+   }
+  },
+  {
+   "name": "tree-size-hex",
+   "rule": "tree size",
+   "text": "log.vectors.example/strict\n0x4\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy23XmVWH8PCgDwpIHvne4ynZi0j3x/O0I5223udAZ3Oa1EHGRrVCtdd+0/cVUO930ML4NDwoPx1B02duwLwpHwA4=\n— witness-1.vectors.example tbS3+AAAAABq7xLAmed66HJmOVJNyEEO1uKs/m8oxqy2COkCHLNWSV+v7XYBFdXazvZ07Mhy9RK3kgA2eatHbY3R5sz5nCy6nRI1Dg==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "without leading zeros"
+   }
+  },
+  {
+   "name": "tree-size-plus",
+   "rule": "tree size",
+   "text": "log.vectors.example/strict\n+4\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy2+Uh1UWpELHn8h5BWEuIJu7AtpXEODxVAbgOUgn+Z+h5OaJvooxgzUu91ZRpL+T8GL+gU5TA4wKFx2DfGpYDIwg=\n— witness-1.vectors.example tbS3+AAAAABq7xLAV8K3D50IHapeSeMjnihlDBl1CybgThPv5MxdxtC1nJ2KaYYk7MnsIvfzU9tJFoLOBheKhBHIzcoDwgguBSHKDQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "without leading zeros"
+   }
+  },
+  {
+   "name": "tree-size-arabic-indic-digit",
+   "rule": "tree size",
+   "text": "log.vectors.example/strict\n٧\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy20NLW6mJgFXTXTHIy3SR1wzm3JyR+D+bzRV+3JrfMFYfLBzX3veHXy3jMsmr4OFevoWg69a8ChzO/1qzON2ZPAc=\n— witness-1.vectors.example tbS3+AAAAABq7xLATATOvFR9sunHLnQAcbQMvUKgcZGpZUvtVITWkmpfq2S2djOtffOgQ/PHygzKYpC1dHUto9/T336W20wFNZTsBQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "without leading zeros"
+   }
+  },
+  {
+   "name": "tree-size-fullwidth-digit",
+   "rule": "tree size",
+   "text": "log.vectors.example/strict\n７\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy22UjNuGpuB6iGvL0FDPgX2TBuewQt/Ry7RFQ7yuK75gguc6CgpHYNz0vDW4Sc2SgQa4Tl94YPL11Njh/pLN/vQE=\n— witness-1.vectors.example tbS3+AAAAABq7xLABKgHNa0w1mAxruCLvTAUzL7QVCRBymD95LGXU9XWQmdOyzRexEev5yaxsO77ryImb+yFR+O65cUhPmAYUozYDw==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "without leading zeros"
+   }
+  },
+  {
+   "name": "tree-size-space",
+   "rule": "tree size",
+   "text": "log.vectors.example/strict\n7 \nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy2zldgs7nZv3BAqpi9mExSyhxZ72uVvQJNlc8z6nKh9CywfBCN499FzKgAWUsbgnNzw4+LIo7KYCWVFt3ah4HPwc=\n— witness-1.vectors.example tbS3+AAAAABq7xLA4JxtshVG++arl7bEctyi3GZN3b8V66G157yU52AJ/pxPQvYGq1NXJ2gmsAmzZTPa7qJqhyedZFMZ+kvuPj1ABQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "without leading zeros"
+   }
+  },
+  {
+   "name": "tree-size-above-2^53",
+   "rule": "tree size",
+   "text": "log.vectors.example/strict\n9007199254740992\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy23TsrgCdEAg9qIO0tvRE9xUzI69h5Rn4cPgcmMmPCMyuGH2Agqt0pkmYD9LG89y2917WGy+49Mkr2l4wyrXvzgo=\n— witness-1.vectors.example tbS3+AAAAABq7xLAwhYz3TUIjA981BwkAzTYVyND9u64x+aUBmgjWZXWkTrN5wbV+RoEejKtzZaGkXIwlvqxRo5rxbmLlmHBOZEVDw==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is out of range"
+   }
+  },
+  {
+   "name": "tree-size-empty-line",
+   "rule": "tree size",
+   "text": "log.vectors.example/strict\n\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy24gqI7C+J2Lws6+82hZsiE5ChJ+J24eRfpy7aFW/0gniD0gYF5lpNambe0N7XyjQqj3rz47CJTqM0T0uqYZjHAI=\n— witness-1.vectors.example tbS3+AAAAABq7xLAK+p0acNhGKkuEGaiaAwYm6WSy4qvi/oNEgfTJMXFokHVhnY81uL4VcsV3eiFm91KHS/sfJOj3pDGWZ5ZoNmGAg==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "checkpoint body holds an empty line"
+   }
+  },
+  {
+   "name": "root-unpadded",
+   "rule": "base64",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE\n\n— log.vectors.example/strict ygvy21P0XVehHnA4nffbb4dn97Hi2voG54a8tfxnnVR4STXxhzLEDBzoRyRmI4Xhbof8UUT6NVO6IrU54gOx7kk8Kgg=\n— witness-1.vectors.example tbS3+AAAAABq7xLATycvlO6i7fRDRovX5fPiELraiV6JyWDrM76hUDd1sw922bb30XzE7r5DcMwQ3rv2YVa+PNW4lyTF3Lv77wqIAA==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not canonical base64"
+   }
+  },
+  {
+   "name": "root-url-alphabet",
+   "rule": "base64",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz_gf1DjkE=\n\n— log.vectors.example/strict ygvy204q9c1g809LzaAl36fLlhjPvo57JvRPz2lmUWOxyYL6bByrb0D61yma2k1K291Bqdaw1+GBpN5kyKgH/S/WEQY=\n— witness-1.vectors.example tbS3+AAAAABq7xLAuLrJrBrvWYGTsZVuaiAeUNAFh/POjXp2Jtz8M5aKdTkeV7QZ8ifG33T2Fsv0RINjdFuFbwhj5q0VbZgWlPXZAg==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not canonical base64"
+   }
+  },
+  {
+   "name": "root-trailing-bits",
+   "rule": "base64",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkF=\n\n— log.vectors.example/strict ygvy2yZVXsY8km6/HsYLNd5EmHp3J4pKUT8IEtESoiqyk4fX/e1VTNuBSUp7GbeRJ25/lkz7+aie3bjeG40VjM9OQQM=\n— witness-1.vectors.example tbS3+AAAAABq7xLAU1HX1V4ArECdGSyh9y0uK+bXtDhZu6391/EnuC9lIFp9sb/aWSEISDlKGSkfKrWiLcNPfSicheKq3kzbEQIuDQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not canonical base64"
+   }
+  },
+  {
+   "name": "signature-unpadded",
+   "rule": "base64",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgE\n— witness-1.vectors.example tbS3+AAAAABq7xLAHaZgnS2KQ68RzqlhfOJ4yP/3UzDCtA70QyMkoiPFjnHNhJArlScwKh7uIBjDiqVZrSeyg1uHFedSSc4V4lrnAQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not canonical base64"
+   }
+  },
+  {
+   "name": "signature-trailing-bits",
+   "rule": "base64",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgF=\n— witness-1.vectors.example tbS3+AAAAABq7xLAHaZgnS2KQ68RzqlhfOJ4yP/3UzDCtA70QyMkoiPFjnHNhJArlScwKh7uIBjDiqVZrSeyg1uHFedSSc4V4lrnAQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not canonical base64"
+   }
+  },
+  {
+   "name": "signature-extra-padding",
+   "rule": "base64",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgE==\n— witness-1.vectors.example tbS3+AAAAABq7xLAHaZgnS2KQ68RzqlhfOJ4yP/3UzDCtA70QyMkoiPFjnHNhJArlScwKh7uIBjDiqVZrSeyg1uHFedSSc4V4lrnAQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not canonical base64"
+   }
+  },
+  {
+   "name": "signature-padding-changed",
+   "rule": "base64",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgE<\n— witness-1.vectors.example tbS3+AAAAABq7xLAHaZgnS2KQ68RzqlhfOJ4yP/3UzDCtA70QyMkoiPFjnHNhJArlScwKh7uIBjDiqVZrSeyg1uHFedSSc4V4lrnAQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not canonical base64"
+   }
+  },
+  {
+   "name": "control-character-tab-in-extension",
+   "rule": "note text",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\ntab\there\n\n— log.vectors.example/strict ygvy2zdsNEZqw/3zARCvJJW/ZCoAo5NB8fKgHvwRrK3SBcMzBsN5W44y1BseKV4hIc/LiGw+di9+kOetyDa9qT61Ggs=\n— witness-1.vectors.example tbS3+AAAAABq7xLAi55MfItSChX1jBHabNKE8YooIYuaka2efrXowTSAryvILDz2KBSWvOdLH0qO7PZlM88UlxUsZ4nbZsjRg14tCw==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "holds an ASCII control character other than newline"
+   }
+  },
+  {
+   "name": "control-character-carriage-return",
+   "rule": "note text",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\nline\r\n\n— log.vectors.example/strict ygvy2zE/GPVPOOUBw0juOLLlAmBwMZp/G+QfHu3u5ykxcOxaH2wpR7lxfZCF9ei/BqTjHiEMnvfzYbBOvnROa3RXQwo=\n— witness-1.vectors.example tbS3+AAAAABq7xLAL5LvBlRqzGhH7l5gMlT59v07UIF+T04jM/Hjmdktz1lIhXIHlFXkPV9tHsUVromAkeozRivIx5/0chg7pf2nAw==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "holds an ASCII control character other than newline"
+   }
+  },
+  {
+   "name": "control-character-after-signature",
+   "rule": "note text",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgE=\u000b— witness-1.vectors.example tbS3+AAAAABq7xLAHaZgnS2KQ68RzqlhfOJ4yP/3UzDCtA70QyMkoiPFjnHNhJArlScwKh7uIBjDiqVZrSeyg1uHFedSSc4V4lrnAQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "holds an ASCII control character other than newline"
+   }
+  },
+  {
+   "name": "delete-character-allowed",
+   "rule": "note text",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\ndelete\u007fhere\n\n— log.vectors.example/strict ygvy2+6T/QeWGOZUrdi+R9LZXItA+L9bP82Pe6rV4aTLbzXwCmOMKB3B1O/DOV4TG0JnOUfJciUIlP+a2BJ6ZGyggAU=\n— witness-1.vectors.example tbS3+AAAAABq7xLAw+FW3AH7Thg7g88YbZpX0P0WBRxYTClK33JTWRvt2TXEU0E05sgpgO5WsCLfw8wVo1c3YmOwyNIAVbY06b3kCQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": true,
+    "origin": "log.vectors.example/strict",
+    "tree_size": 7,
+    "log_valid": true,
+    "cosignatures": [
+     {
+      "name": "witness-1.vectors.example",
+      "timestamp": 1794052800,
+      "valid": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "no-signature-block",
+   "rule": "signature block",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "has no signature block"
+   }
+  },
+  {
+   "name": "signature-block-without-final-newline",
+   "rule": "signature block",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgE=\n— witness-1.vectors.example tbS3+AAAAABq7xLAHaZgnS2KQ68RzqlhfOJ4yP/3UzDCtA70QyMkoiPFjnHNhJArlScwKh7uIBjDiqVZrSeyg1uHFedSSc4V4lrnAQ==",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "the signature lines must end with a newline"
+   }
+  },
+  {
+   "name": "empty-signature-block",
+   "rule": "signature block",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "the signature lines must end with a newline"
+   }
+  },
+  {
+   "name": "signature-line-without-dash",
+   "rule": "signature block",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n- log.vectors.example/strict ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgE=\n— witness-1.vectors.example tbS3+AAAAABq7xLAHaZgnS2KQ68RzqlhfOJ4yP/3UzDCtA70QyMkoiPFjnHNhJArlScwKh7uIBjDiqVZrSeyg1uHFedSSc4V4lrnAQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "bad signature line"
+   }
+  },
+  {
+   "name": "signature-too-short",
+   "rule": "signature block",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict YWJjZA==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "signature too short"
+   }
+  },
+  {
+   "name": "key-name-ideographic-space",
+   "rule": "key name",
+   "text": "log.vectors.example/台帳\u3000支払い\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/台帳\u3000支払い mfRZbfEVOucHn9V9jzNsqLErkRh7TkpKCFsQ5dW5msVUWCGpOtkEheyBIHJ7UhwyN3cYfRMH+GgbP9vAA8TOUe7DSgA=\n",
+   "verifiers": [
+    "log.vectors.example/台帳\u3000支払い+99f4596d+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "the key name holds a Unicode space or is empty"
+   }
+  },
+  {
+   "name": "key-name-no-break-space",
+   "rule": "key name",
+   "text": "log.vectors.example/a\u00a0b\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/a\u00a0b uJHljibVytn67CukkBaJeYPb/U2xcLhox6N13qQ2YS/+8lM/Q/Y/Tn9/AGMKZkhj/o7pBMNcBYD/+2rXoNdPikyyqQI=\n",
+   "verifiers": [
+    "log.vectors.example/a\u00a0b+b891e58e+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "the key name holds a Unicode space or is empty"
+   }
+  },
+  {
+   "name": "key-name-plus",
+   "rule": "key name",
+   "text": "log.vectors.example/a+b\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/a+b fjTT+eqM3m4+pCthNpiqDyer4sbMM2Y+yttdSD9f35/uRw0OZFSvWQI5QbdhPVJ4fU2/U68i2tf0rpvHu7blESOceQc=\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "the key name holds a Unicode space or is empty"
+   }
+  },
+  {
+   "name": "key-name-empty",
+   "rule": "key name",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n—  ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgE=\n— witness-1.vectors.example tbS3+AAAAABq7xLAHaZgnS2KQ68RzqlhfOJ4yP/3UzDCtA70QyMkoiPFjnHNhJArlScwKh7uIBjDiqVZrSeyg1uHFedSSc4V4lrnAQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "the key name holds a Unicode space or is empty"
+   }
+  },
+  {
+   "name": "checkpoint-body-empty-line",
+   "rule": "checkpoint lines",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\nextension\n\n— log.vectors.example/strict ygvy27Exwj8SS1lLrf/y+OZLyeYfRYi/IBw7mpVmE/oBC7kjuwVvmeerDgytj1dIomqfylgQF/1Hv2/j4kvO3TtOJww=\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "checkpoint body holds an empty line"
+   }
+  },
+  {
+   "name": "witness-key-p256-under-0x04",
+   "rule": "type 0x04",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgE=\n— witness-1.vectors.example tbS3+AAAAABq7xLAHaZgnS2KQ68RzqlhfOJ4yP/3UzDCtA70QyMkoiPFjnHNhJArlScwKh7uIBjDiqVZrSeyg1uHFedSSc4V4lrnAQ==\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+2a60c030+BATUcPzB+8T/Zm4awkFSQmxjrYd6B96G+HDj/yRf/rvx42HgR9HzCykIrnvfDXt13h0WfLn9AcN8iNhm8FucY8w3"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "takes a 32-byte Ed25519 key"
+   }
+  },
+  {
+   "name": "cosignature-wrong-length",
+   "rule": "type 0x04",
+   "text": "log.vectors.example/strict\n7\nhxSKNmL7JoToc3NLNVTDcCO8nzfW0sh9IXz/gf1DjkE=\n\n— log.vectors.example/strict ygvy29nkUBmpOwxqNwFFxdn0cEHAuDtSXqplwhckppY1HAjP5fr2Phs5ovXXf83dGHgIr4KBGkTLsvCwuBWookQQFgE=\n— witness-1.vectors.example tbS3+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": true,
+    "origin": "log.vectors.example/strict",
+    "tree_size": 7,
+    "log_valid": true,
+    "cosignatures": [
+     {
+      "name": "witness-1.vectors.example",
+      "timestamp": 0,
+      "valid": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "utf8-lone-continuation-byte",
+   "rule": "UTF-8",
+   "bytes": "bG9nLnZlY3RvcnMuZXhhbXBsZS9zdHJpY3QKNwpoeFNLTm1MN0pvVG9jM05MTlZURGNDTzhuemZXMHNoOUlYei9nZjFEamtFPQpieXRlc4ogaGVyZQoK4oCUIGxvZy52ZWN0b3JzLmV4YW1wbGUvc3RyaWN0IHlndnkyN2hTcEpWMGdaOE9EY1daRW5oMUtQL3JiR2l5bUJHTTVGcjVzNWIrUWg1K0twTmtEL3d4TFkwZFRMVEZtZDVDdVg1NTNCcnlOdmpVdjBRN0FqK05zQWM9CuKAlCB3aXRuZXNzLTEudmVjdG9ycy5leGFtcGxlIHRiUzMrQUFBQUFCcTd4TEFDbzJFY3FuSFliWVVIMy9XWGlZc3czNERrNFlPR3NBVWVUTlljR2lPZWIxYVdqMy9MTXBoelZCS3o2U1FJbERYWnU5U2dOUzBpMFN5ZkR2TVFVOStCdz09Cg==",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not valid UTF-8"
+   }
+  },
+  {
+   "name": "utf8-overlong-slash",
+   "rule": "UTF-8",
+   "bytes": "bG9nLnZlY3RvcnMuZXhhbXBsZS9zdHJpY3QKNwpoeFNLTm1MN0pvVG9jM05MTlZURGNDTzhuemZXMHNoOUlYei9nZjFEamtFPQpieXRlc8CvIGhlcmUKCuKAlCBsb2cudmVjdG9ycy5leGFtcGxlL3N0cmljdCB5Z3Z5MnhkbG91dXFvd3ByaU1qQ2pQaVlzTmVPSUFIQlI0S0pTcklFYm1TVWRQbUh6YTFBZVIrRys3WVNRaXVVbWRiQkNFS1BXSHRZODJwaDczTHJURTRLcFFNPQrigJQgd2l0bmVzcy0xLnZlY3RvcnMuZXhhbXBsZSB0YlMzK0FBQUFBQnE3eExBNkM2em8raTIzbFVuL1dpSDBHRUhobjlESXdPUVd3bVhINHRyS0ZJWlA1Nkg4dnhQRy9DQzJLWXhERE03S1d4VEc3ZFBJb1pqUkhFa2Z6RXZkWFkyRGc9PQo=",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not valid UTF-8"
+   }
+  },
+  {
+   "name": "utf8-surrogate-half",
+   "rule": "UTF-8",
+   "bytes": "bG9nLnZlY3RvcnMuZXhhbXBsZS9zdHJpY3QKNwpoeFNLTm1MN0pvVG9jM05MTlZURGNDTzhuemZXMHNoOUlYei9nZjFEamtFPQpieXRlc+2ggCBoZXJlCgrigJQgbG9nLnZlY3RvcnMuZXhhbXBsZS9zdHJpY3QgeWd2eTIzYjBjMVlmc3ZIMW1PcFBuWXhEZnZISlVSblQ0T3NWSytVNzZzSTRnanJMUFZ2bzZxc285ZnFxVi9yeXJ3TXl1TWQ4N3ZzNlpvR3Q3bmhPUUxhR1BRVT0K4oCUIHdpdG5lc3MtMS52ZWN0b3JzLmV4YW1wbGUgdGJTMytBQUFBQUJxN3hMQXNPZWsyMEYxVUgwV2NsV0tEbWtENzlNbVdPOEJPUktPYXJKTWtKemlWck1pdzNkdmwzWXFBbzBsaEJJYk43KzdnbytiOWFRdnN6S2NwWUh0TGJKVUF3PT0K",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not valid UTF-8"
+   }
+  },
+  {
+   "name": "utf8-truncated-sequence",
+   "rule": "UTF-8",
+   "bytes": "bG9nLnZlY3RvcnMuZXhhbXBsZS9zdHJpY3QKNwpoeFNLTm1MN0pvVG9jM05MTlZURGNDTzhuemZXMHNoOUlYei9nZjFEamtFPQpieXRlc+WPIGhlcmUKCuKAlCBsb2cudmVjdG9ycy5leGFtcGxlL3N0cmljdCB5Z3Z5MnpHaEVHSkZpaHpGc1E0bXQwdUUvWlNxYWxZL0ZuRldTc2hvU2pmQVpJcEFqMDZZcG1hRG9ZYXJYUGJZVVMwcmxWZ0N4RDB6MmdBUE0yWXBqenFZZ2dBPQrigJQgd2l0bmVzcy0xLnZlY3RvcnMuZXhhbXBsZSB0YlMzK0FBQUFBQnE3eExBbUFKcmhUd3B0dTBmZmZ2N1Q5Mm4zL0pwckdMbjFySmovN2tvWWV3ZkZ4QkVQSTNXcVlYdXpEdkMwdTJxNnhkNE4ybEVZZFhvTWZFajRhUjFzQkpPQ2c9PQo=",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": false,
+    "error": "is not valid UTF-8"
+   }
+  },
+  {
+   "name": "utf8-valid-bytes",
+   "rule": "UTF-8",
+   "bytes": "bG9nLnZlY3RvcnMuZXhhbXBsZS9zdHJpY3QKNwpoeFNLTm1MN0pvVG9jM05MTlZURGNDTzhuemZXMHNoOUlYei9nZjFEamtFPQpieXRlc+WPsCBoZXJlCgrigJQgbG9nLnZlY3RvcnMuZXhhbXBsZS9zdHJpY3QgeWd2eTJ5YnJ4MjFyQ3ZnaDdIWG9mbnBnTDFlT05nZndudGp0SUxlMk1iaDRHNFBLNit0THFKNmpQWXBVREFhMHhVajFTUTk3d2xoTE5QVUZCVDk4Q0ErYTFBQT0K4oCUIHdpdG5lc3MtMS52ZWN0b3JzLmV4YW1wbGUgdGJTMytBQUFBQUJxN3hMQWRyejNBRXorNmhXMFM5Mi9yZHhNZ3hCbnk4WCtTa0phMUhmMCs1b0RxSUVJR3doNmZ1UXpXRVpWN0VHTmxTQXV6OFFkQkdRZXkzWkMrRDhoejY1b0NnPT0K",
+   "verifiers": [
+    "log.vectors.example/strict+ca0bf2db+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+    "witness-1.vectors.example+b5b4b7f8+BDiOl+1t8csr+u5wov3qXqYbCjwT8l602i/omNdyMjWP"
+   ],
+   "expect": {
+    "ok": true,
+    "origin": "log.vectors.example/strict",
+    "tree_size": 7,
+    "log_valid": true,
+    "cosignatures": [
+     {
+      "name": "witness-1.vectors.example",
+      "timestamp": 1794052800,
+      "valid": true
+     }
+    ]
+   }
+  }
+ ],
+ "notes": [
+  {
+   "name": "text-with-empty-line",
+   "rule": "last empty line",
+   "text": "first paragraph\n\nsecond paragraph\n\n— notes.vectors.example eJTS6A2+uYsUDZgn+SdFshJOL0R3J1C5JlsQ7X1vNP17/+2/MBQ4ShNVBGO/PJs8bmlotHiok/JnZ9ejlXAxPoE1UQA=\n",
+   "verifier": "notes.vectors.example+7894d2e8+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+   "expect": {
+    "ok": true,
+    "body": "first paragraph\n\nsecond paragraph\n"
+   }
+  },
+  {
+   "name": "text-ending-with-empty-line",
+   "rule": "last empty line",
+   "text": "only line\n\n\n— notes.vectors.example eJTS6BBIR4qDBIC3ydLiY6TEGbU83LxZ+hmAgmdptAB4OdlX8BRT2jJvCIoDSybMFC77Ab521QAPDppxou3EHQvEpgQ=\n",
+   "verifier": "notes.vectors.example+7894d2e8+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+   "expect": {
+    "ok": true,
+    "body": "only line\n\n"
+   }
+  },
+  {
+   "name": "text-in-five-scripts",
+   "rule": "last empty line",
+   "text": "Receipts\nRicevute: è\nКвитанции\nإيصالات\n領収書\n\n— notes.vectors.example eJTS6P/2uV/WTxciOhIn5QIM6nfoN8fJksIHh08aneISASkOKd11Cni/soqHlxawcDjtz9mucMBp1d5ano1vESPVIQA=\n",
+   "verifier": "notes.vectors.example+7894d2e8+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+   "expect": {
+    "ok": true,
+    "body": "Receipts\nRicevute: è\nКвитанции\nإيصالات\n領収書\n"
+   }
+  }
+ ],
+ "verifier_keys": [
+  {
+   "name": "ed25519-0x01",
+   "vkey": "vk.vectors.example+18a7dfd5+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+   "expect": {
+    "ok": true,
+    "key_type": 1,
+    "key_length": 32
+   }
+  },
+  {
+   "name": "ed25519-0x04",
+   "vkey": "vk.vectors.example+61a510b2+BNDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+   "expect": {
+    "ok": true,
+    "key_type": 4,
+    "key_length": 32
+   }
+  },
+  {
+   "name": "p256-0x02",
+   "vkey": "vk.vectors.example+0e7f00f6+AgTUcPzB+8T/Zm4awkFSQmxjrYd6B96G+HDj/yRf/rvx42HgR9HzCykIrnvfDXt13h0WfLn9AcN8iNhm8FucY8w3",
+   "expect": {
+    "ok": true,
+    "key_type": 2,
+    "key_length": 65
+   }
+  },
+  {
+   "name": "key-id-uppercase-hex",
+   "vkey": "vk.vectors.example+18A7DFD5+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+   "expect": {
+    "ok": true,
+    "key_type": 1,
+    "key_length": 32
+   }
+  },
+  {
+   "name": "p256-under-0x04",
+   "vkey": "vk.vectors.example+0ac44649+BATUcPzB+8T/Zm4awkFSQmxjrYd6B96G+HDj/yRf/rvx42HgR9HzCykIrnvfDXt13h0WfLn9AcN8iNhm8FucY8w3",
+   "expect": {
+    "ok": false,
+    "error": "takes a 32-byte Ed25519 key"
+   }
+  },
+  {
+   "name": "ed25519-0x01-31-bytes",
+   "vkey": "vk.vectors.example+03cfa078+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFs=",
+   "expect": {
+    "ok": false,
+    "error": "takes a 32-byte Ed25519 key"
+   }
+  },
+  {
+   "name": "key-id-seven-digits",
+   "vkey": "vk.vectors.example+8a7dfd5+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+   "expect": {
+    "ok": false,
+    "error": "the key id is not 8 hex digits"
+   }
+  },
+  {
+   "name": "key-padding-appended",
+   "vkey": "vk.vectors.example+18a7dfd5+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy====",
+   "expect": {
+    "ok": false,
+    "error": "is not canonical base64"
+   }
+  },
+  {
+   "name": "key-url-alphabet",
+   "vkey": "vk.vectors.example+18a7dfd5+AdDy7WMw_ytUwrIoXjiVsmFmwM_d0hZIICBCa2dqyFuy",
+   "expect": {
+    "ok": false,
+    "error": "is not canonical base64"
+   }
+  },
+  {
+   "name": "key-name-ideographic-space",
+   "vkey": "vk.vectors.example/a\u3000b+09586a5c+AdDy7WMw/ytUwrIoXjiVsmFmwM/d0hZIICBCa2dqyFuy",
+   "expect": {
+    "ok": false,
+    "error": "the key name holds a Unicode space or is empty"
+   }
+  }
+ ],
+ "cbor_order": [
+  {
+   "name": "int-24-and-minus-1",
+   "hex": "a21818002000",
+   "map": [
+    [
+     24,
+     0
+    ],
+    [
+     -1,
+     0
+    ]
+   ],
+   "accept": true
+  },
+  {
+   "name": "int-24-and-minus-1-length-first",
+   "hex": "a22000181800",
+   "accept": false,
+   "error": "not in deterministic order"
+  },
+  {
+   "name": "int-1000-and-minus-25",
+   "hex": "a21903e800381800",
+   "map": [
+    [
+     1000,
+     0
+    ],
+    [
+     -25,
+     0
+    ]
+   ],
+   "accept": true
+  },
+  {
+   "name": "int-1000-and-minus-25-length-first",
+   "hex": "a23818001903e800",
+   "accept": false,
+   "error": "not in deterministic order"
+  },
+  {
+   "name": "int-256-and-text-a",
+   "hex": "a219010001616102",
+   "map": [
+    [
+     256,
+     1
+    ],
+    [
+     "a",
+     2
+    ]
+   ],
+   "accept": true
+  },
+  {
+   "name": "int-256-and-text-a-length-first",
+   "hex": "a261610219010001",
+   "accept": false,
+   "error": "not in deterministic order"
+  },
+  {
+   "name": "text-and-minus-1-agree",
+   "hex": "a22000616100",
+   "map": [
+    [
+     -1,
+     0
+    ],
+    [
+     "a",
+     0
+    ]
+   ],
+   "accept": true
+  },
+  {
+   "name": "header-alg-kid-24-minus-1",
+   "hex": "a4012704636b696418186178206179",
+   "map": [
+    [
+     1,
+     -8
+    ],
+    [
+     4,
+     "kid"
+    ],
+    [
+     24,
+     "x"
+    ],
+    [
+     -1,
+     "y"
+    ]
+   ],
+   "accept": true
+  },
+  {
+   "name": "duplicate-key",
+   "hex": "a201000100",
+   "accept": false,
+   "error": "duplicate map key"
+  }
+ ]
+}
