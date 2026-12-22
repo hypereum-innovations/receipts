@@ -224,7 +224,8 @@ export function builtInTrustRoots(): TrustRootKey[] {
 }
 
 const KID_RE = /^[A-Za-z0-9_-]{1,128}$/;
-const ISSUER_ID_RE = /^iss_[a-z0-9]{8,64}$/;
+/** An issuer id: "iss_" and 8 to 64 lowercase letters and digits. The verifier reads a CWT iss in this form as naming an issuer. */
+export const ISSUER_ID_RE = /^iss_[a-z0-9]{8,64}$/;
 const DOMAIN_RE = /^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
 
 function fail(path: string, why: string): never {

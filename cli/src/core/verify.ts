@@ -75,7 +75,7 @@ import {
 } from './bilateral.js';
 import { anchorEntryFromShardCheckpoint, anchorEntryLeafHash, parseLogOrigin, type ShardLogOrigin } from './shard.js';
 import { isOutsideWitness } from './outside-witness.js';
-import type { TrustFileSignatureStatus, TrustKeyRecord } from './trust.js';
+import { ISSUER_ID_RE, type TrustFileSignatureStatus, type TrustKeyRecord } from './trust.js';
 import { parseBatchPayload, verifyBatchInclusion, type BatchPayload } from './batch.js';
 import { COSE_ALG, CUSTOMER_ISSUER_ALLOWED_ALGS, HYPEREUM_OPERATED_ALLOWED_ALGS, sha256, type CoseAlg } from './keys.js';
 
@@ -899,6 +899,40 @@ function unknownIssuerKey(
   );
 }
 
+/**
+ * The signer's identity, for a key the trust file holds. It fails when the key is
+ * revoked (a version 1 file), and when the trust file binds the key to one issuer
+ * id while the statement's CWT iss names another: a statement never verifies under
+ * an issuer other than the one it names. Only a version 2 file binds a key to an
+ * issuer id, and only a CWT iss in the issuer-id form names one; no CWT iss, or one
+ * in another form (the ingest route also accepts the shard origin there), leaves
+ * the identity to the key alone. The CWT iss is read as `parseSign1` reads it, the
+ * same reading that decides which issuer an unknown key is held against.
+ */
+function issuerIdentityCheck(
+  issuer: IssuerTrust | undefined,
+  kid: string,
+  claimedIssuer: string | undefined,
+  passDetail: string,
+  revokedDetail: string,
+): CheckResult {
+  if (issuer?.revoked) return { check: 'issuer_identity', status: 'fail', detail: revokedDetail };
+  const bound = issuer?.issuerId;
+  if (
+    typeof bound === 'string' &&
+    typeof claimedIssuer === 'string' &&
+    ISSUER_ID_RE.test(claimedIssuer) &&
+    claimedIssuer !== bound
+  ) {
+    return {
+      check: 'issuer_identity',
+      status: 'fail',
+      detail: `signer key ${kid} belongs to issuer ${bound}; the statement names issuer ${claimedIssuer}`,
+    };
+  }
+  return { check: 'issuer_identity', status: 'pass', detail: passDetail };
+}
+
 /** One entry of a log with its inclusion proof and the checkpoint it proves against. */
 export interface LogEntryProof {
   /** The entry exactly as the log stored it: a COSE_Sign1 with its payload. */
@@ -955,7 +989,7 @@ export function verifyLogEntry(proof: LogEntryProof, trust: TrustRoots): VerifyR
         ? `issuer ${issuer.issuerId}`
         : issuer.display
       : `log key ${parsed.kid}`;
-    checks.push(check('issuer_identity', !issuer?.revoked, issuerTier, `signer key ${parsed.kid} is revoked`));
+    checks.push(issuerIdentityCheck(issuer, parsed.kid, parsed.cwt?.iss, issuerTier, `signer key ${parsed.kid} is revoked`));
     const allowed: readonly number[] =
       !issuer || isHypereumOperatedIssuer(issuer, parsed.cwt?.iss)
         ? HYPEREUM_OPERATED_ALLOWED_ALGS
@@ -1227,9 +1261,10 @@ export function verifyReceiptBundle(input: VerifyInput, trust: TrustRoots): Veri
       issuerTier = `${tierLabel} · ${issuer.display}`;
     }
     checks.push(
-      check(
-        'issuer_identity',
-        !issuer.revoked,
+      issuerIdentityCheck(
+        issuer,
+        parsed.kid,
+        parsed.cwt?.iss,
         issuerTier,
         `issuer key ${parsed.kid} is revoked in key transparency`,
       ),

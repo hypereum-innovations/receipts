@@ -321,7 +321,9 @@ fn is_kid(s: &str) -> bool {
     (1..=128).contains(&s.len()) && s.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-')
 }
 
-fn is_issuer_id(s: &str) -> bool {
+/// `ISSUER_ID_RE`: "iss_" and 8 to 64 lowercase letters and digits. The verifier reads a CWT iss in this form as naming
+/// an issuer.
+pub(crate) fn is_issuer_id(s: &str) -> bool {
     s.strip_prefix("iss_")
         .is_some_and(|r| (8..=64).contains(&r.len()) && r.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit()))
 }

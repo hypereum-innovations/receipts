@@ -26,7 +26,7 @@ use crate::ojson::OJson;
 use crate::rfc3161::verify_timestamp_token;
 use crate::shard::{anchor_entry_from_shard_checkpoint, anchor_entry_leaf_hash, parse_log_origin, LogOrigin};
 use crate::trust::{
-    IssuerTrust, KeyRecord, LogRecord, SignatureStatus, TrustRoots, WitnessPolicy, CHECK_NAMES, V1_REQUIRED_CHECKS,
+    is_issuer_id, IssuerTrust, KeyRecord, LogRecord, SignatureStatus, TrustRoots, WitnessPolicy, CHECK_NAMES, V1_REQUIRED_CHECKS,
 };
 use serde::{Serialize, Serializer};
 use sha2::{Digest as _, Sha256};
@@ -681,6 +681,24 @@ fn unknown_issuer_key(trust: &TrustRoots, kid: &str, claimed: Option<&str>, name
     }
 }
 
+/// `issuerIdentityCheck`: the signer's identity, for a key the trust file holds. It fails when the key is revoked (a
+/// version 1 file), and when the trust file binds the key to one issuer id while the statement's CWT iss names another:
+/// a statement never verifies under an issuer other than the one it names. Only a version 2 file binds a key to an
+/// issuer id, and only a CWT iss in the issuer-id form names one; no CWT iss, or one in another form (the ingest route
+/// also accepts the shard origin there), leaves the identity to the key alone. The CWT iss is read as `parse_sign1`
+/// reads it, the same reading that decides which issuer an unknown key is held against.
+fn issuer_identity_check(issuer: Option<&IssuerTrust>, kid: &str, claimed: Option<&str>, pass_detail: String, revoked_detail: String) -> Check {
+    if issuer.is_some_and(|i| i.revoked) {
+        return failed("issuer_identity", revoked_detail);
+    }
+    if let (Some(bound), Some(named)) = (issuer.and_then(|i| i.issuer_id.as_deref()), claimed) {
+        if is_issuer_id(named) && named != bound {
+            return failed("issuer_identity", format!("signer key {} belongs to issuer {}; the statement names issuer {}", kid, bound, named));
+        }
+    }
+    passed("issuer_identity", pass_detail)
+}
+
 fn signature_without_key(kid: &str) -> Check {
     unavailable("signature", "trust_root_missing", format!("no key {} in the trust file to check the signature with", kid), None)
 }
@@ -1077,7 +1095,13 @@ pub fn verify_receipt_bundle(input: &VerifyInput, trust: &TrustRoots) -> Result<
                 None => format!("{} · {}", issuer.tier.as_deref().unwrap_or("Tier unknown"), display_text(&issuer.display)),
             };
             issuer_tier_text = Some(tier_text.clone());
-            checks.push(check("issuer_identity", !issuer.revoked, tier_text, format!("issuer key {} is revoked in key transparency", parsed.kid)));
+            checks.push(issuer_identity_check(
+                Some(issuer),
+                &parsed.kid,
+                cwt_iss,
+                tier_text,
+                format!("issuer key {} is revoked in key transparency", parsed.kid),
+            ));
             let hypereum = is_hypereum_operated_issuer(issuer, cwt_iss);
             let allowed: &[f64] = if hypereum { &HYPEREUM_OPERATED_ALLOWED_ALGS } else { &CUSTOMER_ISSUER_ALLOWED_ALGS };
             let alg_allowed = allowed.contains(&parsed.alg) && allowed.contains(&issuer.alg);
@@ -1682,7 +1706,7 @@ pub fn verify_log_entry(entry: &[u8], inclusion: &InclusionProof, checkpoint: &s
                 None => format!("log key {}", parsed.kid),
             };
             issuer_tier_text = Some(tier.clone());
-            checks.push(check("issuer_identity", !issuer.is_some_and(|i| i.revoked), tier, format!("signer key {} is revoked", parsed.kid)));
+            checks.push(issuer_identity_check(issuer, &parsed.kid, cwt_iss, tier, format!("signer key {} is revoked", parsed.kid)));
             let hypereum = issuer.map_or(true, |i| is_hypereum_operated_issuer(i, cwt_iss));
             let allowed: &[f64] = if hypereum { &HYPEREUM_OPERATED_ALLOWED_ALGS } else { &CUSTOMER_ISSUER_ALLOWED_ALGS };
             let alg_ok = allowed.contains(&parsed.alg) && alg == parsed.alg;
