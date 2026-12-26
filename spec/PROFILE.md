@@ -233,6 +233,34 @@ gives `no_line`. The HTML form escapes the method and isolates its
 direction with `bdi`. For plain text, `actionLinePlainText` also removes
 format controls and U+2028 and U+2029. See [the cases](conformance/action-lines.json).
 
+The verdict classes have no word for a call that was allowed and is about
+to be sent. A hosted MCP call signs that intention with `phase: intent`,
+the extension `io.hivemind.outcome: pending`, the verdict `errored`, which
+claims no effect, and one tab (U+0009) after the tool's name in
+`operation.method`. The tab makes this function give `no_line`, so no
+program prints the sentence of a verdict that does not apply. The name of
+the tool is the method without that tab. The outcome has a receipt of its own.
+The verdict of an intention has no meaning: leave intentions out of any
+count of errors or of actions done.
+
+A hosted MCP call to a tool whose risk tier nobody configured is treated
+as a write: its signed `risk_tier` is `write`, which says how the call was
+treated and not what the tool did. Its two receipts carry
+`io.hivemind.risk_tier_basis: default` and the same tab after the tool's
+name, so this function gives `no_line`; the pages of Hivemind Receipts say
+"Called X through the proxy." With a tier that somebody configured the
+extension is `configured` and the method has no tab in the second receipt.
+
+The same two words stand in every receipt that the service signs from
+`POST /v1/receipts`: `configured` when the caller sent a `risk_tier`,
+`default` with the tab when he left it out. The gate for external agents
+guesses the tier from the name of the tool, so its receipts say `default`.
+
+A receipt without `io.hivemind.risk_tier_basis` does not say whose tier it
+has. With the tier `write` from `POST /v1/receipts`, and with any tier from
+the gate, the pages say "Called X." and that the tier was not stated: for
+`write`, "Not stated. Treated as a write."
+
 ## 5. Batches, graphs and versioning
 
 - Batch profile `urn:hivemind:receipts:capsule-batch:1` signs one

@@ -248,6 +248,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: "No witnessed checkpoint of the public log holds the receipt yet (`bundle_not_ready`): ask again after `Retry-After` seconds"
+          headers:
+            Retry-After:
+              description: Seconds to wait before asking again
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: "The receipt is in the log and its file cannot be built without a repair of the service (`bundle_cannot_be_built`). Waiting does not help, so there is no `Retry-After`"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '429':
           description: Per-IP rate limit exceeded
           content:
@@ -267,10 +284,34 @@ paths:
       summary: Register a pre-signed COSE_Sign1 statement
       description: |
         Registers a pre-signed `COSE_Sign1` statement (at most 65,535 bytes) signed by a live
-        issuer key belonging to the caller workspace's active shard. Returns `202` when queued
-        for sequencing or `200` when the exact statement was already registered.
+        issuer key belonging to the caller workspace's target log shard. The target is the log the
+        API key belongs to (log 1 by default). A request may repeat that number in the `X-Log-Number`
+        header, the `log_number` query parameter or the JSON `log_number` field; values that differ
+        from each other give `422`. Returns
+        `202` when queued for sequencing or `200` when the exact statement was already registered.
       security:
         - receiptsApiKeyWrite: []
+      parameters:
+        - name: X-Log-Number
+          in: header
+          required: false
+          description: >-
+            Log number. It must be the number of the log the API key belongs to. Any other existing log gives 403
+            `api_key_log_mismatch`, and a log that does not exist gives 404 `log_not_found`.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000000
+        - name: log_number
+          in: query
+          required: false
+          description: >-
+            Log number. It must be the number of the log the API key belongs to. Any other existing log gives 403
+            `api_key_log_mismatch`, and a log that does not exist gives 404 `log_not_found`.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000000
       requestBody:
         required: true
         content:
@@ -315,11 +356,25 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: Insufficient API key scope, issuer mismatch, or unregistered issuer key
+          description: Insufficient API key scope, API key log binding mismatch (`api_key_log_mismatch`), issuer mismatch, or unregistered issuer key
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                anyOf:
+                  - $ref: '#/components/schemas/ApiKeyLogMismatchError'
+                  - $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Target workspace log does not exist (`log_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogNotFoundError'
+        '409':
+          description: Target log is frozen (read-only) and cannot accept new entries (`log_frozen`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogFrozenError'
         '413':
           description: Statement exceeds maximum allowed size (65,535 bytes)
           content:
@@ -327,23 +382,33 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '422':
-          description: Malformed COSE_Sign1 envelope, missing kid, invalid signature, or region unavailable
+          description: Malformed COSE_Sign1 envelope, missing kid, invalid signature, invalid `log_number`, or region unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '423':
+          description: Workspace receipts ingestion is temporarily on hold (`workspace_on_hold`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkspaceOnHoldError'
         '429':
-          description: Ingest rate limit exceeded
+          description: Monthly receipt cap reached (non-retryable until reset or upgrade) or ingest rate limit exceeded (retry after `retry_after_seconds`)
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RateLimitError'
+                oneOf:
+                  - $ref: '#/components/schemas/MonthlyCapReachedError'
+                  - $ref: '#/components/schemas/RateLimitError'
         '503':
-          description: Service unavailable
+          description: The service could not read the workspace's plan (`entitlement_unavailable`), or the database is unreachable
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ServiceUnavailableError'
+                anyOf:
+                  - $ref: '#/components/schemas/EntitlementUnavailableError'
+                  - $ref: '#/components/schemas/ServiceUnavailableError'
   /v1/receipts:
     post:
       operationId: createHostSignedReceipt
@@ -352,8 +417,48 @@ paths:
       description: |
         Send `sha256:<64-hex>` digests and metadata. Raw argument, prompt and response fields return 422.
         The service signs a profile-2 capsule and queues it for log inclusion.
+
+        **Sending a request again.** If the answer is late or the connection is cut, you cannot know whether the
+        receipt was written. Give each receipt an `Idempotency-Key` of its own, for example a random UUID, and send the
+        same request with the same key until you have an answer: there will be one receipt, counted once, and every
+        answer names the same `entry_id`. This has no time limit, and it holds at your monthly limit and on a log that
+        was closed in the meantime. The answer to a repeat says `already_registered: true`, and its `field_salts` are
+        empty: the salts are made for the first answer and we do not keep them. The same key with a different body is a
+        different receipt. Without the header, every request is a new receipt.
       security:
         - receiptsApiKeyWrite: []
+      parameters:
+        - name: X-Log-Number
+          in: header
+          required: false
+          description: >-
+            Log number. It must be the number of the log the API key belongs to. Any other existing log gives 403
+            `api_key_log_mismatch`, and a log that does not exist gives 404 `log_not_found`.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000000
+        - name: log_number
+          in: query
+          required: false
+          description: >-
+            Log number. It must be the number of the log the API key belongs to. Any other existing log gives 403
+            `api_key_log_mismatch`, and a log that does not exist gives 404 `log_not_found`.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000000
+        - name: Idempotency-Key
+          in: header
+          required: false
+          description: >-
+            Your name for this receipt, the same each time you send this request. 1 to 255 visible ASCII characters
+            without spaces.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 255
+            pattern: '^[!-~]+$'
       requestBody:
         required: true
         content:
@@ -368,13 +473,15 @@ paths:
               schema:
                 $ref: '#/components/schemas/HostSignedReceiptResponse'
         '202':
-          description: Host-signed transparent receipt accepted and queued for sequencing
+          description: >-
+            Host-signed transparent receipt accepted and queued for sequencing, or the receipt that an earlier request
+            with the same `Idempotency-Key` and body has made
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/HostSignedReceiptResponse'
         '400':
-          description: Invalid JSON body
+          description: Invalid JSON body, or an `Idempotency-Key` that is not valid (`invalid_idempotency_key`)
           content:
             application/json:
               schema:
@@ -386,11 +493,25 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: API key lacks write scope
+          description: API key lacks write scope or log binding mismatch (`api_key_log_mismatch`)
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                anyOf:
+                  - $ref: '#/components/schemas/ApiKeyLogMismatchError'
+                  - $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Target workspace log does not exist (`log_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogNotFoundError'
+        '409':
+          description: Target log is frozen (read-only) and cannot accept new receipts (`log_frozen`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogFrozenError'
         '413':
           description: Request body exceeds maximum size
           content:
@@ -403,18 +524,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/InvalidFieldError'
+        '423':
+          description: Workspace receipts ingestion is temporarily on hold (`workspace_on_hold`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkspaceOnHoldError'
         '429':
-          description: Workspace ingest rate limit exceeded
+          description: Monthly receipt cap reached (non-retryable until reset or upgrade) or ingest rate limit exceeded (retry after `retry_after_seconds`)
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RateLimitError'
+                oneOf:
+                  - $ref: '#/components/schemas/MonthlyCapReachedError'
+                  - $ref: '#/components/schemas/RateLimitError'
         '503':
-          description: Signing or storage unavailable
+          description: Entitlement check unavailable (`entitlement_unavailable`), signing unavailable, or storage unavailable
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ServiceUnavailableError'
+                anyOf:
+                  - $ref: '#/components/schemas/EntitlementUnavailableError'
+                  - $ref: '#/components/schemas/ServiceUnavailableError'
   /v1/entries/{entry_id}:
     get:
       operationId: getRegisteredEntry
@@ -436,7 +567,12 @@ paths:
             type: string
       responses:
         '200':
-          description: Integrated entry metadata, proofs, and optional assembled `.hvr` bundle
+          description: "Integrated entry metadata and proofs, with the assembled `.hvr` bundle when `bundle_state` is `ready`"
+          headers:
+            Retry-After:
+              description: Seconds to wait before asking again; only when `bundle_state` is `waiting_for_witness`
+              schema:
+                type: integer
           content:
             application/json:
               schema:
@@ -748,6 +884,11 @@ components:
           description: Alias for `statement`
         connection_id:
           type: [string, 'null']
+        log_number:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+          description: Target workspace log number (defaults to the API key bound log)
         region:
           type: string
           enum: [eu, ch, us]
@@ -757,6 +898,9 @@ components:
       properties:
         entry_id:
           type: string
+        log_number:
+          type: integer
+          minimum: 1
         state:
           type: string
           enum: [pending, integrated]
@@ -785,6 +929,14 @@ components:
         risk_tier:
           type: string
           enum: [read, write, destructive, financial, external_communication]
+          description: >-
+            What the tool does. Left out, the call is treated as a write and the receipt says that nobody stated it.
+        risk_tier_basis:
+          type: string
+          enum: [default, configured]
+          description: >-
+            Whose word `risk_tier` is: `configured` when somebody set it for this tool, `default` (beside `write` alone)
+            when nobody did, so that the tier says how the call was treated and not what the tool does.
         verdict_class:
           type: string
           enum: [executed, blocked, denied, errored, engine_failure, timed_out]
@@ -809,6 +961,14 @@ components:
         response_digest:
           type: string
           pattern: '^sha256:[0-9a-f]{64}$'
+        outcome:
+          type: string
+          enum: [pending, unknown]
+          description: >-
+            For a receipt that cannot say how the action ended. `pending`: allowed, about to be sent; the receipt is signed
+            as an intention, with one tab after the method, takes no response_digest, and its verdict has no meaning. `unknown`: sent, and no finished
+            result came back. Refused
+            beside the verdict `executed`.
         target_commitment:
           type: string
           pattern: '^sha256:[0-9a-f]{64}$'
@@ -834,6 +994,11 @@ components:
           pattern: '^sha256:[0-9a-f]{64}$'
         connection_id:
           type: [string, 'null']
+        log_number:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+          description: Target workspace log number (defaults to the API key bound log)
         region:
           type: string
           enum: [eu, ch, us]
@@ -845,6 +1010,9 @@ components:
       properties:
         entry_id:
           type: string
+        log_number:
+          type: integer
+          minimum: 1
         state:
           type: string
           enum: [pending, integrated]
@@ -928,8 +1096,16 @@ components:
             tree_size: { type: integer, minimum: 1 }
             inclusion: { type: string }
             anchored_at: { type: string, format: date-time }
+        bundle_state:
+          type: string
+          enum: [ready, waiting_for_witness, cannot_be_built]
+          description: |
+            Whether the receipt has its file. `ready`: it is in `bundle_cbor`. `waiting_for_witness`: the witness
+            signatures that the trust file asks for are not complete yet; ask again after `Retry-After` seconds.
+            `cannot_be_built`: the service needs a repair first, and waiting does not help.
         bundle_cbor:
           type: string
+          description: The `.hvr` file in base64url; present only when `bundle_state` is `ready`
         action_line:
           type: string
     ErrorResponse:
@@ -969,3 +1145,63 @@ components:
           type: string
         reason:
           type: string
+    MonthlyCapReachedError:
+      type: object
+      required: [error, cap, resets_at, plans_url]
+      properties:
+        error:
+          type: string
+          enum: [monthly_cap_reached]
+        cap:
+          type: integer
+          minimum: 0
+        resets_at:
+          type: string
+          format: date-time
+        plans_url:
+          type: string
+          format: uri
+    LogFrozenError:
+      type: object
+      required: [error, log_number]
+      properties:
+        error:
+          type: string
+          enum: [log_frozen]
+        log_number:
+          type: integer
+          minimum: 1
+    WorkspaceOnHoldError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          enum: [workspace_on_hold]
+    LogNotFoundError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          enum: [log_not_found]
+    ApiKeyLogMismatchError:
+      type: object
+      required: [error, key_log_number, target_log_number]
+      properties:
+        error:
+          type: string
+          enum: [api_key_log_mismatch]
+        key_log_number:
+          type: integer
+          minimum: 1
+        target_log_number:
+          type: integer
+          minimum: 1
+    EntitlementUnavailableError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          enum: [entitlement_unavailable]

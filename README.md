@@ -49,11 +49,12 @@ command) and to crates.io as `hivemind-receipts-verify`. See the
 Versions that end in `-rc.0` are uploaded by hand, once, to create the two
 package names, and carry no provenance. Other versions are published by
 the release workflow of this repository when a signed tag is
-pushed. The npm package then carries npm provenance: in a project that has
+pushed. The tag names a version of each package. A version that is
+published already is left out, and the run says so. The npm package then carries npm provenance: in a project that has
 installed it, `npm audit signatures` checks it. For the crate, the release
 run writes a provenance file signed with Sigstore. The `.crate`, its
 `SHA256SUMS` and the provenance file with its Sigstore bundle are
-attached to the GitHub release of the tag.
+attached to the GitHub release of the tag that published the crate.
 
 ## Check a receipt you received
 
@@ -121,6 +122,10 @@ curl -fsSL https://api.receipts.hivemindax.com/v1/keys
 ```
 
 ## Local hooks
+
+The hooks and the wrap command cannot register anything yet: they sign with a
+key made on your computer, and the service refuses a statement signed with a
+key that it does not know (HTTP 403, `unregistered_issuer_key`).
 
 You need a workspace key to register an action. The
 [developer page](https://receipts.hivemindax.com/developers) says how to get one.

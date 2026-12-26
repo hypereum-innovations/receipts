@@ -14,6 +14,9 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      npm: ${{ steps.published.outputs.npm }}
+      crate: ${{ steps.published.outputs.crate }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -29,6 +32,36 @@ jobs:
           cli=$(node -p "require('./cli/package.json').version")
           crate=$(cd verifier-rs && cargo metadata --format-version 1 --no-deps --locked | jq -er '.packages[0].version')
           test "$GITHUB_REF_NAME" = "receipts-npm-$cli-crate-$crate"
+      # A registry takes each version once. One that is there already is left out, and the run says which. When a registry
+      # gives no clear answer the run stops, so that nothing is left out by a guess.
+      - name: See which of the two versions is published already
+        id: published
+        run: |
+          cli=$(node -p "require('./cli/package.json').version")
+          crate=$(cd verifier-rs && cargo metadata --format-version 1 --no-deps --locked | jq -er '.packages[0].version')
+          index="$RUNNER_TEMP/crate-versions"
+          ask() { curl -sS --retry 5 --retry-all-errors --max-time 60 -o "$1" -w '%{http_code}' "$2"; }
+          npm_says=$(ask /dev/null "https://registry.npmjs.org/@hypereumhq%2freceipts/$cli")
+          case "$npm_says" in
+            200) npm_has=yes ;;
+            404) npm_has=no ;;
+            *) echo "npm answered $npm_says for version $cli" >&2; exit 1 ;;
+          esac
+          crates_says=$(ask "$index" https://index.crates.io/hi/ve/hivemind-receipts-verify)
+          case "$crates_says" in
+            200) versions=$(jq -r .vers "$index"); if grep -Fxq "$crate" <<< "$versions"; then crates_has=yes; else crates_has=no; fi ;;
+            404) crates_has=no ;;
+            *) echo "crates.io answered $crates_says" >&2; exit 1 ;;
+          esac
+          decide() {
+            if [ "$3" = no ]; then echo "$1=publish" >> "$GITHUB_OUTPUT"; return; fi
+            echo "$1=left-out" >> "$GITHUB_OUTPUT"
+            text="$2 is published already, so this run does not publish it. The source in this tag can differ from the published one."
+            echo "::warning title=Left out::$text"
+            echo "- Left out: $text" >> "$GITHUB_STEP_SUMMARY"
+          }
+          decide npm "@hypereumhq/receipts $cli" "$npm_has"
+          decide crate "hivemind-receipts-verify $crate" "$crates_has"
       - name: Check both native builds and the browser module
         working-directory: verifier-rs
         run: |
@@ -56,6 +89,7 @@ jobs:
 
   npm:
     needs: [test]
+    if: needs.test.outputs.npm == 'publish'
     permissions:
       contents: read
       id-token: write
@@ -79,6 +113,7 @@ jobs:
 
   crate:
     needs: [test]
+    if: needs.test.outputs.crate == 'publish'
     permissions:
       contents: read
       id-token: write
